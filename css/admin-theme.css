@@ -382,7 +382,7 @@
     overflow: visible !important;
 }
 :root[data-theme="dark"] .admin-workspace {
-    background: #130b08 !important;
+    background: #0c1420 !important;
     border-color: rgba(255,255,255,0.06) !important;
     box-shadow: 0 4px 24px rgba(0,0,0,0.4) !important;
 }
@@ -561,7 +561,7 @@
     animation: adm-card-in 0.6s cubic-bezier(0.16,1,0.3,1) both;
 }
 :root[data-theme="dark"] .admin-card {
-    background: #1a0c09 !important;
+    background: #0c1420 !important;
     border-color: rgba(255,255,255,0.06) !important;
 }
 .admin-card:hover {
@@ -889,7 +889,7 @@ button.danger:hover {
     animation: adm-slide-in 0.4s cubic-bezier(0.16,1,0.3,1) both !important;
 }
 :root[data-theme="dark"] .admin-dialog {
-    background: #1a0c09 !important;
+    background: #0c1420 !important;
     border-color: rgba(255,255,255,0.08) !important;
 }
 .admin-dialog::backdrop {

@@ -65,6 +65,22 @@
             script.defer = true;
             document.head.appendChild(script);
         }
+        // Lớp Aurora FX: nghiêng thẻ 3D, sóng chân trang, nút hút, nảy giỏ hàng (chỉ trang cửa hàng).
+        if (!adminPage && !document.querySelector('link[href*="css/aurora-fx.css"]')) {
+            const link = document.createElement('link');
+            link.rel = 'stylesheet'; link.href = 'css/aurora-fx.css?v=20261209-1';
+            const place = () => document.head.appendChild(link);
+            place();
+            if (document.readyState === 'loading' && typeof document.addEventListener === 'function') {
+                document.addEventListener('DOMContentLoaded', place, { once: true });
+            }
+        }
+        if (!adminPage && !document.querySelector('script[src*="css/aurora-fx.js"]')) {
+            const script = document.createElement('script');
+            script.src = 'css/aurora-fx.js?v=20261209-1';
+            script.defer = true;
+            document.head.appendChild(script);
+        }
     }
 
     ensureSportDesignAssets();

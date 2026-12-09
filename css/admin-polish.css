@@ -193,7 +193,7 @@
     flex-direction: column !important;
 }
 :root[data-theme="dark"] .admin-category-card {
-    background: #1a0c09 !important;
+    background: #0c1420 !important;
     border-color: rgba(255,255,255,0.07) !important;
 }
 
@@ -429,7 +429,7 @@
     flex-direction: column !important;
 }
 :root[data-theme="dark"] .admin-top-products-card {
-    background: #1a0c09 !important;
+    background: #0c1420 !important;
     border-color: rgba(255,255,255,0.07) !important;
 }
 
@@ -605,7 +605,7 @@
     overflow: hidden !important;
 }
 :root[data-theme="dark"] .admin-status-card {
-    background: #1a0c09 !important;
+    background: #0c1420 !important;
     border-color: rgba(255,255,255,0.07) !important;
 }
 #adminStatusDonut {
@@ -625,7 +625,7 @@
     overflow: hidden !important;
 }
 :root[data-theme="dark"] .conversion-funnel-card {
-    background: #1a0c09 !important;
+    background: #0c1420 !important;
     border-color: rgba(255,255,255,0.07) !important;
 }
 .funnel-step {
@@ -677,7 +677,7 @@
     overflow: hidden !important;
 }
 :root[data-theme="dark"] .admin-trend-card {
-    background: #1a0c09 !important;
+    background: #0c1420 !important;
     border-color: rgba(255,255,255,0.07) !important;
 }
 .admin-trend-chart {
@@ -889,7 +889,7 @@
     animation: adm-card-in 0.6s cubic-bezier(0.16,1,0.3,1) both !important;
 }
 :root[data-theme="dark"] .admin-chart-card {
-    background: #1a0c09 !important;
+    background: #0c1420 !important;
     border-color: rgba(255,255,255,0.07) !important;
 }
 
@@ -1323,7 +1323,7 @@
     animation: adm-card-in 0.48s cubic-bezier(0.16, 1, 0.3, 1) both !important;
 }
 :root[data-theme="dark"] .admin-kpi-card {
-    background: linear-gradient(145deg, #1b0f0b 0%, #140b08 100%) !important;
+    background: linear-gradient(145deg, #0c1420 0%, #0c1420 100%) !important;
     border-color: rgba(255, 255, 255, 0.08) !important;
     box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35) !important;
 }
@@ -1467,7 +1467,7 @@
     gap: 14px !important;
 }
 :root[data-theme="dark"] .admin-overview-grid > section {
-    background: #180d09 !important;
+    background: #0c1420 !important;
     border-color: rgba(255, 255, 255, 0.08) !important;
 }
 .admin-overview-list {
@@ -1535,7 +1535,7 @@
 }
 :root[data-theme="dark"] .admin-order-detail,
 :root[data-theme="dark"] .admin-product-detail {
-    background: linear-gradient(145deg, #21120d 0%, #160c08 100%) !important;
+    background: linear-gradient(145deg, #142131 0%, #0c1420 100%) !important;
     border-color: rgba(255, 138, 0, 0.22) !important;
 }
 .admin-order-detail__head {
