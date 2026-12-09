@@ -1469,7 +1469,7 @@ button {
 .product-facts span, .product-facts strong { display: block; }
 .product-facts span { color: var(--text-muted); font-size: 11px; }
 .product-facts strong { margin-top: 4px; color: var(--text-color); font-size: 13px; }
-.detail-wallet-card { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin: 16px 0; padding: 14px 18px; border-radius: 14px; background: linear-gradient(135deg, #1a2a3d, #0f1a28); border: 1px solid rgba(255, 107, 61, 0.2); color: #fff; }
+.detail-wallet-card { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin: 16px 0; padding: 14px 18px; border-radius: 14px; background: linear-gradient(135deg, #2d1009, #1c0a06); border: 1px solid rgba(255, 107, 61, 0.2); color: #fff; }
 .detail-wallet-card span, .detail-wallet-card strong { display: block; }
 .detail-wallet-card span { color: #dcbcaf; font-size: 11px; }
 .detail-wallet-card strong { margin-top: 4px; font-size: 15px; }

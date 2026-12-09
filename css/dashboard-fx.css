@@ -1246,7 +1246,7 @@
 }
 
 :root[data-theme="dark"] .admin-dialog {
-    background: linear-gradient(160deg, #0c1420, #0c1420 75%, #142131) !important;
+    background: linear-gradient(160deg, #140a08, #1a0d0a 75%, #23110d) !important;
     border-color: rgba(255, 122, 26, 0.28) !important;
     box-shadow: 0 35px 100px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(255, 122, 26, 0.22) !important;
 }

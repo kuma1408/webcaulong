@@ -1416,8 +1416,8 @@ def security_headers(response):
         "default-src 'self'; "
         "base-uri 'self'; object-src 'none'; frame-ancestors 'self'; form-action 'self'; "
         "script-src 'self' 'unsafe-inline' https://unpkg.com; "
-        "style-src 'self' 'unsafe-inline' https://unpkg.com https://fonts.googleapis.com; "
-        "img-src 'self' data: blob: https:; font-src 'self' data: https://fonts.gstatic.com; "
+        "style-src 'self' 'unsafe-inline' https://unpkg.com; "
+        "img-src 'self' data: blob: https:; font-src 'self' data:; "
         f"connect-src {connect_sources}; frame-src 'none'"
     )
     if request.is_secure:

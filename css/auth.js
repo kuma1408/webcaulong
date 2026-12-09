@@ -65,38 +65,6 @@
             script.defer = true;
             document.head.appendChild(script);
         }
-        // Lớp Aurora FX: nghiêng thẻ 3D, sóng chân trang, nút hút, nảy giỏ hàng (chỉ trang cửa hàng).
-        if (!adminPage && !document.querySelector('link[href*="css/aurora-fx.css"]')) {
-            const link = document.createElement('link');
-            link.rel = 'stylesheet'; link.href = 'css/aurora-fx.css?v=20261209-1';
-            const place = () => document.head.appendChild(link);
-            place();
-            if (document.readyState === 'loading' && typeof document.addEventListener === 'function') {
-                document.addEventListener('DOMContentLoaded', place, { once: true });
-            }
-        }
-        if (!adminPage && !document.querySelector('script[src*="css/aurora-fx.js"]')) {
-            const script = document.createElement('script');
-            script.src = 'css/aurora-fx.js?v=20261209-1';
-            script.defer = true;
-            document.head.appendChild(script);
-        }
-        // Bộ nhận diện "Court & Cork": font riêng + lớp màu cuối cùng (admin dùng admin-court.css trong admin.html).
-        if (!document.querySelector('link[href*="family=Barlow+Condensed"]')) {
-            const fonts = document.createElement('link');
-            fonts.rel = 'stylesheet';
-            fonts.href = 'https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap';
-            document.head.appendChild(fonts);
-        }
-        if (!adminPage && !document.querySelector('link[href*="css/court.css"]')) {
-            const link = document.createElement('link');
-            link.rel = 'stylesheet'; link.href = 'css/court.css?v=20261210-1';
-            const place = () => document.head.appendChild(link);
-            place();
-            if (document.readyState === 'loading' && typeof document.addEventListener === 'function') {
-                document.addEventListener('DOMContentLoaded', place, { once: true });
-            }
-        }
     }
 
     ensureSportDesignAssets();
@@ -1071,7 +1039,7 @@
             header.innerHTML = `
                 <div class="bs-header">
                     <a class="bs-brand" href="trangchu.html" aria-label="Badminton Store — Trang chủ">
-                        <span class="bs-brand__mark" aria-hidden="true"><svg class="logo-svg" viewBox="0 0 64 64" focusable="false"><g transform="rotate(40 32 32)" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path stroke-width="3" d="M26.5 44 15 11.5M29.3 44 23.4 9.6M32 44V9M34.7 44l5.9-34.4M37.5 44 49 11.5"/><path stroke-width="2.4" d="M20.2 27.6c7.9-2.2 15.7-2.2 23.6 0"/><path stroke-width="2.2" d="M15 11.5c2.6-1.2 5.4-1.8 8.4-1.9M23.4 9.6c2.8-.5 5.7-.7 8.6-.6m0 0c2.9-.1 5.8.1 8.6.6m0 0c3 .1 5.8.7 8.4 1.9"/><path class="logo-cork" stroke-width="1.6" d="M24.5 44h15v1.6a7.5 7.5 0 0 1-15 0Z"/></g></svg></span>
+                        <span class="bs-brand__mark" aria-hidden="true">B</span>
                         <span class="bs-brand__text"><strong>BADMINTON</strong><small>STORE</small></span>
                     </a>
                     <form class="bs-search" role="search" action="sanpham.html">

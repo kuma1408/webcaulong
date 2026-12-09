@@ -720,14 +720,14 @@
         const defs = document.createElementNS('http://www.w3.org/2000/svg', 'defs');
         defs.innerHTML = `
             <linearGradient id="${uid}_revGrad" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#1F5D45" stop-opacity="0.22" />
-                <stop offset="80%" stop-color="#1F5D45" stop-opacity="0.03" />
-                <stop offset="100%" stop-color="#1F5D45" stop-opacity="0" />
+                <stop offset="0%" stop-color="#ff7a1a" stop-opacity="0.38" />
+                <stop offset="80%" stop-color="#e9381b" stop-opacity="0.04" />
+                <stop offset="100%" stop-color="#e9381b" stop-opacity="0" />
             </linearGradient>
             <linearGradient id="${uid}_ordGrad" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#D19A2A" stop-opacity="0.22" />
-                <stop offset="80%" stop-color="#D19A2A" stop-opacity="0.03" />
-                <stop offset="100%" stop-color="#D19A2A" stop-opacity="0" />
+                <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.38" />
+                <stop offset="80%" stop-color="#2563eb" stop-opacity="0.04" />
+                <stop offset="100%" stop-color="#2563eb" stop-opacity="0" />
             </linearGradient>
             <filter id="${uid}_glow" x="-20%" y="-20%" width="140%" height="140%">
                 <feGaussianBlur stdDeviation="3" result="coloredBlur" />
@@ -1085,10 +1085,10 @@
         if (Array.isArray(items)) cachedOrderStatusData = items;
         const statusList = cachedOrderStatusData || [];
         const colors = {
-            CHO_XAC_NHAN: '#D19A2A',
-            DANG_GIAO: '#4F7F9A',
-            HOAN_THANH: '#1F5D45',
-            DA_HUY: '#C8372D'
+            CHO_XAC_NHAN: '#f59e0b',
+            DANG_GIAO: '#3b82f6',
+            HOAN_THANH: '#10b981',
+            DA_HUY: '#f43f5e'
         };
         const statusTitles = {
             CHO_XAC_NHAN: 'Chờ xác nhận',
@@ -1124,7 +1124,7 @@
                 const gap = C - actualDash;
                 const offset = - (accumulated / total) * C;
                 accumulated += item.count;
-                const color = colors[item.status] || '#9DA59C';
+                const color = colors[item.status] || '#9b776a';
 
                 return `
                     <circle class="admin-donut-seg"
@@ -1201,7 +1201,7 @@
                 legend.innerHTML = '';
                 normalized.forEach((item) => {
                     const pct = total ? Math.round((item.count / total) * 100) : 0;
-                    const color = colors[item.status] || '#9DA59C';
+                    const color = colors[item.status] || '#9b776a';
                     const card = document.createElement('div');
                     card.className = 'admin-legend-card';
                     card.style.setProperty('--legend-color', color);
@@ -1360,14 +1360,14 @@
         legend.innerHTML = '';
 
         const categoryPalette = {
-            'Vợt Cầu Lông': '#1F5D45',
-            'Giày Cầu Lông': '#D19A2A',
-            'Áo Cầu Lông': '#C8372D',
-            'Túi & Balo': '#4F7F9A',
-            'Balo Cầu Lông': '#4F7F9A',
-            'Túi Vợt Cầu Lông': '#B08156',
-            'Váy & Quần': '#7CC19F',
-            'Phụ Kiện': '#5E665F'
+            'Vợt Cầu Lông': '#ff2a2a',
+            'Giày Cầu Lông': '#ff8a00',
+            'Áo Cầu Lông': '#00d2ff',
+            'Túi & Balo': '#b100ff',
+            'Balo Cầu Lông': '#b100ff',
+            'Túi Vợt Cầu Lông': '#ff00d4',
+            'Váy & Quần': '#00ff88',
+            'Phụ Kiện': '#ffea00'
         };
 
         const totalRevenue = catList.reduce((sum, item) => sum + (Number(item.DoanhThu ?? item.TongDoanhThu) || 0), 0);
@@ -1388,7 +1388,7 @@
             const gap = C - actualDash;
             const offset = totalItems ? - (accumulated / totalItems) * C : 0;
             accumulated += count;
-            const color = categoryPalette[item.TenDM] || '#9DA59C';
+            const color = categoryPalette[item.TenDM] || '#9b776a';
 
             return `
                 <circle class="admin-donut-seg"
@@ -1462,7 +1462,7 @@
         catList.forEach((item) => {
             const count = Number(item.DoanhThu ?? item.TongDoanhThu) || 0;
             const pct = totalItems ? Number(((count / totalItems) * 100).toFixed(1)) : 0;
-            const color = categoryPalette[item.TenDM] || '#9DA59C';
+            const color = categoryPalette[item.TenDM] || '#9b776a';
             const rev = Number(item.DoanhThu ?? item.TongDoanhThu) || 0;
 
             const card = document.createElement('div');

@@ -76,20 +76,20 @@
 
 :root[data-theme="dark"],
 .dark-theme {
-  --bg-color: #0c1420;
-  --card-bg: #142131;
-  --text-color: #edf4fa;
-  --text-muted: #9fb0c3;
+  --bg-color: #160b08;
+  --card-bg: #2a1712;
+  --text-color: #fff7f2;
+  --text-muted: #d5bbb1;
   --primary-color: #ff6a3d;
   --primary-dark: #ff9a5a;
-  --primary-soft: rgba(255, 106, 61, 0.14);
+  --primary-soft: #432116;
   --accent-color: #ff9b45;
   --primary-gradient: linear-gradient(135deg, #a9230f 0%, #c93416 55%, #d43a18 100%);
-  --border-color: rgba(148, 163, 184, 0.18);
-  --header-bg: rgba(12, 20, 32, 0.92);
-  --footer-bg: #080e17;
-  --input-bg: #0f1a28;
-  --input-border: rgba(148, 163, 184, 0.26);
+  --border-color: #563128;
+  --header-bg: rgba(34, 17, 12, 0.96);
+  --footer-bg: #110805;
+  --input-bg: #321d17;
+  --input-border: #704236;
   --shadow-sm: 0 4px 14px rgba(0, 0, 0, 0.24);
   --shadow-md: 0 14px 35px rgba(0, 0, 0, 0.32);
   --shadow-lg: 0 22px 55px rgba(0, 0, 0, 0.42);
@@ -742,7 +742,7 @@ center > h2 {
 }
 
 :root[data-theme="dark"] .product-card-upgraded .img-container {
-  background: radial-gradient(circle at 50% 45%, rgba(255, 255, 255, 0.06), rgba(0, 0, 0, 0.35) 75%), #0f1a28 !important;
+  background: radial-gradient(circle at 50% 45%, rgba(255, 255, 255, 0.06), rgba(0, 0, 0, 0.35) 75%), #1a1512 !important;
   border-bottom: 1px solid rgba(255, 255, 255, 0.06);
 }
 
@@ -856,7 +856,7 @@ center > h2 {
 }
 :root[data-theme="dark"] .review-feed,
 :root[data-theme="dark"] .review-compose {
-  background: linear-gradient(145deg, rgba(26, 42, 61, 0.95), rgba(15, 26, 40, 0.98));
+  background: linear-gradient(145deg, rgba(38, 30, 26, 0.95), rgba(28, 22, 19, 0.98));
   border-color: rgba(255, 122, 26, 0.22);
   box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
 }
@@ -2596,10 +2596,10 @@ footer {
   border-color: var(--bs-orange, #ff7a1a);
 }
 :root[data-theme="dark"] .detail-price-card {
-  background: linear-gradient(135deg, rgba(233, 71, 35, 0.16), rgba(20, 33, 49, 0.96));
+  background: linear-gradient(135deg, rgba(233, 71, 35, 0.16), rgba(36, 30, 26, 0.96));
   border-color: rgba(255, 122, 26, 0.3);
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
-  background: linear-gradient(145deg, rgba(233, 56, 27, 0.14), rgba(20, 33, 49, 0.96));
+  background: linear-gradient(145deg, rgba(233, 56, 27, 0.14), rgba(34, 28, 24, 0.96));
   border-color: rgba(255, 122, 26, 0.35);
   box-shadow: 0 14px 36px rgba(0, 0, 0, 0.4);
 }
@@ -2891,7 +2891,7 @@ footer {
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.04);
 }
 :root[data-theme="dark"] .racket-configurator {
-  background: linear-gradient(145deg, rgba(26, 42, 61, 0.9), rgba(15, 26, 40, 0.95));
+  background: linear-gradient(145deg, rgba(42, 34, 30, 0.9), rgba(28, 22, 19, 0.95));
   border-color: rgba(255, 122, 26, 0.25);
 }
 .racket-configurator__heading {
@@ -3214,7 +3214,7 @@ footer {
     top: 100px;
 }
 :root[data-theme="dark"] .review-compose {
-    background: linear-gradient(145deg, rgba(26,42,61,0.95), rgba(15,26,40,0.98)) !important;
+    background: linear-gradient(145deg, rgba(38,30,26,0.95), rgba(28,22,19,0.98)) !important;
     border-color: rgba(255,255,255,0.08) !important;
     box-shadow: 0 12px 30px rgba(0,0,0,0.2) !important;
 }

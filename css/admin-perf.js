@@ -87,7 +87,7 @@
         bar.style.cssText = [
             'position:fixed', 'top:0', 'left:0', 'height:3px', 'width:0%',
             'z-index:99999', 'pointer-events:none', 'border-radius:0 2px 2px 0',
-            'background:#1F5D45',
+            'background:linear-gradient(90deg,#ff5520,#ff8a00,#ffb703)',
             'transition:width 0.1s linear'
         ].join(';');
         document.body.prepend(bar);
