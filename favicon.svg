@@ -1,11 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Badminton Store">
-    <defs>
-        <linearGradient id="badge" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stop-color="#ff6a2a"/>
-            <stop offset="1" stop-color="#d9361e"/>
-        </linearGradient>
-    </defs>
-    <rect width="64" height="64" rx="14" fill="url(#badge)"/>
-    <text x="32" y="45" font-family="Segoe UI, Tahoma, Arial, sans-serif" font-size="40" font-weight="900"
-          text-anchor="middle" fill="#ffffff">B</text>
+  <rect width="64" height="64" rx="14" fill="#1F5D45"/>
+  <g transform="translate(32 32) scale(.78) translate(-32 -32) rotate(40 32 32)" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <g stroke="#F4F1EA" stroke-width="3.6">
+      <path d="M26.5 44 15 11.5M29.3 44 23.4 9.6M32 44V9M34.7 44l5.9-34.4M37.5 44 49 11.5"/>
+      <path d="M20.2 27.6c7.9-2.2 15.7-2.2 23.6 0" stroke-width="2.8"/>
+      <path d="M15 11.5c2.6-1.2 5.4-1.8 8.4-1.9M23.4 9.6c2.8-.5 5.7-.7 8.6-.6m0 0c2.9-.1 5.8.1 8.6.6m0 0c3 .1 5.8.7 8.4 1.9" stroke-width="2.6"/>
+    </g>
+    <path d="M24.5 44h15v1.6a7.5 7.5 0 0 1-15 0Z" fill="#D19A2A" stroke="#D19A2A" stroke-width="1.6"/>
+  </g>
 </svg>

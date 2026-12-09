@@ -1,0 +1,315 @@
+/* =============================================================
+   COURT & CORK — giao diện admin (2026-12)
+   Lớp cuối cùng trong admin.html. Thanh bên kiểu "bảng điểm" màu mực,
+   nội dung nền phấn, màu chính xanh sân, nhấn vàng đầu cầu, đỏ chỉ cho
+   cảnh báo/xoá. Màu phẳng, viền mảnh, bo góc nhỏ, không phát sáng.
+   1. Bảng màu & biến cũ   4. Thẻ KPI & thẻ lớn    7. Nhãn, avatar
+   2. Kiểu chữ             5. Bảng                 8. Chat, AI, hộp thoại
+   3. Khung trang          6. Nút                  9. Tắt hiệu ứng "kiểu AI"
+   ============================================================= */
+
+/* ---------- 1. Bảng màu ---------- */
+html:root[data-theme] body.admin-body:not(.court-x) {
+    --c-paper: #F4F1EA; --c-card: #FFFDF8; --c-raised: #ECE7DC;
+    --c-ink: #1C211D; --c-muted: #5E665F; --c-line: #D9D2C3;
+    --c-court: #1F5D45; --c-court-d: #163F31; --c-court-t: #E3ECE5; --c-on-court: #FFFFFF;
+    --c-cork: #D19A2A; --c-cork-t: #F6EBD3; --c-red: #C8372D; --c-red-t: #F7E1DD; --c-ok: #2F7A4F;
+    --c-side: #1C211D; --c-side-ink: #ECE8DE; --c-side-muted: #9DA59C;
+    --c-shadow: 3px 3px 0 #1C211D;
+    --c-display: "Barlow Condensed", "Arial Narrow", "Segoe UI", sans-serif;
+    --c-body: "Be Vietnam Pro", "Segoe UI", Tahoma, Arial, sans-serif;
+}
+html:root[data-theme="dark"] body.admin-body:not(.court-x) {
+    --c-paper: #111512; --c-card: #1A201C; --c-raised: #232B25;
+    --c-ink: #ECE8DE; --c-muted: #9DA59C; --c-line: #2F3832;
+    --c-court: #5BAA84; --c-court-d: #7CC19F; --c-court-t: rgba(91, 170, 132, .14); --c-on-court: #0F1411;
+    --c-cork: #E3B04B; --c-cork-t: rgba(227, 176, 75, .14); --c-red: #E0564A; --c-red-t: rgba(224, 86, 74, .14); --c-ok: #6CC28E;
+    --c-side: #0C0F0D; --c-shadow: 3px 3px 0 #000;
+}
+/* Ánh xạ mọi họ biến cũ */
+html:root[data-theme] body.admin-body:not(.court-x) {
+    --bs-red: var(--c-court) !important; --bs-red-deep: var(--c-court-d) !important; --bs-orange: var(--c-court) !important;
+    --bs-orange-soft: var(--c-court-t) !important; --bs-ink: var(--c-ink) !important; --bs-muted: var(--c-muted) !important;
+    --bs-bg: var(--c-paper) !important; --bs-card: var(--c-card) !important; --bs-line: var(--c-line) !important; --bs-shadow: none !important;
+    --v2-accent: var(--c-court) !important; --v2-accent-2: var(--c-cork) !important; --v2-surface: var(--c-card) !important;
+    --v2-surface-2: var(--c-raised) !important; --v2-line: var(--c-line) !important; --v2-ink: var(--c-ink) !important; --v2-muted: var(--c-muted) !important;
+    --v2-radius: 10px !important; --v2-success: var(--c-ok) !important; --v2-warning: var(--c-cork) !important; --v2-danger: var(--c-red) !important; --v2-info: var(--c-court) !important;
+    --an-accent: var(--c-court) !important; --an-accent-2: var(--c-court) !important; --an-accent-3: var(--c-cork) !important; --an-hot: var(--c-red) !important;
+    --an-glass: var(--c-card) !important; --an-glass-line: var(--c-line) !important; --an-spot: transparent !important;
+    --an-orb-a: transparent !important; --an-orb-b: transparent !important; --an-orb-c: transparent !important;
+    --an-grad: linear-gradient(var(--c-court), var(--c-court)) !important;
+    --aai-accent: var(--c-court) !important; --aai-violet: var(--c-cork) !important; --aai-bg: var(--c-paper) !important; --aai-ink: var(--c-ink) !important;
+    --aai-line: var(--c-line) !important; --aai-muted: var(--c-muted) !important; --aai-surface: var(--c-card) !important;
+    --adm-accent: var(--c-court) !important; --adm-accent-2: var(--c-cork) !important; --adm-accent-3: var(--c-cork) !important;
+    --adm-danger: var(--c-red) !important; --adm-info: var(--c-court) !important; --adm-success: var(--c-ok) !important; --adm-warning: var(--c-cork) !important;
+    --adm-sidebar-bg: var(--c-side) !important; --adm-radius-lg: 14px !important; --adm-radius-md: 10px !important; --adm-radius-sm: 6px !important;
+    --adm-shadow-sm: none !important; --adm-shadow-md: none !important; --adm-shadow-lg: 0 12px 28px rgba(0, 0, 0, .16) !important;
+    background: var(--c-paper) !important; background-image: none !important; color: var(--c-ink) !important;
+}
+
+/* ---------- 2. Kiểu chữ ---------- */
+html:root[data-theme] body.admin-body:not(.court-x) { font-family: var(--c-body) !important; }
+html:root[data-theme] body.admin-body:not(.court-x) :is(input, select, textarea, button) { font-family: inherit !important; }
+html:root[data-theme] body.admin-body:not(.court-x) :is(h1, h2, h3, .admin-kpi-card strong, .admin-kpi-value, .stat-value, .admin-sidebar__heading strong) {
+    font-family: var(--c-display) !important; letter-spacing: .01em !important;
+}
+html:root[data-theme] body.admin-body:not(.court-x) :is(h1, h2, h3) :is(em, span[class*="grad"]),
+html:root[data-theme] body.admin-body:not(.court-x) :is([class*="gradient-text"]) {
+    background: none !important; -webkit-background-clip: border-box !important; background-clip: border-box !important;
+    -webkit-text-fill-color: currentColor !important; color: var(--c-court) !important; font-style: normal; animation: none !important; padding: 0 !important; box-shadow: none !important;
+}
+html:root[data-theme] body.admin-body:not(.court-x) p.eyebrow, html:root[data-theme] body.admin-body:not(.court-x) .eyebrow {
+    display: flex !important; align-items: center; gap: 10px; width: max-content; max-width: 100%;
+    background: none !important; border: 0 !important; box-shadow: none !important; padding: 0 !important;
+    color: var(--c-court) !important; -webkit-text-fill-color: currentColor !important;
+    font: 600 12px/1.2 var(--c-body) !important; letter-spacing: .14em !important; text-transform: uppercase;
+}
+html:root[data-theme] body.admin-body:not(.court-x) .eyebrow::before { content: "" !important; display: inline-block !important; position: static !important; width: 18px !important; height: 2px !important; background: currentColor !important; border-radius: 0 !important; box-shadow: none !important; animation: none !important; }
+
+/* ---------- 3. Khung trang: thanh bên "bảng điểm" + thanh trên ---------- */
+html:root[data-theme] body.admin-body:not(.court-x) :is(.admin-shell, .admin-workspace, main.admin-main, .admin-content) { background: transparent !important; background-image: none !important; }
+html:root[data-theme] body.admin-body:not(.court-x) aside.admin-sidebar {
+    background: var(--c-side) !important; background-image: none !important; color: var(--c-side-ink) !important;
+    border: 0 !important; border-right: 1px solid rgba(236, 232, 222, .08) !important; box-shadow: none !important; border-radius: 0 !important;
+    -webkit-backdrop-filter: none !important; backdrop-filter: none !important;
+}
+html:root[data-theme] body.admin-body:not(.court-x) aside.admin-sidebar::before, html:root[data-theme] body.admin-body:not(.court-x) aside.admin-sidebar::after { display: none !important; }
+html:root[data-theme] body.admin-body:not(.court-x) .admin-sidebar__heading p { color: var(--c-side-muted) !important; }
+html:root[data-theme] body.admin-body:not(.court-x) .admin-sidebar__heading strong { color: #F4F1EA !important; font-size: 20px !important; font-weight: 800 !important; background: none !important; -webkit-text-fill-color: currentColor !important; }
+html:root[data-theme] body.admin-body:not(.court-x) .admin-emblem {
+    width: 38px !important; height: 38px !important; padding: 0 !important; display: grid !important; place-items: center;
+    background: transparent !important; border: 0 !important; border-radius: 0 !important; box-shadow: none !important;
+    color: #F4F1EA !important; font-size: 0 !important; animation: none !important;
+}
+html:root[data-theme] body.admin-body:not(.court-x) .admin-emblem .logo-svg { width: 100%; height: 100%; display: block; overflow: visible; }
+html:root[data-theme] body.admin-body:not(.court-x) .logo-svg .logo-cork { fill: #E3B04B; stroke: #E3B04B; }
+html:root[data-theme] body.admin-body:not(.court-x) .admin-nav__label { color: var(--c-side-muted) !important; letter-spacing: .14em !important; }
+html:root[data-theme] body.admin-body:not(.court-x) #adminNavigation > [data-admin-view] {
+    color: #C9CCC2 !important; background: transparent !important; background-image: none !important; border: 0 !important;
+    border-radius: 0 6px 6px 0 !important; box-shadow: none !important; position: relative;
+}
+html:root[data-theme] body.admin-body:not(.court-x) #adminNavigation > [data-admin-view]:hover:not(.is-active) { background: rgba(236, 232, 222, .06) !important; color: #F4F1EA !important; }
+html:root[data-theme] body.admin-body:not(.court-x) #adminNavigation > [data-admin-view].is-active {
+    background: rgba(236, 232, 222, .08) !important; color: #FFFFFF !important; box-shadow: inset 3px 0 0 #E3B04B !important;
+}
+html:root[data-theme] body.admin-body:not(.court-x) #adminNavigation > [data-admin-view] > span:first-child { color: inherit !important; background: transparent !important; box-shadow: none !important; }
+html:root[data-theme] body.admin-body:not(.court-x) #adminNavigation > [data-admin-view].is-active > span:first-child { color: #E3B04B !important; }
+html:root[data-theme] body.admin-body:not(.court-x) #adminNavigation :is(b, .admin-nav__badge, [class*="badge"]) { background: #E3B04B !important; color: #1C211D !important; box-shadow: none !important; border: 0 !important; }
+html:root[data-theme] body.admin-body:not(.court-x) :is(.ap-nav-indicator, .admin-nav-indicator, [class*="nav-indicator"]) { background: #E3B04B !important; box-shadow: none !important; }
+html:root[data-theme] body.admin-body:not(.court-x) .admin-sidebar :is(.admin-sidebar__account, .admin-mini-avatar, .admin-store-link, .admin-logout) { box-shadow: none !important; }
+html:root[data-theme] body.admin-body:not(.court-x) .admin-sidebar .admin-sidebar__account { background: rgba(236, 232, 222, .05) !important; border: 1px solid rgba(236, 232, 222, .1) !important; border-radius: 8px !important; color: #F4F1EA !important; }
+html:root[data-theme] body.admin-body:not(.court-x) .admin-sidebar .admin-sidebar__account :is(small, span) { color: var(--c-side-muted) !important; }
+html:root[data-theme] body.admin-body:not(.court-x) .admin-mini-avatar { background: #E3B04B !important; color: #1C211D !important; border: 0 !important; }
+html:root[data-theme] body.admin-body:not(.court-x) :is(.admin-store-link, .admin-logout) {
+    background: transparent !important; color: #C9CCC2 !important; border: 1px solid rgba(236, 232, 222, .18) !important; border-radius: 6px !important;
+}
+html:root[data-theme] body.admin-body:not(.court-x) :is(.admin-store-link, .admin-logout):hover { color: #E3B04B !important; border-color: #E3B04B !important; }
+
+html:root[data-theme] body.admin-body:not(.court-x) header.admin-topbar {
+    background: var(--c-card) !important; background-image: none !important; border: 0 !important; border-bottom: 1px solid var(--c-line) !important;
+    box-shadow: none !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; border-radius: 10px !important;
+}
+html:root[data-theme] body.admin-body:not(.court-x) :is(.an-topbar-line, header.admin-topbar::after) { display: none !important; }
+html:root[data-theme] body.admin-body:not(.court-x) header.admin-topbar :is(h1, h2) { color: var(--c-ink) !important; }
+html:root[data-theme] body.admin-body:not(.court-x) :is(.admin-search, .ap-palette-trigger) {
+    background: var(--c-paper) !important; border: 1px solid var(--c-line) !important; border-radius: 6px !important; box-shadow: none !important; color: var(--c-muted) !important;
+}
+html:root[data-theme] body.admin-body:not(.court-x) kbd { background: var(--c-card) !important; color: var(--c-muted) !important; border: 1px solid var(--c-line) !important; box-shadow: 0 1px 0 var(--c-line) !important; border-radius: 4px !important; }
+html:root[data-theme] body.admin-body:not(.court-x) :is(#adminLive, .admin-live) { background: var(--c-court-t) !important; color: var(--c-court) !important; border-color: transparent !important; box-shadow: none !important; }
+html:root[data-theme] body.admin-body:not(.court-x) :is(#adminServerDot, .admin-live__dot, [class*="live"] [class*="dot"]) { background: var(--c-ok) !important; box-shadow: none !important; }
+html:root[data-theme] body.admin-body:not(.court-x) .an-clock { color: var(--c-ink) !important; font-family: var(--c-display) !important; background: transparent !important; }
+html:root[data-theme] body.admin-body:not(.court-x) :is(.admin-topbar, .admin-topbar *) :is(button, .icon-button):not(.admin-primary) { box-shadow: none !important; }
+
+/* ---------- 4. Thẻ KPI & thẻ lớn ---------- */
+html:root[data-theme] body.admin-body:not(.court-x) :is(.admin-card, .stat-card, .top-product-card, .funnel-step, .system-health-bar, .admin-list-item, .admin-approval-intro, .an-card-table) {
+    background: var(--c-card) !important; background-image: none !important; border: 1px solid var(--c-line) !important;
+    border-radius: 10px !important; box-shadow: none !important; color: var(--c-ink) !important;
+    -webkit-backdrop-filter: none !important; backdrop-filter: none !important;
+}
+html:root[data-theme] body.admin-body:not(.court-x) :is(.admin-card, .stat-card, .admin-approval-intro)::before,
+html:root[data-theme] body.admin-body:not(.court-x) :is(.admin-card, .stat-card, .admin-approval-intro)::after { background: none !important; box-shadow: none !important; }
+html:root[data-theme] body.admin-body:not(.court-x) .admin-card:hover { border-color: var(--c-line) !important; box-shadow: none !important; }
+html:root[data-theme] body.admin-body:not(.court-x) article.admin-kpi-card {
+    background: var(--c-card) !important; background-image: none !important; border: 1px solid var(--c-line) !important;
+    border-top: 4px solid var(--kc, var(--c-court)) !important; border-radius: 10px !important; box-shadow: none !important;
+}
+html:root[data-theme] body.admin-body:not(.court-x) article.admin-kpi-card:nth-child(4n+2) { --kc: var(--c-cork); }
+html:root[data-theme] body.admin-body:not(.court-x) article.admin-kpi-card:nth-child(4n+3) { --kc: var(--c-red); }
+html:root[data-theme] body.admin-body:not(.court-x) article.admin-kpi-card:nth-child(4n+4) { --kc: var(--c-ink); }
+html:root[data-theme] body.admin-body:not(.court-x) article.admin-kpi-card:hover { border-color: var(--c-ink) !important; border-top-color: var(--kc, var(--c-court)) !important; box-shadow: var(--c-shadow) !important; }
+html:root[data-theme] body.admin-body:not(.court-x) article.admin-kpi-card :is(strong, .admin-kpi-value) { color: var(--c-ink) !important; font-weight: 800 !important; background: none !important; -webkit-text-fill-color: currentColor !important; }
+html:root[data-theme] body.admin-body:not(.court-x) article.admin-kpi-card :is(small, span:not(.admin-kpi-icon)) { color: var(--c-muted) !important; }
+html:root[data-theme] body.admin-body:not(.court-x) .admin-kpi-icon {
+    background: color-mix(in srgb, var(--kc, var(--c-court)) 14%, transparent) !important; background-image: none !important;
+    color: var(--kc, var(--c-court)) !important; border: 0 !important; border-radius: 6px !important; box-shadow: none !important; animation: none !important;
+}
+html:root[data-theme] body.admin-body:not(.court-x) article.admin-kpi-card svg :is(path, polyline, line) { stroke: var(--kc, var(--c-court)) !important; }
+html:root[data-theme] body.admin-body:not(.court-x) article.admin-kpi-card svg :is([fill]:not([fill="none"]), area) { fill: color-mix(in srgb, var(--kc, var(--c-court)) 12%, transparent) !important; }
+html:root[data-theme] body.admin-body:not(.court-x) .stat-icon { background: var(--c-court-t) !important; background-image: none !important; color: var(--c-court) !important; box-shadow: none !important; border-radius: 6px !important; }
+html:root[data-theme] body.admin-body:not(.court-x) .stat-icon.red { background: var(--c-red-t) !important; color: var(--c-red) !important; }
+html:root[data-theme] body.admin-body:not(.court-x) :is(.stat-icon.orange, .stat-icon.gold) { background: var(--c-cork-t) !important; color: #8A6418 !important; }
+html:root[data-theme="dark"] body.admin-body:not(.court-x) :is(.stat-icon.orange, .stat-icon.gold) { color: var(--c-cork) !important; }
+html:root[data-theme] body.admin-body:not(.court-x) .stat-sparkline, html:root[data-theme] body.admin-body:not(.court-x) .stat-sparkline path { stroke: var(--c-court) !important; color: var(--c-court) !important; border-color: transparent !important; }
+html:root[data-theme] body.admin-body:not(.court-x) .stat-card { border-top: 3px solid var(--c-court) !important; }
+html:root[data-theme] body.admin-body:not(.court-x) :is(.funnel-badge-rate, .rate-val) { color: var(--c-court) !important; border-color: var(--c-court) !important; background: var(--c-court-t) !important; box-shadow: none !important; }
+html:root[data-theme] body.admin-body:not(.court-x) .top-product-rank { background: var(--c-raised) !important; background-image: none !important; color: var(--c-ink) !important; box-shadow: none !important; border-radius: 6px !important; }
+html:root[data-theme] body.admin-body:not(.court-x) .top-product-rank--1 { background: var(--c-cork) !important; color: #1C211D !important; }
+html:root[data-theme] body.admin-body:not(.court-x) .top-product-rank--2 { background: #9DA59C !important; color: #1C211D !important; }
+html:root[data-theme] body.admin-body:not(.court-x) .top-product-rank--3 { background: #B08156 !important; color: #FFFFFF !important; }
+html:root[data-theme] body.admin-body:not(.court-x) :is(.btn-health-action, .admin-chart-pill) {
+    background: var(--c-card) !important; background-image: none !important; color: var(--c-ink) !important; border: 1px solid var(--c-line) !important; border-radius: 6px !important; box-shadow: none !important;
+}
+html:root[data-theme] body.admin-body:not(.court-x) :is(.btn-health-action, .admin-chart-pill):hover { border-color: var(--c-court) !important; color: var(--c-court) !important; translate: none !important; }
+html:root[data-theme] body.admin-body:not(.court-x) .admin-chart-pill.is-active { background: var(--c-court) !important; border-color: var(--c-court) !important; color: var(--c-on-court) !important; }
+html:root[data-theme] body.admin-body:not(.court-x) .legend-indicator { background: var(--c-court) !important; box-shadow: none !important; }
+html:root[data-theme] body.admin-body:not(.court-x) .admin-approval-intro { border-left: 4px solid var(--c-cork) !important; }
+html:root[data-theme] body.admin-body:not(.court-x) :is(.admin-list-item__value) { color: var(--c-court) !important; }
+
+/* ---------- 5. Bảng ---------- */
+html:root[data-theme] body.admin-body:not(.court-x) .admin-table-wrap { border-color: var(--c-line) !important; border-radius: 10px !important; background: var(--c-card) !important; }
+html:root[data-theme] body.admin-body:not(.court-x) .admin-table-wrap table thead th,
+html:root[data-theme] body.admin-body:not(.court-x) :is(th, th.ap-sortable) {
+    background: var(--c-raised) !important; background-image: none !important; color: var(--c-muted) !important;
+    font-family: var(--c-display) !important; font-size: 13px !important; font-weight: 700 !important; letter-spacing: .05em !important; text-transform: uppercase;
+    box-shadow: inset 0 -1px 0 var(--c-line) !important; border-color: var(--c-line) !important;
+}
+html:root[data-theme] body.admin-body:not(.court-x) th.ap-sortable[aria-sort]:not([aria-sort="none"]) { color: var(--c-court) !important; }
+html:root[data-theme] body.admin-body:not(.court-x) td { border-color: var(--c-line) !important; color: var(--c-ink); }
+html:root[data-theme] body.admin-body:not(.court-x) tbody tr:hover > td { background: var(--c-paper) !important; }
+html:root[data-theme] body.admin-body:not(.court-x) :is(tr.admin-order-detail-row, tr[class*="detail"]) > td { background: var(--c-paper) !important; }
+html:root[data-theme] body.admin-body:not(.court-x) :is(.admin-order-detail, .admin-product-detail) { background: var(--c-card) !important; border: 1px solid var(--c-line) !important; box-shadow: none !important; border-radius: 10px !important; color: var(--c-ink) !important; }
+html:root[data-theme] body.admin-body:not(.court-x) :is(.admin-order-summary > div, .admin-order-items, .admin-order-item, .admin-order-shipping, .admin-order-timeline, .admin-order-proof) { background: var(--c-paper) !important; border-color: var(--c-line) !important; color: var(--c-ink) !important; }
+html:root[data-theme] body.admin-body:not(.court-x) :is(.admin-toolbar, .ap-table-tools) { border-color: var(--c-line) !important; background: transparent !important; box-shadow: none !important; }
+html:root[data-theme] body.admin-body:not(.court-x) .v2-skeleton { background: linear-gradient(90deg, var(--c-raised) 0%, var(--c-line) 40%, var(--c-raised) 80%) 0 0 / 300% 100% !important; }
+
+/* ---------- 6. Nút ---------- */
+html:root[data-theme] body.admin-body:not(.court-x) :is(.admin-primary, .admin-view .admin-toolbar > button, .aai-send, .admin-pill-btn.is-active, button.is-active:not(.admin-chart-pill)) {
+    background: var(--c-court) !important; background-image: none !important; color: var(--c-on-court) !important;
+    border: 1px solid var(--c-court) !important; border-radius: 6px !important; box-shadow: none !important; text-shadow: none !important;
+}
+html:root[data-theme] body.admin-body:not(.court-x) :is(.admin-primary, .admin-view .admin-toolbar > button, .aai-send):hover {
+    background: var(--c-court-d) !important; border-color: var(--c-court-d) !important; box-shadow: var(--c-shadow) !important; translate: -2px -2px !important;
+}
+html:root[data-theme] body.admin-body:not(.court-x) :is(.admin-primary, .admin-view .admin-toolbar > button)::before,
+html:root[data-theme] body.admin-body:not(.court-x) :is(.admin-primary, .admin-view .admin-toolbar > button)::after { display: none !important; }
+html:root[data-theme] body.admin-body:not(.court-x) :is(.admin-detail-button, .soft-button, .admin-pill-btn:not(.is-active), .ap-copy, .aai-attach, .aai-starter, td button:not(.danger)) {
+    background: var(--c-card) !important; background-image: none !important; color: var(--c-ink) !important;
+    border: 1px solid var(--c-line) !important; border-radius: 6px !important; box-shadow: none !important;
+}
+html:root[data-theme] body.admin-body:not(.court-x) :is(.admin-detail-button, .soft-button, .admin-pill-btn:not(.is-active), .ap-copy, .aai-starter, td button:not(.danger)):hover { border-color: var(--c-court) !important; color: var(--c-court) !important; }
+html:root[data-theme] body.admin-body:not(.court-x) :is(button.danger, td :is(button, a).danger, .admin-danger) {
+    background: transparent !important; background-image: none !important; color: var(--c-red) !important;
+    border: 1px solid color-mix(in srgb, var(--c-red) 45%, transparent) !important; border-radius: 6px !important; box-shadow: none !important;
+}
+html:root[data-theme] body.admin-body:not(.court-x) :is(button.danger, td :is(button, a).danger, .admin-danger):hover { background: var(--c-red) !important; color: #FFFFFF !important; border-color: var(--c-red) !important; }
+html:root[data-theme] body.admin-body:not(.court-x) .v2-ripple { background: currentColor !important; opacity: .18 !important; }
+
+/* ---------- 7. Nhãn, avatar ---------- */
+html:root[data-theme] body.admin-body:not(.court-x) :is(.admin-badge, .v2-pill) { border-radius: 4px !important; box-shadow: none !important; background-image: none !important; font-weight: 700 !important; }
+html:root[data-theme] body.admin-body:not(.court-x) .admin-badge:not([class*="admin-badge--"]) { background: var(--c-cork-t) !important; color: #8A6418 !important; border-color: transparent !important; }
+html:root[data-theme="dark"] body.admin-body:not(.court-x) .admin-badge:not([class*="admin-badge--"]) { color: var(--c-cork) !important; }
+html:root[data-theme] body.admin-body:not(.court-x) :is(.admin-badge--success, .v2-pill--success, .v2-pill--ok) { background: var(--c-court-t) !important; color: var(--c-ok) !important; border-color: transparent !important; }
+html:root[data-theme] body.admin-body:not(.court-x) :is(.admin-badge--danger, .v2-pill--danger) { background: var(--c-red-t) !important; color: var(--c-red) !important; border-color: transparent !important; }
+html:root[data-theme] body.admin-body:not(.court-x) :is(.admin-badge--warning, .v2-pill--warning, .v2-pill--warn) { background: var(--c-cork-t) !important; color: #8A6418 !important; border-color: transparent !important; }
+html:root[data-theme="dark"] body.admin-body:not(.court-x) :is(.admin-badge--warning, .v2-pill--warning, .v2-pill--warn) { color: var(--c-cork) !important; }
+html:root[data-theme] body.admin-body:not(.court-x) :is(.admin-badge--info, .v2-pill--info) { background: var(--c-raised) !important; color: var(--c-ink) !important; border-color: transparent !important; }
+html:root[data-theme] body.admin-body:not(.court-x) :is(i.admin-user-avatar, .admin-list-item__avatar, .store-admin-chat__avatar, .v2-activity-icon) {
+    background: var(--c-court-t) !important; background-image: none !important; color: var(--c-court) !important; border: 0 !important; box-shadow: none !important;
+}
+html:root[data-theme] body.admin-body:not(.court-x) .store-admin-chat__avatar--contact { background: var(--c-cork-t) !important; color: #8A6418 !important; }
+html:root[data-theme] body.admin-body:not(.court-x) .admin-badge, html:root[data-theme] body.admin-body:not(.court-x) .admin-badge:not([class*="admin-badge--"]) { animation: none !important; }
+@media (prefers-reduced-motion: no-preference) {
+    html:root[data-theme] body.admin-body:not(.court-x) .admin-badge:not([class*="admin-badge--"]) { animation: court-pending 2.4s ease-in-out infinite !important; }
+}
+@keyframes court-pending { 0%, 100% { box-shadow: 0 0 0 0 rgba(209, 154, 42, 0); } 50% { box-shadow: 0 0 0 3px rgba(209, 154, 42, .25); } }
+
+/* ---------- 8. Chat, AI, hộp thoại, biểu mẫu ---------- */
+html:root[data-theme] body.admin-body:not(.court-x) :is(.store-admin-chat__list, .store-admin-chat__conversation, .store-admin-chat__contact, .store-admin-chat__reply, .aai-chat, .aai-composer, .aai-head) {
+    background: var(--c-card) !important; background-image: none !important; border-color: var(--c-line) !important; box-shadow: none !important; color: var(--c-ink) !important;
+}
+html:root[data-theme] body.admin-body:not(.court-x) :is(.store-admin-chat__messages) { background: var(--c-paper) !important; background-image: none !important; }
+html:root[data-theme] body.admin-body:not(.court-x) [class*="store-admin-chat__message"]:not([class*="messages"]) { background: var(--c-card) !important; border-color: var(--c-line) !important; color: var(--c-ink) !important; }
+html:root[data-theme] body.admin-body:not(.court-x) [class*="store-admin-chat__message"]:is(.is-mine, .is-admin, .is-staff) { background: var(--c-court) !important; border-color: var(--c-court) !important; color: var(--c-on-court) !important; }
+html:root[data-theme] body.admin-body:not(.court-x) [class*="store-admin-chat__message"]:is(.is-mine, .is-admin, .is-staff) * { color: inherit !important; }
+html:root[data-theme] body.admin-body:not(.court-x) .aai-state { border-color: var(--c-line) !important; color: var(--c-muted) !important; background: var(--c-raised) !important; }
+html:root[data-theme] body.admin-body:not(.court-x) .aai-state:not(.is-off) { color: var(--c-ok) !important; background: var(--c-court-t) !important; }
+html:root[data-theme] body.admin-body:not(.court-x) .aai-kpis__empty { border-color: var(--c-line) !important; color: var(--c-muted) !important; }
+
+html:root[data-theme] body.admin-body:not(.court-x) :is(dialog.admin-dialog, .admin-dialog__form, .ap-palette__panel) {
+    background: var(--c-card) !important; background-image: none !important; color: var(--c-ink) !important;
+    border: 1px solid var(--c-line) !important; border-radius: 12px !important; box-shadow: 0 18px 40px rgba(0, 0, 0, .22) !important;
+}
+html:root[data-theme] body.admin-body:not(.court-x) :is(.admin-dialog__heading, .admin-dialog__actions) {
+    background: var(--c-card) !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; border-color: var(--c-line) !important;
+}
+html:root[data-theme] body.admin-body:not(.court-x) dialog.admin-dialog::backdrop,
+html:root[data-theme] body.admin-body:not(.court-x) .ap-palette__backdrop { background: rgba(17, 21, 18, .55) !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+html:root[data-theme] body.admin-body:not(.court-x) dialog.admin-dialog :is(button:not(.admin-primary):not([data-close-dialog]):not(.ap-copy):not(.danger)) {
+    background: var(--c-card) !important; border-color: var(--c-line) !important; color: var(--c-ink) !important;
+}
+html:root[data-theme] body.admin-body:not(.court-x) :is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]), textarea, select) {
+    background-color: var(--c-card) !important; border-color: var(--c-line) !important; color: var(--c-ink) !important; border-radius: 6px !important; box-shadow: none !important;
+}
+html:root[data-theme] body.admin-body:not(.court-x) :is(input, textarea, select):focus { border-color: var(--c-court) !important; box-shadow: 0 0 0 3px var(--c-court-t) !important; outline: none !important; }
+html:root[data-theme] body.admin-body:not(.court-x) :is(input[type="checkbox"], input[type="radio"], input[type="range"]) { accent-color: var(--c-court); }
+html:root[data-theme] body.admin-body:not(.court-x) :is(.ap-palette__item[aria-selected="true"], .ap-palette__item.is-active) { background: var(--c-court-t) !important; color: var(--c-court) !important; }
+html:root[data-theme] body.admin-body:not(.court-x) :is(.ap-palette__icon) { background: var(--c-raised) !important; color: var(--c-ink) !important; box-shadow: none !important; }
+html:root[data-theme] body.admin-body:not(.court-x) :is(.v2-notice-phone) { background: var(--c-raised) !important; background-image: none !important; border-color: var(--c-line) !important; }
+html:root[data-theme] body.admin-body:not(.court-x) :is(.v2-notice-card) { background: var(--c-card) !important; border-color: var(--c-line) !important; box-shadow: none !important; }
+html:root[data-theme] body.admin-body:not(.court-x) .v2-notice-bell { background: var(--c-cork) !important; background-image: none !important; box-shadow: none !important; color: #1C211D !important; }
+html:root[data-theme] body.admin-body:not(.court-x) .v2-notice-checks li.is-ok::before { background: var(--c-ok) !important; border-color: var(--c-ok) !important; }
+
+/* ---------- 9. Tắt hiệu ứng "kiểu AI" ---------- */
+html:root[data-theme] body.admin-body:not(.court-x) :is(.an-aurora, .an-ambient, .an-spot, .an-sheen, .nova-cursor, .nova-aurora) { display: none !important; }
+html:root[data-theme] body.admin-body:not(.court-x) :is(.an-spot-host)::before, html:root[data-theme] body.admin-body:not(.court-x) :is(.an-spot-host)::after { background: none !important; }
+html:root[data-theme] body.admin-body:not(.court-x) article.admin-kpi-card { background-position: 0 0 !important; }
+html:root[data-theme] body.admin-body:not(.court-x) .admin-kpi-card:hover .admin-kpi-icon { animation: none !important; }
+html:root[data-theme] body.admin-body:not(.court-x) [class*="glow"] { box-shadow: none !important; }
+
+/* ---------- 10. Biểu đồ: đường doanh thu xanh sân, đường lượt xem vàng đầu cầu ---------- */
+html:root[data-theme] body.admin-body:not(.court-x) .an-line-total { stroke: var(--c-court) !important; filter: none !important; }
+html:root[data-theme] body.admin-body:not(.court-x) .an-line-visit { stroke: var(--c-cork) !important; filter: none !important; }
+html:root[data-theme] body.admin-body:not(.court-x) :is(.an-point-1, .core-1) { stroke: var(--c-court) !important; fill: var(--c-court) !important; }
+html:root[data-theme] body.admin-body:not(.court-x) :is(.an-point-2, .core-2) { stroke: var(--c-cork) !important; fill: var(--c-cork) !important; }
+html:root[data-theme] body.admin-body:not(.court-x) .halo-1 { stroke: var(--c-court) !important; }
+html:root[data-theme] body.admin-body:not(.court-x) .halo-2 { stroke: var(--c-cork) !important; }
+html:root[data-theme] body.admin-body:not(.court-x) .an-area { fill: color-mix(in srgb, var(--c-court) 10%, transparent) !important; }
+html:root[data-theme] body.admin-body:not(.court-x) .an-crosshair { stroke: color-mix(in srgb, var(--c-ink) 30%, transparent) !important; }
+html:root[data-theme] body.admin-body:not(.court-x) .an-axis-pill-bg { stroke: var(--c-line) !important; fill: var(--c-card) !important; }
+html:root[data-theme] body.admin-body:not(.court-x) .an-axis-pill-text { fill: var(--c-court) !important; }
+html:root[data-theme] body.admin-body:not(.court-x) .an-grid { stroke: var(--c-line) !important; }
+html:root[data-theme] body.admin-body:not(.court-x) .an-axis { fill: var(--c-muted) !important; }
+html:root[data-theme] body.admin-body:not(.court-x) .an-dot-total { background: var(--c-court) !important; box-shadow: none !important; }
+html:root[data-theme] body.admin-body:not(.court-x) .an-dot-visit { background: var(--c-cork) !important; box-shadow: none !important; }
+html:root[data-theme] body.admin-body:not(.court-x) .admin-chart-total-stat { color: var(--c-court) !important; }
+html:root[data-theme] body.admin-body:not(.court-x) .admin-donut-cyber-ring { stroke: transparent !important; }
+html:root[data-theme] body.admin-body:not(.court-x) .admin-donut-seg { filter: none !important; }
+/* Phễu chuyển đổi: các bậc dùng sắc của bảng màu, màu phẳng */
+html:root[data-theme] body.admin-body:not(.court-x) .funnel-bar-fill { background-image: none !important; box-shadow: none !important; }
+html:root[data-theme] body.admin-body:not(.court-x) .funnel-bar-fill.fill-blue { background-color: #4F7F9A !important; }
+html:root[data-theme] body.admin-body:not(.court-x) .funnel-bar-fill.fill-orange { background-color: var(--c-cork) !important; }
+html:root[data-theme] body.admin-body:not(.court-x) .funnel-bar-fill.fill-purple { background-color: #B08156 !important; }
+html:root[data-theme] body.admin-body:not(.court-x) .funnel-bar-fill.fill-green { background-color: var(--c-court) !important; }
+/* Thẻ thống kê nhỏ: viền trên theo màu biểu tượng */
+html:root[data-theme] body.admin-body:not(.court-x) .stat-card:has(.stat-icon.red) { border-top-color: var(--c-red) !important; }
+html:root[data-theme] body.admin-body:not(.court-x) .stat-card:has(.stat-icon.orange, .stat-icon.gold) { border-top-color: var(--c-cork) !important; }
+html:root[data-theme] body.admin-body:not(.court-x) .stat-card:has(.stat-icon.purple) { border-top-color: #B08156 !important; }
+html:root[data-theme] body.admin-body:not(.court-x) .stat-card:has(.stat-icon.green) { border-top-color: var(--c-court) !important; }
+html:root[data-theme] body.admin-body:not(.court-x) .stat-card:has(.stat-icon.blue) { border-top-color: #4F7F9A !important; }
+html:root[data-theme] body.admin-body:not(.court-x) .stat-icon.purple { background: rgba(176, 129, 86, .16) !important; color: #8A5E37 !important; }
+html:root[data-theme] body.admin-body:not(.court-x) .stat-icon.blue { background: rgba(79, 127, 154, .16) !important; color: #3E6A82 !important; }
+html:root[data-theme] body.admin-body:not(.court-x) .stat-icon.green { background: var(--c-court-t) !important; color: var(--c-court) !important; }
+html:root[data-theme] body.admin-body:not(.court-x) .stat-card .stat-sparkline:is(*) { stroke: currentColor !important; }
+html:root[data-theme] body.admin-body:not(.court-x) .top-product-progress-fill { background: var(--c-court) !important; background-image: none !important; box-shadow: none !important; }
+html:root[data-theme] body.admin-body:not(.court-x) .pill-dot--orange { background: var(--c-court) !important; box-shadow: none !important; }
+html:root[data-theme] body.admin-body:not(.court-x) .pill-dot--blue { background: var(--c-cork) !important; box-shadow: none !important; }
+html:root[data-theme] body.admin-body:not(.court-x) .pill-dot--dual { background: linear-gradient(90deg, var(--c-court) 50%, var(--c-cork) 50%) !important; box-shadow: none !important; }
+html:root[data-theme] body.admin-body:not(.court-x) .admin-chart-card strong:not([class]) { color: var(--c-court) !important; border-color: var(--c-line) !important; }
+html:root[data-theme] body.admin-body:not(.court-x) :is(.health-icon, .step-icon) { border-color: var(--c-line) !important; box-shadow: none !important; background-image: none !important; }
+html:root[data-theme] body.admin-body:not(.court-x) .step-icon { background-color: var(--c-raised) !important; color: var(--c-ink) !important; }
+html:root[data-theme] body.admin-body:not(.court-x) .step-icon.step-green { color: var(--c-court) !important; }
+html:root[data-theme] body.admin-body:not(.court-x) .step-icon.step-orange { color: var(--c-cork) !important; }
+html:root[data-theme] body.admin-body:not(.court-x) :is(.admin-chart-card, .admin-status-card) strong { color: var(--c-ink) !important; }
+html:root[data-theme] body.admin-body:not(.court-x) .admin-chart-total-stat { color: var(--c-court) !important; }
+html:root[data-theme] body.admin-body:not(.court-x) .admin-emblem::before, html:root[data-theme] body.admin-body:not(.court-x) .admin-emblem::after { display: none !important; }
+html:root[data-theme] body.admin-body:not(.court-x) .admin-topbar :is(h1, h2)::after { background: var(--c-court) !important; background-image: none !important; box-shadow: none !important; height: 2px !important; animation: none !important; }
