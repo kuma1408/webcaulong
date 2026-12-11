@@ -1,0 +1,161 @@
+/* =============================================================
+   GRAPHITE — bảng màu mới cho CHẾ ĐỘ TỐI (2026-12)
+   Chỉ tác động khi html[data-theme="dark"]; giao diện sáng giữ nguyên.
+   Nền than chì trung tính thay cho navy/nâu lẫn lộn của các lớp cũ,
+   màu chủ đạo vẫn là cam đỏ của thương hiệu.
+   Nạp sau cùng qua auth.js cho cả cửa hàng và admin.
+   ============================================================= */
+
+html:root[data-theme="dark"], html:root[data-theme="dark"] body:not(.gx), html:root[data-theme="dark"] .dark-theme:not(.gx) {
+    --g-bg: #131313;          /* nền trang */
+    --g-deep: #0d0d0d;        /* footer, thanh trên cùng */
+    --g-surface: #1b1b1d;     /* thẻ, panel */
+    --g-raised: #242427;      /* ô nhập, hàng hover, bề mặt nổi */
+    --g-line: #2e2e32;        /* viền */
+    --g-ink: #f4f1ec;         /* chữ chính (trắng ngà ấm) */
+    --g-muted: #a8a39c;       /* chữ phụ */
+    --g-accent: #ff6a2b;      /* cam đỏ thương hiệu, sáng hơn chút cho nền tối */
+    --g-accent-2: #ff8f4a;
+    --g-hot: #ef3b45;
+    --g-accent-soft: rgba(255, 106, 43, .14);
+    --g-shadow: 0 18px 44px rgba(0, 0, 0, .45);
+
+    /* account.css / auth.js */
+    --bs-red: var(--g-accent) !important; --bs-red-deep: #e84a1e !important; --bs-orange: var(--g-accent-2) !important;
+    --bs-orange-soft: var(--g-accent-soft) !important; --bs-ink: var(--g-ink) !important; --bs-muted: var(--g-muted) !important;
+    --bs-bg: var(--g-bg) !important; --bs-card: var(--g-surface) !important; --bs-line: var(--g-line) !important;
+    --bs-shadow: var(--g-shadow) !important;
+    /* home.css */
+    --ink: var(--g-ink) !important; --ink-soft: #d9d4cc !important; --paper: var(--g-bg) !important;
+    --surface: var(--g-surface) !important; --surface-strong: var(--g-raised) !important; --muted: var(--g-muted) !important;
+    --line: var(--g-line) !important; --hero: var(--g-surface) !important;
+    /* site-refresh.css */
+    --bg-color: var(--g-bg) !important; --card-bg: var(--g-surface) !important; --text-color: var(--g-ink) !important;
+    --text-muted: var(--g-muted) !important; --primary-soft: var(--g-accent-soft) !important; --border-color: var(--g-line) !important;
+    --header-bg: rgba(19, 19, 19, .94) !important; --footer-bg: var(--g-deep) !important;
+    --input-bg: var(--g-raised) !important; --input-border: #3a3a3f !important;
+    /* sport-system.css */
+    --sport-carbon: var(--g-bg) !important; --sport-titanium: var(--g-surface) !important; --sport-card: var(--g-surface) !important;
+    --sport-card-strong: var(--g-raised) !important; --sport-white: var(--g-ink) !important; --sport-muted: var(--g-muted) !important;
+    --sport-line: var(--g-line) !important; --sport-glass: rgba(27, 27, 29, .82) !important;
+    /* visual-refresh.css */
+    --vr-bg: var(--g-bg) !important; --vr-surface: var(--g-surface) !important; --vr-ink: var(--g-ink) !important;
+    --vr-muted: var(--g-muted) !important; --vr-line: var(--g-line) !important;
+    /* nova.css */
+    --nova-base: var(--g-bg) !important; --nova-ink: var(--g-ink) !important;
+    --nova-glass: rgba(19, 19, 19, .78) !important; --nova-glass-line: rgba(255, 255, 255, .07) !important;
+    --nova-orb-c: rgba(255, 143, 74, .08) !important;
+    /* contact.css, wishlist.css */
+    --contact-ink: var(--g-ink) !important; --contact-muted: var(--g-muted) !important; --contact-line: var(--g-line) !important;
+    --contact-card: var(--g-surface) !important; --contact-bg: var(--g-bg) !important; --contact-soft: var(--g-raised) !important;
+    --wish-bg: var(--g-bg) !important; --wish-card: var(--g-surface) !important; --wish-ink: var(--g-ink) !important;
+    --wish-muted: var(--g-muted) !important; --wish-line: var(--g-line) !important;
+}
+
+/* Admin: các họ biến riêng (khai báo trên body.admin-body) */
+html:root[data-theme="dark"] body.admin-body {
+    --bs-bg: var(--g-bg) !important; --bs-card: var(--g-surface) !important; --bs-line: var(--g-line) !important;
+    --bs-ink: var(--g-ink) !important; --bs-muted: var(--g-muted) !important;
+    --v2-accent: var(--g-accent) !important; --v2-accent-2: var(--g-accent-2) !important;
+    --v2-surface: var(--g-surface) !important; --v2-surface-2: var(--g-raised) !important; --v2-line: var(--g-line) !important;
+    --v2-ink: var(--g-ink) !important; --v2-muted: var(--g-muted) !important;
+    --aai-bg: var(--g-bg) !important; --aai-ink: var(--g-ink) !important; --aai-line: var(--g-line) !important;
+    --aai-muted: var(--g-muted) !important; --aai-surface: var(--g-surface) !important;
+    --an-glass: rgba(27, 27, 29, .82) !important; --an-glass-line: rgba(255, 255, 255, .07) !important;
+}
+
+/* Cửa sổ chat dùng biến riêng trên chính nó */
+html:root[data-theme="dark"] .store-chat-window {
+    --chat-ink: var(--g-ink) !important; --chat-muted: var(--g-muted) !important;
+    --chat-surface: var(--g-surface) !important; --chat-line: var(--g-line) !important;
+}
+
+/* Nền trang */
+/* Chỉ tô html; body.nova-ambient cố ý trong suốt để lộ nền động phía sau */
+html:root[data-theme="dark"] { background-color: var(--g-bg) !important; }
+html:root[data-theme="dark"] body:not(.gx):not(.nova-ambient) { background-color: var(--g-bg) !important; }
+html:root[data-theme="dark"] body:not(.gx) { color: var(--g-ink); }
+
+/* ---------- Thành phần còn gán cứng navy/nâu ---------- */
+html:root[data-theme="dark"] body:not(.gx) :is(.topline, .top-line) { background: var(--g-deep) !important; border-color: var(--g-line) !important; }
+html:root[data-theme="dark"] body:not(.gx) :is(.site-search, .bs-search) { background: var(--g-raised) !important; border-color: #3a3a3f !important; }
+html:root[data-theme="dark"] body:not(.gx) :is(.primary-nav__catalog, .bs-nav__catalog) { background: var(--g-surface) !important; border-color: var(--g-line) !important; }
+html:root[data-theme="dark"] body:not(.gx) .primary-nav__catalog-grid a { background: var(--g-raised) !important; border-color: var(--g-line) !important; }
+
+/* Hero: than chì ấm + quầng cam nhẹ của thương hiệu */
+html:root[data-theme="dark"] body:not(.gx) section.hero {
+    background: radial-gradient(120% 90% at 0% 0%, rgba(255, 106, 43, .16), transparent 55%), linear-gradient(135deg, #1e1c1b 0%, #151515 60%, #121212 100%) !important;
+    border-color: var(--g-line) !important;
+}
+html:root[data-theme="dark"] body:not(.gx) .hero__content { background: transparent !important; }
+html:root[data-theme="dark"] body:not(.gx) .hero__visual { background: #101010 !important; }
+html:root[data-theme="dark"] body:not(.gx) .hero__edition { background: rgba(19, 19, 19, .86) !important; border-color: rgba(255, 255, 255, .16) !important; }
+html:root[data-theme="dark"] body:not(.gx) .hero__feature { background: rgba(255, 255, 255, .04) !important; border-color: rgba(255, 255, 255, .09) !important; }
+html:root[data-theme="dark"] body:not(.gx) .hero a[href*="danh_muc"] { background: rgba(19, 19, 19, .84) !important; border-color: rgba(255, 255, 255, .12) !important; }
+
+/* Thẻ: danh mục, lối chơi, hướng dẫn */
+html:root[data-theme="dark"] body:not(.gx) :is(.nova-card, .playstyle-card, .guide-card, .service-strip article, .product-card, .product-card-upgraded, .news-card) {
+    border-color: var(--g-line) !important;
+}
+html:root[data-theme="dark"] body:not(.gx) :is(article.nova-card, .playstyle-card, .guide-card, .service-strip article) { background-color: var(--g-surface) !important; }
+html:root[data-theme="dark"] body:not(.gx) .playstyle-card--accent {
+    background: linear-gradient(145deg, rgba(255, 106, 43, .2), rgba(255, 106, 43, .05) 60%), var(--g-surface) !important;
+    border-color: rgba(255, 106, 43, .35) !important;
+}
+html:root[data-theme="dark"] body:not(.gx) .category-card, html:root[data-theme="dark"] body:not(.gx) .category-card * { border-color: var(--g-line) !important; }
+html:root[data-theme="dark"] body:not(.gx) section.guide { background: radial-gradient(80% 120% at 100% 0%, rgba(255, 106, 43, .1), transparent 60%), var(--g-surface) !important; border-color: var(--g-line) !important; }
+html:root[data-theme="dark"] body:not(.gx) .brand-strip b { border-color: var(--g-line) !important; }
+
+/* Footer: cả footer mới (bs-footer) và footer cũ (#cuoitrang) */
+html:root[data-theme="dark"] body:not(.gx) :is(footer.bs-footer, #cuoitrang, .cuoitrang) { background-color: var(--g-deep) !important; background-image: none !important; border-color: var(--g-line) !important; }
+/* Trang danh sách, chi tiết, tài khoản */
+html:root[data-theme="dark"] body:not(.gx) :is(.sort-select, .filter-select) { background-color: var(--g-raised) !important; border-color: #3a3a3f !important; color: var(--g-ink) !important; }
+html:root[data-theme="dark"] body:not(.gx) .category-banner-overlay { background: linear-gradient(110deg, rgba(13, 13, 13, .88), rgba(13, 13, 13, .55) 55%, rgba(255, 106, 43, .22)) !important; }
+html:root[data-theme="dark"] body:not(.gx) .payment-safety-note { background: rgba(255, 106, 43, .08) !important; border-color: rgba(255, 106, 43, .3) !important; }
+html:root[data-theme="dark"] body:not(.gx) :is(.account-sidebar, .account-panel) { background-color: rgba(27, 27, 29, .9) !important; border-color: var(--g-line) !important; }
+html:root[data-theme="dark"] body:not(.gx) .account-panel article { background-color: var(--g-raised) !important; border-color: var(--g-line) !important; }
+/* Băng đầu trang: than chì + quầng cam thương hiệu */
+html:root[data-theme="dark"] body:not(.gx) :is(.news-hero, .contact-hero, .wishlist-hero) {
+    background: radial-gradient(90% 140% at 100% 0%, rgba(255, 106, 43, .22), transparent 55%), linear-gradient(135deg, #1f1d1c, #141414) !important;
+    border-color: var(--g-line) !important;
+}
+/* Trang liên hệ */
+html:root[data-theme="dark"] body:not(.gx) .contact-card { background: var(--g-surface) !important; border-color: var(--g-line) !important; }
+html:root[data-theme="dark"] body:not(.gx) .contact-main :is(input:not([type="checkbox"]):not([type="radio"]), select, textarea) { background-color: var(--g-raised) !important; border-color: #3a3a3f !important; color: var(--g-ink) !important; }
+html:root[data-theme="dark"] body:not(.gx) :is(.contact-label-text, #contactCounter) { background: transparent !important; }
+html:root[data-theme="dark"] body:not(.gx) .contact-required-note { background: var(--g-accent-soft) !important; }
+html:root[data-theme="dark"] body:not(.gx) .contact-skip { background: var(--g-surface) !important; border-color: var(--g-line) !important; color: var(--g-ink) !important; }
+html:root[data-theme="dark"] body:not(.gx) input[type="checkbox"], html:root[data-theme="dark"] body:not(.gx) input[type="radio"] { accent-color: var(--g-accent); }
+/* Ô thống kê trong trang tài khoản */
+html:root[data-theme="dark"] body:not(.gx) :is(.account-stats, .account-overview, .account-panel) article { background: var(--g-raised) !important; border-color: var(--g-line) !important; }
+
+/* ---------- Admin ở chế độ tối ---------- */
+html:root[data-theme="dark"] body.admin-body:not(.gx) {
+    background: radial-gradient(1100px 600px at 90% -10%, rgba(255, 106, 43, .07), transparent 60%), var(--g-bg) !important;
+}
+html:root[data-theme="dark"] body.admin-body:not(.gx) aside.admin-sidebar {
+    background: linear-gradient(180deg, #1a1a1c 0%, #121212 100%) !important; border-color: var(--g-line) !important;
+}
+html:root[data-theme="dark"] body.admin-body:not(.gx) article.admin-kpi-card {
+    background-color: var(--g-surface) !important;
+    background-image: linear-gradient(110deg, transparent 35%, rgba(255, 255, 255, .05) 50%, transparent 65%) !important;
+    border-color: var(--g-line) !important;
+}
+html:root[data-theme="dark"] body.admin-body:not(.gx) :is(.admin-card, .stat-card, .top-product-card, .system-health-bar, .admin-list-item, .admin-approval-intro, .funnel-step) {
+    background-color: var(--g-surface) !important; border-color: var(--g-line) !important;
+}
+html:root[data-theme="dark"] body.admin-body:not(.gx) :is(.admin-approval-intro, .store-admin-chat__contact) {
+    background: linear-gradient(120deg, rgba(255, 106, 43, .14), rgba(255, 106, 43, .03) 45%, transparent 70%), var(--g-surface) !important;
+}
+html:root[data-theme="dark"] body.admin-body:not(.gx) .funnel-step { background-color: var(--g-raised) !important; }
+html:root[data-theme="dark"] body.admin-body:not(.gx) .btn-health-action { background: var(--g-raised) !important; border-color: #3a3a3f !important; }
+html:root[data-theme="dark"] body.admin-body:not(.gx) :is(.store-admin-chat__messages, .store-admin-chat__list, .store-admin-chat__conversation, .store-admin-chat__reply) { background-color: var(--g-bg) !important; border-color: var(--g-line) !important; }
+html:root[data-theme="dark"] body.admin-body:not(.gx) :is(dialog.admin-dialog, .admin-dialog__form, .admin-order-detail, .admin-product-detail) { background-color: var(--g-surface) !important; border-color: var(--g-line) !important; }
+html:root[data-theme="dark"] body.admin-body:not(.gx) :is(.admin-dialog__heading, .admin-dialog__actions) { background: rgba(27, 27, 29, .95) !important; border-color: var(--g-line) !important; }
+html:root[data-theme="dark"] body.admin-body:not(.gx) :is(tr.admin-order-detail-row, tr[class*="detail"]) > td { background-color: var(--g-bg) !important; }
+html:root[data-theme="dark"] body.admin-body:not(.gx) :is(.admin-order-summary > div, .admin-order-items, .admin-order-item, .admin-order-shipping, .admin-order-timeline, .admin-order-proof) { background-color: var(--g-raised) !important; border-color: var(--g-line) !important; }
+html:root[data-theme="dark"] body.admin-body:not(.gx) dialog.admin-dialog :is(button:not(.admin-primary):not([data-close-dialog]):not(.ap-copy):not(.danger)) { background-color: var(--g-raised) !important; border-color: #3a3a3f !important; }
+html:root[data-theme="dark"] body.admin-body:not(.gx) :is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]), textarea, select) { background-color: var(--g-raised) !important; border-color: #3a3a3f !important; color: var(--g-ink) !important; }
+html:root[data-theme="dark"] body.admin-body:not(.gx) .admin-table-wrap thead th { background-color: var(--g-surface) !important; }
+html:root[data-theme="dark"] body.admin-body:not(.gx) tbody tr:hover > td { background-color: rgba(255, 255, 255, .025) !important; }
+html:root[data-theme="dark"] body.admin-body:not(.gx) :is(header.admin-topbar) { background-color: rgba(27, 27, 29, .82) !important; border-color: var(--g-line) !important; }

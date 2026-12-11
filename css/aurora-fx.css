@@ -1,0 +1,223 @@
+/* Aurora FX — lớp hiệu ứng nâng cao cho storefront */
+
+/* 1. Glare tĩnh cho card 3D */
+.af-glare {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 6;
+  opacity: 0;
+  background: radial-gradient(
+    circle at var(--af-gx, 50%) var(--af-gy, 50%),
+    rgba(255, 255, 255, .22),
+    transparent 55%
+  );
+  mix-blend-mode: soft-light;
+}
+
+.af-tilting .af-glare {
+  opacity: 1;
+}
+
+/* 3. Sóng footer tĩnh */
+.af-wave {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -39px;
+  height: 40px;
+  overflow: hidden;
+  pointer-events: none;
+  line-height: 0;
+  color: var(--footer-bg, #080e17);
+}
+
+.af-wave svg {
+  width: 200%;
+  height: 100%;
+  display: block;
+}
+
+.af-wave__a,
+.af-wave__b {
+  fill: currentColor;
+}
+
+.af-wave__a {
+  stroke: rgba(255, 122, 61, .55);
+  stroke-width: 1.5;
+  vector-effect: non-scaling-stroke;
+  filter: drop-shadow(0 -2px 6px rgba(255, 90, 31, .35));
+}
+
+.af-wave__b {
+  opacity: .45;
+}
+
+/* 5. Sale badge tĩnh — :where() để không bao giờ đè vị trí absolute sẵn có của nhãn */
+:where(.product-card__badge, .badge-sale, .sale-badge, .discount-badge) {
+  position: relative;
+}
+.product-card__badge,
+.badge-sale,
+.sale-badge,
+.discount-badge {
+  overflow: hidden;
+  isolation: isolate;
+}
+
+/* 6. Giá sản phẩm tĩnh */
+.product-card__price,
+.product-card-upgraded .price {
+  display: inline-block;
+  transform-origin: left center;
+}
+
+/* Toàn bộ animation và transition chỉ chạy khi người dùng không bật giảm chuyển động */
+@media (prefers-reduced-motion: no-preference) {
+  /* 1. 3D Tilt + Glare
+     visual-refresh.css khai báo transition bằng `html:root[data-theme] body :is(...)` + !important,
+     nên ở đây cần độ ưu tiên cao hơn (thêm :not(.af-x)) và ghi đủ danh sách cũ + transform. */
+  html:root[data-theme] body :is(.product-card, .product-card-upgraded):not(.af-x) {
+    rotate: var(--af-rot, 0 0 1 0deg);
+    transition: translate .32s cubic-bezier(.22, 1, .36, 1), border-color .25s, box-shadow .35s, rotate .55s cubic-bezier(.22, 1, .36, 1) !important;
+  }
+
+  html:root[data-theme] body :is(.product-card, .product-card-upgraded).af-tilting:not(.af-x) {
+    transition: translate .32s cubic-bezier(.22, 1, .36, 1), border-color .25s, box-shadow .35s, rotate .12s linear !important;
+  }
+
+  /* Lưới cha tạo chiều sâu cho thẻ nghiêng (JS gắn khi rê chuột lần đầu). */
+  .af-persp {
+    perspective: 1100px;
+  }
+
+  .af-glare {
+    transition: opacity .3s;
+  }
+
+  /* 2. Staggered Grid Entrance */
+  .af-enter {
+    animation: af-rise .6s cubic-bezier(.22, 1, .36, 1) backwards;
+    animation-delay: calc(var(--af-i, 0) * 55ms);
+  }
+
+  @keyframes af-rise {
+    from {
+      opacity: 0;
+      translate: 0 22px;
+      scale: .97;
+    }
+  }
+
+  /* 3. Footer Wave chuyển động */
+  .af-wave__a {
+    animation: af-wave-move 14s linear infinite;
+  }
+
+  .af-wave__b {
+    animation: af-wave-move 22s linear infinite reverse;
+  }
+
+  @keyframes af-wave-move {
+    from {
+      translate: 0 0;
+    }
+    to {
+      translate: -50% 0;
+    }
+  }
+
+  /* 4. Magnetic Buttons */
+  html:root[data-theme] body :is(.hero .button, .hero .nova-btn, .button--accent):not(.af-x) {
+    transition: transform .2s, box-shadow .3s, background-color .25s, color .25s, translate .25s cubic-bezier(.22, 1, .36, 1) !important;
+  }
+
+  /* 5. Sale Badge Shine */
+  .product-card__badge::after,
+  .badge-sale::after,
+  .sale-badge::after,
+  .discount-badge::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background: linear-gradient(
+      105deg,
+      transparent 30%,
+      rgba(255, 255, 255, .55) 50%,
+      transparent 70%
+    );
+    background-size: 250% 100%;
+    border-radius: inherit;
+    animation: af-shine 3.2s ease-in-out infinite;
+  }
+
+  @keyframes af-shine {
+    0% {
+      background-position: 150% 0;
+    }
+    50%, 100% {
+      background-position: -100% 0;
+    }
+  }
+
+  /* 6. Price Pop on Hover */
+  .product-card__price,
+  .product-card-upgraded .price {
+    transition: scale .3s cubic-bezier(.22, 1, .36, 1), color .3s ease;
+  }
+
+  .product-card:hover .product-card__price,
+  .product-card-upgraded:hover .price {
+    scale: 1.06;
+    color: #ff5a1f;
+  }
+
+  /* 7. Hero Image Parallax */
+  html:root[data-theme] body .hero img:not(.af-x) {
+    transition: transform .6s, filter .6s, translate .6s cubic-bezier(.22, 1, .36, 1) !important;
+  }
+
+  /* 8. Cart Count Bump */
+  .af-bump {
+    animation: af-bump .55s cubic-bezier(.34, 1.56, .64, 1);
+  }
+
+  @keyframes af-bump {
+    0% { scale: 1; }
+    35% { scale: 1.25; rotate: -8deg; }
+    65% { scale: .95; rotate: 4deg; }
+    100% { scale: 1; rotate: 0deg; }
+  }
+}
+
+/* ---------- "Sản phẩm bạn vừa xem" (recent-viewed.js) ---------- */
+.rv-section { width: min(1280px, calc(100% - 32px)); margin: 36px auto; padding: 22px; border: 1px solid var(--bs-line, rgba(0, 0, 0, .08)); border-radius: 20px; background: var(--bs-card, #fff); color: var(--bs-ink, #1e293b); }
+.rv-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 16px; }
+.rv-kicker { margin: 0 0 4px; color: var(--bs-red, #e9381b); font-size: 11px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; }
+.rv-title { margin: 0; font-size: clamp(20px, 2.4vw, 26px); line-height: 1.2; }
+.rv-clear { flex: none; height: 34px; padding: 0 14px; border: 1px solid var(--bs-line, rgba(0, 0, 0, .12)); border-radius: 999px; background: transparent; color: var(--bs-muted, #64748b); font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; }
+.rv-clear:hover, .rv-clear:focus-visible { border-color: var(--bs-red, #e9381b); color: var(--bs-red, #e9381b); }
+.rv-track { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(180px, 210px); gap: 14px; overflow-x: auto; padding: 4px 2px 10px; scroll-snap-type: x mandatory; scrollbar-width: thin; }
+.rv-card { display: grid; grid-template-rows: auto 1fr; overflow: hidden; border: 1px solid var(--bs-line, rgba(0, 0, 0, .08)); border-radius: 16px; background: var(--bs-bg, #f8fafc); color: inherit; text-decoration: none; scroll-snap-align: start; }
+.rv-card:focus-visible { outline: 3px solid var(--bs-red, #e9381b); outline-offset: 2px; }
+.rv-media { display: grid; place-items: center; height: 170px; padding: 12px; background: #fff; overflow: hidden; }
+.rv-media img { width: 100%; height: 100%; object-fit: contain; }
+.rv-body { display: grid; gap: 6px; padding: 12px 14px 14px; }
+.rv-name { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-size: 13px; font-weight: 700; line-height: 1.4; }
+.rv-price { color: var(--bs-red, #e9381b); font-size: 14px; font-weight: 800; }
+@media (max-width: 600px) { .rv-section { padding: 16px; border-radius: 16px; } .rv-track { grid-auto-columns: 62%; } }
+@media (prefers-reduced-motion: no-preference) {
+  .rv-section { animation: rv-in .6s cubic-bezier(.22, 1, .36, 1) backwards; }
+  .rv-card { animation: rv-card-in .55s cubic-bezier(.22, 1, .36, 1) backwards; animation-delay: calc(var(--rv-i, 0) * 60ms + 120ms); transition: translate .3s cubic-bezier(.22, 1, .36, 1), border-color .25s, box-shadow .3s; }
+  .rv-card:hover { translate: 0 -4px; border-color: var(--bs-red, #e9381b); box-shadow: 0 14px 28px rgba(0, 0, 0, .14); }
+  .rv-card:hover .rv-media img { scale: 1.06; }
+  .rv-media img { transition: scale .45s cubic-bezier(.22, 1, .36, 1); }
+  .rv-section.is-leaving { animation: rv-out .3s ease forwards; }
+}
+@keyframes rv-in { from { opacity: 0; translate: 0 18px; } }
+@keyframes rv-card-in { from { opacity: 0; translate: 14px 0; } }
+@keyframes rv-out { to { opacity: 0; translate: 0 10px; } }

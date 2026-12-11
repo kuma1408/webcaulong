@@ -1209,7 +1209,7 @@
                         <div class="legend-card-header">
                             <div class="legend-title-group">
                                 <i class="legend-indicator" style="background:${color}"></i>
-                                <span class="legend-title">${item.title}</span>
+                                <span class="legend-title">${escapeMarkup(item.title)}</span>
                             </div>
                             <div class="legend-stat">
                                 <strong class="legend-count">${item.count}</strong>

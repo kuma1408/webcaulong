@@ -65,6 +65,33 @@
             script.defer = true;
             document.head.appendChild(script);
         }
+        // Lớp Aurora FX (nghiêng thẻ 3D, sóng chân trang, nút hút, giỏ hàng nảy) + "Sản phẩm bạn vừa xem".
+        if (!adminPage && !document.querySelector('link[href*="css/aurora-fx.css"]')) {
+            const link = document.createElement('link');
+            link.rel = 'stylesheet'; link.href = 'css/aurora-fx.css?v=20261211-1';
+            const place = () => document.head.appendChild(link);
+            place();
+            if (document.readyState === 'loading' && typeof document.addEventListener === 'function') {
+                document.addEventListener('DOMContentLoaded', place, { once: true });
+            }
+        }
+        ['css/aurora-fx.js', 'css/recent-viewed.js'].forEach((src) => {
+            if (adminPage || document.querySelector(`script[src*="${src}"]`)) return;
+            const script = document.createElement('script');
+            script.src = `${src}?v=20261211-1`;
+            script.defer = true;
+            document.head.appendChild(script);
+        });
+        // Bảng màu "Graphite" cho chế độ tối: nạp sau Nova để thống nhất màu tối trên mọi trang.
+        if (!document.querySelector('link[href*="css/dark-graphite.css"]')) {
+            const link = document.createElement('link');
+            link.rel = 'stylesheet'; link.href = 'css/dark-graphite.css?v=20261211-1';
+            const place = () => document.head.appendChild(link);
+            place();
+            if (document.readyState === 'loading' && typeof document.addEventListener === 'function') {
+                document.addEventListener('DOMContentLoaded', place, { once: true });
+            }
+        }
     }
 
     ensureSportDesignAssets();
@@ -815,7 +842,9 @@
             else if (pageName.includes('balo') || pageName.startsWith('h ')) { catName = 'Balo Cầu Lông'; catLink = 'sanpham.html?danh_muc=7'; }
 
             const titleEl = detailBox.querySelector('h2');
-            const prodTitle = titleEl ? titleEl.textContent.trim() : 'Chi tiết sản phẩm';
+            // Tên sản phẩm đến từ API: escape trước khi đưa vào innerHTML để chặn XSS lưu trữ.
+            const prodTitle = (titleEl ? titleEl.textContent.trim() : 'Chi tiết sản phẩm')
+                .replace(/[&<>"']/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
 
             const breadcrumbNode = document.createElement('nav');
             breadcrumbNode.className = 'bs-breadcrumb';

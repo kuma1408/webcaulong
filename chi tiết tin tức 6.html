@@ -152,7 +152,7 @@ body {
                 </div>
             </div>
         </div>
-        <script src="css/auth.js?v=20261127-chat-1"></script>
+        <script src="css/auth.js?v=20261211-graphite-1"></script>
          <div id="menu">
             <ul>
                 <li><a href="trangchu.html">TRANG CHỦ</a></li>
@@ -273,6 +273,8 @@ Sân cầu lông Oanh Toàn cung cấp nhiều dịch vụ tiện ích nhằm ma
 
     function showSlides() {
         let slides = document.getElementsByClassName("mySlides");
+
+        if (!slides.length) return; // Trang không có ảnh trình chiếu thì bỏ qua
 
         // Ẩn tất cả các slide
         for (let i = 0; i < slides.length; i++) {
