@@ -316,6 +316,7 @@
             <!-- Grid danh sách sản phẩm -->
             <main>
                 <div class="catalog-header">
+                    <button type="button" class="court-action" id="compareOpen">So sánh (0/3)</button>
                     <div style="font-size:14px; color:var(--text-muted);" id="resultCount">Đang tải sản phẩm...</div>
                     <div>
                         <span style="font-size:14px; font-weight:600; margin-right:8px;">Sắp xếp:</span>
@@ -343,7 +344,8 @@
     </div>
 
     <!-- Script điều hướng, layout và logic -->
-    <script src="css/auth.js?v=20261211-graphite-1"></script>
+    <script src="css/auth.js?v=20261216-studio"></script>
+    <script src="css/compare.js?v=20261216b"></script>
     <script>
         // Bản đồ ảnh nền tương ứng cho từng danh mục
         const BANNER_BGS = {
@@ -504,6 +506,7 @@
                 [p.TrongLuongCan, p.LoiChoi && String(p.LoiChoi).replaceAll('_', ' '), p.DiemCanBang && String(p.DiemCanBang).replaceAll('_', ' ')].filter(Boolean).forEach(value => { const chip = document.createElement('span'); chip.textContent = value; specs.appendChild(chip); });
                 priceRow.append(priceStack, rating); info.append(brand, title); if (specs.childElementCount) info.appendChild(specs); info.appendChild(priceRow);
                 card.append(media, info);
+                ProductCompare.attach(card, p);
                 grid.appendChild(card);
             });
         }

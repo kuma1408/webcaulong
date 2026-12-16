@@ -5,7 +5,7 @@ import { readFile, mkdir } from 'node:fs/promises';
 import { resolve, extname } from 'node:path';
 const root = resolve(import.meta.dirname, '..');
 await mkdir(resolve(root, 'scratch/ui-audit'), { recursive: true });
-const browser = await chromium.launch({ headless: true });
+const browser = await chromium.launch({ headless: true, channel: process.env.AUDIT_CHANNEL || undefined });
 const results = [];
 for (const theme of ['dark', 'light']) {
 for (const width of [1440, 1024, 390]) {
@@ -21,6 +21,13 @@ for (const width of [1440, 1024, 390]) {
         if (url.pathname.startsWith('/api/')) {
             const user = { id: 1, username: 'preview', fullname: 'Tài khoản kiểm thử', role: 'admin', balance: 0 };
             const product = { MaSP: 1, TenSP: 'Vợt cầu lông kiểm thử', MaDM: 1, TenDM: 'Vợt', GiaBan: 500000, TonKho: 5, HinhAnh: 'HA/cc-removebg-preview.png', DoanhThu: 1500000, DaBan: 3 };
+            if (['/api/admin/products', '/api/tim-kiem'].includes(url.pathname)) {
+                const products = [
+                    { ...product, LoiChoi: 'TAN_CONG', TrongLuongCan: '4U', LucCangToiDa: 28 },
+                    { ...product, MaSP: 2, TenSP: 'Vợt Yonex', TonKho: 0, GiaBan: 720000, LoiChoi: 'CAN_BANG', TrongLuongCan: '3U', LucCangToiDa: 30 }
+                ];
+                return route.fulfill({ json: { success: true, products, total: products.length } });
+            }
             return route.fulfill({ json: { success: true, user, metrics: { revenue_month: 1500000, orders: 3, products: 1 },
                 trend: [{ date: '2026-09-20', revenue: 1500000, orders: 3 }], category_distribution: ['Vợt cầu lông', 'Giày cầu lông', 'Áo cầu lông', 'Quần cầu lông', 'Túi đựng vợt và phụ kiện thi đấu', 'Balo', 'Váy', 'Phụ kiện'].map((TenDM, i) => ({ TenDM, DoanhThu: 1500000 * (8 - i), TongSP: i + 1 })),
                 order_status: [{ TrangThai: 'HOAN_THANH', SoLuong: 3 }], top_products: [product], products: [product], product,
@@ -40,8 +47,10 @@ for (const width of [1440, 1024, 390]) {
             await page.locator('.category-grid').scrollIntoViewIfNeeded();
             await page.waitForTimeout(700);
             await page.locator('.category-grid').screenshot({ path: resolve(root, `scratch/ui-audit/${theme}-${width}-categories.png`) });
-            const blend = await page.locator('.category-card img').first().evaluate(node => getComputedStyle(node).mixBlendMode);
-            if (theme === 'dark' && blend !== 'normal') errors.push('Category images use a darkening blend');
+            const isolated = await page.locator('.category-card img').evaluateAll(images => images.every(img =>
+                getComputedStyle(img).mixBlendMode === 'multiply' && getComputedStyle(img.closest('.category-card')).isolation === 'isolate'));
+            if (!isolated) errors.push('Category photos are not blended with their isolated pastel tiles');
+            if (await page.locator('.court-lines,.mp-shuttle-stage:not(.is-flying) .mp-trail path[d]').count()) errors.push('Permanent trail');
             await page.evaluate(() => scrollTo(0, 0));
         }
         if (path.startsWith('chitiet') && width > 992) {
@@ -79,6 +88,37 @@ for (const width of [1440, 1024, 390]) {
             topButtons: document.querySelectorAll('#bsBackToTop,.sport-back-to-top,.to-top').length,
             clippedLegends: [...document.querySelectorAll('.admin-legend-card')].filter(node => node.scrollHeight > node.clientHeight + 2).length
         }));
+        if (path === 'admin.html') {
+            await page.locator('.court-shortcuts [data-stock-open]').click();
+            await page.waitForSelector('#stockList button');
+            await page.fill('#stockMax', '0');
+            await page.fill('#stockGoal', '12');
+            if (await page.locator('#stockList button').count() !== 1) errors.push('Incorrect inventory filter');
+            await page.waitForTimeout(400);
+            await page.screenshot({ path: resolve(root, `scratch/ui-audit/${theme}-${width}-inventory.png`) });
+            const [download] = await Promise.all([page.waitForEvent('download'), page.click('#stockExport')]);
+            const csv = await readFile(await download.path(), 'utf8');
+            if (!csv.includes('"Vợt Yonex","Vợt","0","12","12"') || csv.includes('Vợt cầu lông kiểm thử')) errors.push('Incorrect inventory export');
+            await page.locator('#stockList button').first().click();
+            await page.waitForSelector('#productDialog[open]');
+            if (await page.inputValue('#productId') !== '2') errors.push('Wrong inventory item');
+            await page.keyboard.press('Escape');
+            await page.click('[data-jump="orders"]');
+            if (await page.inputValue('#adminOrderStatus') !== 'CHO_XAC_NHAN') errors.push('Wrong pending order filter');
+        }
+        if (path === 'sanpham.html') {
+            await page.locator('.compare-pick').first().click();
+            await page.locator('.compare-pick').last().click();
+            await page.click('#compareOpen');
+            await page.waitForTimeout(450);
+            if (await page.locator('.compare-scroll a').count() !== 2) errors.push('Incorrect comparison');
+            const text = await page.innerText('.compare-scroll');
+            if (!['Giá thấp nhất', 'Tấn công', '30 lbs'].every(label => text.includes(label))) errors.push('Missing comparison details');
+            await page.screenshot({ path: resolve(root, `scratch/ui-audit/${theme}-${width}-compare.png`) });
+            await page.locator('.compare-scroll button').first().click();
+            if (await page.locator('.compare-scroll a').count() !== 1) errors.push('Comparison removal failed');
+            await page.keyboard.press('Escape');
+        }
         results.push({ theme, width, path, ...layout, errors: [...errors] });
     }
     await page.close();

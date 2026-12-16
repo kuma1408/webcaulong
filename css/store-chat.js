@@ -8,38 +8,76 @@
     const widget = document.createElement('aside');
     widget.className = 'store-chat-widget';
     widget.id = 'storeChatWidget';
+    const aiIcon = `<svg viewBox="0 0 36 36" aria-hidden="true" width="30" height="30">
+        <path stroke="#a9b6ff" stroke-width="2.5" d="M17 6v6"/><circle cx="17" cy="5" r="3" fill="#68eaff"/>
+        <rect x="1" y="16" width="33" height="10" rx="4" fill="#9985ff"/>
+        <rect x="4" y="10" width="27" height="21" rx="9" fill="#e8e6ff"/>
+        <rect x="7" y="14" width="21" height="13" rx="6" fill="#363168"/>
+        <path d="M13 19v3m9-3v3" stroke="#63f7ff" stroke-width="3" stroke-linecap="round"/>
+        <path fill="#ffd568" d="m30 1 1.6 4.5L36 7l-4.4 1.5L30 13l-1.6-4.5L24 7l4.4-1.5Z"/>
+    </svg>`;
+    const shopIcon = `<svg viewBox="0 0 36 36" aria-hidden="true" width="30" height="30">
+        <path fill="#ffbd57" d="M16 13h11a7 7 0 0 1 7 7v3q0 4-4 6l1 5-7-4h-8a7 7 0 0 1-7-7v-3a7 7 0 0 1 7-7"/>
+        <path fill="#fff4d9" d="M10 4h10a9 9 0 0 1 9 9v3a9 9 0 0 1-9 9h-7l-9 5 1-7q-4-3-4-7v-3a9 9 0 0 1 9-9"/>
+        <path stroke="#ff6028" stroke-width="3.4" stroke-linecap="round" d="M9 15h.1m5.9 0h.1m5.9 0h.1"/>
+    </svg>`;
+    const glyphs = {
+        expand: 'M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6',
+        shrink: 'M4 9h5V4m6 0v5h5m0 6h-5v5m-6 0v-5H4',
+        close: 'M6 6l12 12M18 6 6 18',
+        smile: 'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M8 14q4 5 8 0M9 9h.1M15 9h.1',
+        clip: 'M20 11 11 20a6 6 0 0 1-8-8l9-9a4 4 0 0 1 6 6l-9 9a2 2 0 0 1-3-3l9-9',
+        mic: 'M9 6a3 3 0 0 1 6 0v6a3 3 0 0 1-6 0ZM5 11a7 7 0 0 0 14 0M12 18v4m-4 0h8',
+        stop: 'M6 6h12v12H6Z',
+        send: 'M3 4l18 8-18 8 3-8-3-8Zm3 8h15',
+        photo: 'M6 4h12q3 0 3 3v10q0 3-3 3H6q-3 0-3-3V7q0-3 3-3ZM4 17l6-6 4 4 3-3 4 4M15 8h.2',
+        racket: 'M12 16c-7-4 3-18 9-12s-5 16-9 12ZM11 15l-8 7M14 8l4 4M8 16l1-5M9 17l5-1',
+        box: 'M3 7l9-5 9 5v10l-9 5-9-5ZM3 7l9 5 9-5M12 12v10M8 4l9 5',
+        swap: 'M3 8h17l-5-5M21 16H4l5 5',
+        shoe: 'M3 10V6q5 6 10 1l4 5 4 2v4H3ZM3 15h17M13 9l-2 2',
+        arrow: 'M5 12h14m-5-5 5 5-5 5'
+    };
+    const icon = name => `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${glyphs[name]}"/></svg>`;
     widget.innerHTML = `
         <div class="store-chat-window" id="storeChatWindow" data-chat-mode="messenger" role="dialog" aria-modal="false" aria-label="Nhắn tin với cửa hàng" hidden>
             <header class="store-chat-window__head">
+                <span class="support-avatar" aria-hidden="true">${aiIcon}${shopIcon}</span>
                 <div class="store-chat-window__identity"><strong id="storeChatTitle">Nhắn tin với cửa hàng</strong><span id="storeChatSubtitle">Phản hồi trực tiếp từ đội ngũ Badminton Store</span></div>
                 <div class="store-chat-window__actions">
-                    <button class="store-chat-close store-chat-resize" id="storeChatResize" type="button" aria-pressed="false" aria-label="Phóng to khung chat" title="Phóng to">⤢</button>
-                    <button class="store-chat-close" id="storeChatClose" type="button" aria-label="Đóng hộp chat">×</button>
+                    <button class="store-chat-close store-chat-resize" id="storeChatResize" type="button" aria-pressed="false" aria-label="Phóng to khung chat" title="Phóng to">${icon('expand')}</button>
+                    <button class="store-chat-close" id="storeChatClose" type="button" aria-label="Đóng hộp chat">${icon('close')}</button>
                 </div>
             </header>
             <div class="store-chat-messages" id="storeChatBody" aria-live="polite"></div>
             <form class="store-chat-composer" id="storeChatComposer">
                 <div class="store-chat-tools">
-                    <button type="button" class="store-chat-tool" id="storeChatEmoji" aria-label="Chèn emoji">☺</button>
-                    <button type="button" class="store-chat-tool" id="storeChatChooseFile" aria-label="Đính kèm ảnh hoặc tệp">＋</button>
+                    <button type="button" class="store-chat-tool" id="storeChatEmoji" aria-label="Chèn emoji">${icon('smile')}</button>
+                    <button type="button" class="store-chat-tool" id="storeChatChooseFile" aria-label="Đính kèm ảnh hoặc tệp">${icon('clip')}</button>
                     <input id="storeChatFileInput" type="file" accept="image/jpeg,image/png,image/webp,audio/*,application/pdf,text/plain,text/csv,application/json,.docx,.xlsx,.pptx" multiple hidden>
-                    <button type="button" class="store-chat-tool" id="storeChatRecord" aria-label="Ghi âm tin nhắn thoại">🎙</button>
+                    <button type="button" class="store-chat-tool" id="storeChatRecord" aria-label="Ghi âm tin nhắn thoại">${icon('mic')}</button>
                     <div class="store-chat-emoji-picker" id="storeChatEmojiPicker" hidden></div>
                     <div class="store-chat-pending" id="storeChatPendingFiles"></div>
                 </div>
                 <label class="bs-visually-hidden" for="storeChatInput">Tin nhắn</label>
-                <textarea id="storeChatInput" maxlength="2000" rows="2" placeholder="Nhập tin nhắn…"></textarea>
-                <button id="storeChatSend" type="submit">Gửi</button>
+                <textarea id="storeChatInput" maxlength="2000" rows="1" placeholder="Nhập tin nhắn…"></textarea>
+                <button id="storeChatSend" type="submit"><span>Gửi</span>${icon('send')}</button>
                 <p class="store-chat-status" id="storeChatStatus" role="status"></p>
             </form>
         </div>
         <div class="store-chat-launchers">
-            <button class="store-chat-launcher store-chat-launcher--ai" id="storeAiLauncher" type="button" aria-expanded="false" aria-controls="storeChatWindow"><span class="store-chat-launcher__icon" aria-hidden="true">✦</span><span>Hỏi AI</span></button>
-            <button class="store-chat-launcher" id="storeMessengerLauncher" type="button" aria-expanded="false" aria-controls="storeChatWindow"><span class="store-chat-launcher__icon" aria-hidden="true">▰</span><span>Nhắn cửa hàng</span><b class="store-chat-badge" id="storeChatUnreadBadge" hidden></b></button>
+            <button class="store-chat-launcher store-chat-launcher--ai" id="storeAiLauncher" type="button" aria-expanded="false" aria-controls="storeChatWindow"><span class="store-chat-launcher__icon" aria-hidden="true">${aiIcon}</span><span>Hỏi AI</span></button>
+            <button class="store-chat-launcher" id="storeMessengerLauncher" type="button" aria-expanded="false" aria-controls="storeChatWindow"><span class="store-chat-launcher__icon" aria-hidden="true">${shopIcon}</span><span>Nhắn cửa hàng</span><b class="store-chat-badge" id="storeChatUnreadBadge" hidden></b></button>
         </div>`;
     document.body.appendChild(widget);
-
+    // Dock chat controls beside profile navigation while the conversation is closed.
+    const memberSidebar = document.querySelector('#accountShell .account-sidebar');
     const panel = widget.querySelector('#storeChatWindow');
+    function dockChat() {
+        if (!memberSidebar) return;
+        const host = panel.hidden ? memberSidebar : document.body;
+        if (host !== widget.parentNode) host.appendChild(widget);
+    }
+    dockChat();
     const body = widget.querySelector('#storeChatBody');
     const form = widget.querySelector('#storeChatComposer');
     const input = widget.querySelector('#storeChatInput');
@@ -101,7 +139,7 @@
         toggle.setAttribute('aria-pressed', String(expanded));
         toggle.setAttribute('aria-label', expanded ? 'Thu nhỏ khung chat' : 'Phóng to khung chat');
         toggle.title = expanded ? 'Thu nhỏ' : 'Phóng to';
-        toggle.textContent = expanded ? '⤡' : '⤢';
+        toggle.innerHTML = icon(expanded ? 'shrink' : 'expand');
         try { localStorage.setItem(EXPAND_KEY, expanded ? '1' : '0'); } catch (_) { /* chế độ riêng tư */ }
     }
 
@@ -224,7 +262,7 @@
         recordingChunks = [];
         if (recordingStream) recordingStream.getTracks().forEach(track => track.stop());
         recordingStream = null;
-        button.textContent = '🎙';
+        button.innerHTML = icon('mic');
         button.classList.remove('is-recording');
         button.setAttribute('aria-label', 'Ghi âm tin nhắn thoại');
     }
@@ -248,7 +286,7 @@
                 stopRecordingUi(button);
             }, { once: true });
             mediaRecorder.start();
-            button.textContent = '■';
+            button.innerHTML = icon('stop');
             button.classList.add('is-recording');
             button.setAttribute('aria-label', 'Dừng ghi âm');
             setStatus('Đang ghi âm… nhấn nút đỏ để kết thúc.');
@@ -272,10 +310,11 @@
         activeMode = mode;
         panel.dataset.chatMode = mode;
         panel.hidden = false;
+        dockChat();
         widget.querySelector('#storeMessengerLauncher').setAttribute('aria-expanded', String(mode === 'messenger'));
         widget.querySelector('#storeAiLauncher').setAttribute('aria-expanded', String(mode === 'ai'));
-        widget.querySelector('#storeChatTitle').textContent = mode === 'ai' ? 'Trợ lý AI' : 'Nhắn tin với cửa hàng';
-        widget.querySelector('#storeChatSubtitle').textContent = mode === 'ai' ? 'Hỏi nhanh về sản phẩm và mua sắm' : 'Tin nhắn riêng với đội ngũ Badminton Store';
+        widget.querySelector('#storeChatTitle').textContent = mode === 'ai' ? 'Trợ lý AI' : 'Nhắn cửa hàng';
+        widget.querySelector('#storeChatSubtitle').textContent = mode === 'ai' ? 'Tư vấn sản phẩm' : 'Badminton Store';
         widget.querySelector('.store-chat-tools').hidden = false;
         fileInput.accept = mode === 'ai' ? 'image/jpeg,image/png,image/webp' : messengerAccept;
         widget.querySelector('#storeChatChooseFile').setAttribute('aria-label', mode === 'ai' ? 'Gửi ảnh cho trợ lý AI' : 'Đính kèm ảnh hoặc tệp');
@@ -288,7 +327,7 @@
         }
         else {
             input.placeholder = 'Nhập tin nhắn…';
-            sendButton.textContent = 'Gửi';
+            sendButton.querySelector('span').textContent = 'Gửi';
             aiHasMessages = false;
             aiHistory.length = 0;
             clearAiImages();
@@ -307,11 +346,13 @@
         const wasAtBottom = body.scrollHeight - body.scrollTop - body.clientHeight < 60;
         try {
             const data = await Auth.request('/api/chat?after=' + (initial ? 0 : lastMessageId));
+            if (activeMode !== 'messenger') return;
             form.hidden = false;
             if (initial) {
                 body.replaceChildren();
-                if (!data.messages?.length) addNote('Xin chào! Bạn có thể gửi câu hỏi tại đây. Tin nhắn sẽ được lưu trong tài khoản để Admin phản hồi.');
+                if (!data.messages?.length) showWelcome(false);
             }
+            if (data.messages?.length) body.querySelector('.chat-intro')?.remove();
             const incoming = (data.messages || []).filter(message => message.VaiTroGui === 'ADMIN');
             (data.messages || []).forEach(message => {
                 addMessage(message, message.VaiTroGui !== 'ADMIN');
@@ -320,9 +361,11 @@
             if (!initial && incoming.length && document.visibilityState !== 'visible') Notify()?.ting();
             lastNotifiedId = Math.max(lastNotifiedId || 0, lastMessageId);
             showUnread(0);
-            if (initial || wasAtBottom) body.scrollTop = body.scrollHeight;
+            if (initial && !data.messages?.length) body.scrollTop = 0;
+            else if (initial || wasAtBottom) body.scrollTop = body.scrollHeight;
             if (initial) input.focus();
         } catch (error) {
+            if (activeMode !== 'messenger') return;
             if (error.status === 401) showLoginPrompt();
             else {
                 if (initial) {
@@ -448,28 +491,50 @@
         renderPendingFiles();
         input.focus({ preventScroll: true });
     }
+    function showWelcome(ai) {
+        const intro = make('section', 'chat-intro');
+        const art = make('div', 'chat-art');
+        art.innerHTML = ai ? aiIcon : shopIcon;
+        intro.append(art, make('strong', '', ai ? 'Bạn đang tìm gì?' : 'Chào bạn!'),
+            make('p', '', ai ? 'Mình có thể gợi ý vợt, giày và phụ kiện theo lối chơi của bạn.' : 'Bạn cần hỗ trợ gì? Chọn một chủ đề hoặc nhắn trực tiếp cho cửa hàng.'));
+        const options = ai ? [
+            ['racket', 'Vợt cho người mới dưới 1 triệu'],
+            ['shoe', 'Cách chọn giày cầu lông'],
+            ['swap', 'Gợi ý vợt công thủ toàn diện'],
+            ['photo', 'Tư vấn qua ảnh']
+        ] : [
+            ['box', 'Kiểm tra đơn hàng', 'Mình muốn kiểm tra đơn hàng số '],
+            ['racket', 'Hỏi về sản phẩm', 'Cửa hàng cho mình hỏi về '],
+            ['swap', 'Đổi trả và bảo hành', 'Mình cần hỗ trợ đổi trả hoặc bảo hành sản phẩm ']
+        ];
+        const choices = make('div', 'chat-choices');
+        for (const [symbol, label, draft] of options) {
+            const button = make('button', '');
+            button.type = 'button';
+            button.innerHTML = icon(symbol) + '<span></span>' + icon('arrow');
+            button.querySelector('span').textContent = label;
+            button.addEventListener('click', () => {
+                if (symbol === 'photo') return fileInput.click();
+                if (ai && !input.value.trim()) {
+                    input.value = label;
+                    form.requestSubmit();
+                } else {
+                    input.setRangeText(draft || label, input.selectionStart, input.selectionEnd, 'end');
+                    input.focus();
+                }
+            });
+            choices.append(button);
+        }
+        intro.append(choices, make('small', '', ai ? 'AI có thể nhầm. Hãy nhắn cửa hàng về đơn hàng và thanh toán.' : 'Tin nhắn được lưu trong tài khoản của bạn.'));
+        body.append(intro);
+    }
     function renderAi() {
         if (aiHasMessages) return;
         body.replaceChildren();
-        const welcome = make('section', 'store-ai-welcome');
-        welcome.append(make('strong', '', '✦ Trợ lý mua sắm AI'));
-        welcome.append(make('p', '', 'Hỏi cách chọn vợt, giày, phụ kiện, hoặc gửi ảnh (vợt, giày, cước…) để AI nhận diện và gợi ý sản phẩm. AI có thể nhầm; đơn hàng và thanh toán hãy bấm "Nhắn cửa hàng".'));
-        body.append(welcome);
-        const suggestions = make('div', 'store-ai-suggestions');
-        const photo = make('button', 'store-ai-suggestion--photo', '📷 Gửi ảnh để AI tư vấn');
-        photo.type = 'button';
-        photo.addEventListener('click', () => fileInput.click());
-        suggestions.append(photo);
-        ['Tư vấn vợt cho người mới, dưới 1 triệu', 'Nên chọn giày cầu lông thế nào?', 'Vợt công thủ toàn diện nào đáng mua?'].forEach(text => {
-            const button = make('button', '', text);
-            button.type = 'button';
-            button.addEventListener('click', () => { input.value = text; form.requestSubmit(); });
-            suggestions.append(button);
-        });
-        body.append(suggestions);
+        showWelcome(true);
         form.hidden = false;
-        input.placeholder = 'Hỏi AI, hoặc dán/kéo ảnh vào đây…';
-        sendButton.textContent = 'Hỏi';
+        input.placeholder = 'Hỏi về sản phẩm hoặc dán ảnh…';
+        sendButton.querySelector('span').textContent = 'Hỏi';
         setStatus('');
     }
     function appendAiText(container, text) {
@@ -659,8 +724,16 @@
     widget.querySelector('#storeChatRecord').addEventListener('click', event => toggleVoiceRecording(event.currentTarget));
     widget.querySelector('#storeChatResize').addEventListener('click', () => setExpanded(!panel.classList.contains('is-expanded')));
     try { if (localStorage.getItem(EXPAND_KEY) === '1') setExpanded(true); } catch (_) { /* bỏ qua */ }
+    document.addEventListener('keydown', event => {
+        if (event.key === 'Escape' && !panel.hidden && !event.defaultPrevented) {
+            widget.querySelector('#storeChatClose').click();
+        }
+    });
     widget.querySelector('#storeChatClose').addEventListener('click', () => {
+        const opener = widget.querySelector('.store-chat-launcher[aria-expanded="true"]');
         panel.hidden = true;
+        dockChat();
+        opener?.focus({ preventScroll: true });
         activeMode = null;
         widget.querySelectorAll('.store-chat-launcher').forEach(button => button.setAttribute('aria-expanded', 'false'));
     });

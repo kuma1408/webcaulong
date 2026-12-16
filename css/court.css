@@ -1,0 +1,297 @@
+/* Shared storefront and management identity */
+:root {
+    --court-bg: #fff;
+    --court-fg: #20222a;
+    --court-muted: #616571;
+    --court-edge: #dedfe4;
+    --court-tint: #fff2ea;
+    --court-accent: #b3370d;
+}
+:root[data-theme="dark"] {
+    --court-bg: #1c1d21;
+    --court-fg: #faf8f5;
+    --court-muted: #bdbec6;
+    --court-edge: #393a42;
+    --court-tint: #39261f;
+    --court-accent: #ff9966;
+}
+html:root body #adminMain .admin-emblem,
+html:root body :is(.brand__mark,.bs-brand__mark,.auth-card__mark,.nova-intro__mark) {
+    background: url("../favicon.svg") center / contain no-repeat !important;
+    font-size: 0 !important;
+    border: 0 !important;
+    border-radius: 27% !important;
+    color: transparent !important;
+    transform: none !important;
+    box-shadow: 0 5px 18px #f4521826 !important;
+}
+html:root body :is(.brand__mark,.bs-brand__mark,.admin-emblem)::before,
+html:root body :is(.brand__mark,.bs-brand__mark,.admin-emblem)::after { content: none !important }
+html:root body :is(.brand__text,.bs-brand__text) strong {
+    font-style: italic;
+    letter-spacing: -.025em !important;
+}
+html:root body :is(.site-header,.bs-header) {
+    border-bottom: 1px solid var(--court-edge) !important;
+    box-shadow: 0 8px 28px #10131c0d !important;
+}
+html:root body :is(.product-card-upgraded,.category-card,.product-card,.news-card,.admin-card,.admin-kpi-card) {
+    border-radius: 18px !important;
+    border-color: var(--court-edge) !important;
+}
+html:root body :is(.product-card-upgraded,.category-card,.product-card,.news-card,.admin-card):focus-within {
+    outline: 2px solid var(--court-accent);
+    outline-offset: 2px;
+}
+
+/* Hero uses the athlete end of the original wide banner. */
+html:root body #noi-dung-chinh .court-hero {
+    background: radial-gradient(ellipse at 5% 0%, #48231d 0%,transparent 46%), #100f13 !important;
+    isolation: isolate;
+    border: 1px solid #ffffff15 !important;
+    border-radius: 24px !important;
+}
+html:root body .court-hero .hero__content { background: transparent !important; z-index: 3 }
+html:root body .court-hero #heroTitle {
+    color: white !important;
+    letter-spacing: -.055em !important;
+    line-height: 1.1 !important;
+}
+html:root body .court-hero #heroTitle em {
+    background-image: linear-gradient(105deg,#ff622c 12%,#ffbb74 44%,#fff1cf 50%,#ff9562 57%,#ff5623 85%) !important;
+    background-size: 220% 100% !important;
+    background-clip: text !important;
+    -webkit-text-fill-color: transparent !important;
+    font-style: italic !important;
+    padding-right: .12em;
+}
+html:root body .court-hero :is(.hero__lead,.hero__facts dd) { color: #d1cdd1 !important }
+html:root body .court-hero :is(.eyebrow,.hero__facts dt,.button--ghost) { color: #fff5ee !important }
+html:root body .court-hero .button--ghost { background: #ffffff08 !important; border: 1px solid #ffffff59 !important }
+html:root body .court-hero .hero__visual { position: relative !important; overflow: hidden !important }
+html:root body .court-hero .hero__visual::before,
+html:root body .court-hero .hero__visual::after { content: none !important }
+html:root body .court-hero .hero__feature {
+    background: #141418cc !important; backdrop-filter: blur(16px);
+    border: 1px solid #ffffff26 !important; z-index: 2;
+}
+html:root body .court-hero .hero__feature strong { color: white !important }
+html:root body .court-hero .hero__feature span { color: #ffaf7e !important }
+/* Keep the link in its own column. Only the photo fades into the hero. */
+html:root[data-theme] body #noi-dung-chinh .court-hero .hero__visual {
+    background: transparent !important;
+    mask-image: none !important;
+    min-width: 0; margin: 0 !important;
+}
+html:root[data-theme] body #noi-dung-chinh .court-hero .hero__feature {
+    box-sizing: border-box; width: auto !important; min-width: 0 !important;
+    max-width: none !important; margin: 0 !important; z-index: 6 !important;
+    padding: 16px 20px !important; border-radius: 18px !important;
+}
+html:root body .court-hero .hero__feature strong { gap: 10px; white-space: normal; font-size: clamp(16px,1.5vw,21px) }
+html:root body .court-hero .hero__feature b { flex-shrink: 0; background: #ff662e !important; color: white !important }
+@media(min-width: 821px) {
+    html:root[data-theme] body #noi-dung-chinh .court-hero {
+        display:grid !important; grid-template-columns:minmax(0,46fr) minmax(0,54fr) !important;
+        gap:0 !important; align-items:stretch !important;
+        background:radial-gradient(ellipse at 30% 0%,#57291e 0%,transparent 60%),linear-gradient(110deg,#1f1514,#131114 56%,#09090b) !important;
+    }
+    html:root[data-theme] body #noi-dung-chinh .court-hero .hero__content {
+        padding:clamp(26px,3.8vw,54px) 12px clamp(26px,3.8vw,54px) clamp(24px,4vw,58px) !important;
+        min-width:0; order:0 !important;
+    }
+    html:root[data-theme] body #noi-dung-chinh .court-hero .hero__visual {
+        height:auto !important; min-height:440px !important; max-height:none !important; order:1 !important;
+    }
+    html:root[data-theme] body #noi-dung-chinh .court-hero .hero__visual img {
+        position:absolute !important; inset:0 !important; width:100% !important; height:100% !important;
+        max-height:none !important; min-height:0 !important;
+        object-fit:cover !important; object-position:7% center !important;
+        mask-image:linear-gradient(90deg,transparent 0%,#0002 7%,#000a 21%,black 36%),linear-gradient(0deg,#0003,black 36%) !important;
+        mask-composite:intersect !important;
+        translate:0 0 !important;
+    }
+    html:root body .court-hero .hero__edition { left:auto !important; right:24px !important; z-index:2 }
+    html:root[data-theme] body #noi-dung-chinh .court-hero .hero__feature {
+        position:absolute !important; inset:auto 5% 24px 12% !important;
+    }
+}
+@media(min-width:821px) and (max-width:1100px) {
+    html:root body .court-hero .hero__edition { display:none !important }
+}
+@media (max-width:1000px) {
+    html:root body .court-hero .hero__facts { display:none !important }
+}
+@media(max-width:820px) {
+    html:root body #noi-dung-chinh .court-hero { display:flex !important; flex-direction:column; gap:0 !important }
+    html:root body #noi-dung-chinh .court-hero .hero__visual { order:2 !important; display:flex; flex-direction:column; width:100%; height:auto !important; min-height:0 !important; max-height:none !important }
+    html:root[data-theme] body #noi-dung-chinh .court-hero .hero__visual img {
+        object-fit:cover !important; object-position: left center !important;
+        height:auto !important; min-height:0 !important; object-fit:contain !important;
+        mask-image:linear-gradient(transparent,black 20%,black 75%,transparent) !important;
+    }
+    html:root[data-theme] body #noi-dung-chinh .court-hero .hero__feature { position:relative !important; inset:auto !important; margin:0 14px 14px !important }
+    html:root body .court-hero .hero__edition { display:none !important }
+}
+
+/* Management workspace */
+.court-icon { width: 19px; height: 19px; vertical-align: middle; flex-shrink: 0 }
+html:root .admin-body #adminNavigation button > span:first-child {
+    display: inline-grid !important; place-items: center; width: 22px !important;
+    font-size: 0 !important; background: none !important; mask: none !important;
+}
+html:root .admin-body #adminNavigation button > span:first-child::before,
+html:root .admin-body #adminNavigation button > span:first-child::after { content: none !important }
+html:root .admin-body #adminNavigation button { font-weight: 600 !important; gap: 10px !important }
+html:root .admin-body #adminNavigation button.is-active {
+    color: var(--court-accent) !important; background: var(--court-tint) !important;
+    box-shadow: inset 3px 0 currentColor !important; border-color: transparent !important;
+}
+html:root .admin-body #adminMain :is(.stat-icon,.step-icon,.health-icon,.admin-kpi-icon) {
+    display: inline-grid !important; place-items: center !important;
+    color: var(--court-icon-color,var(--court-accent)) !important;
+    background: color-mix(in srgb,currentColor 12%,transparent) !important;
+    border: 1px solid color-mix(in srgb,currentColor 22%,transparent) !important;
+    box-shadow: none !important;
+}
+[data-tone=orange],.step-orange { --court-icon-color: var(--court-accent) }
+[data-tone=green],.step-green { --court-icon-color:#16ab81 }
+[data-tone=blue],.step-blue { --court-icon-color:#508cf9 }
+[data-tone=violet],.step-purple { --court-icon-color:#ab7afa }
+[data-tone=gold] { --court-icon-color:#df9919 }
+[data-tone=red] { --court-icon-color:#ff6255 }
+html:root .admin-body #adminMain .stat-card {
+    border: 1px solid var(--court-edge) !important;
+    border-radius: 18px !important;
+    background: radial-gradient(ellipse at top right,color-mix(in srgb,var(--court-icon-color,var(--court-accent)) 9%,transparent),transparent 70%),var(--court-bg) !important;
+}
+html:root .admin-body #adminMain .stat-card::before { opacity: .35 !important }
+html:root .admin-body #adminMain .stat-card .value { font-variant-numeric: tabular-nums; font-size: clamp(20px,2vw,32px) !important }
+html:root .admin-body #adminMain .admin-topbar { margin-bottom: 16px !important }
+.court-shortcuts,.stock-banner,.court-heading,.stock-controls {
+    display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+}
+.court-shortcuts,.stock-banner { margin-bottom: 18px }
+.stock-banner,.court-heading { justify-content: space-between }
+.stock-banner {
+    padding: 16px 20px; border-radius: 16px;
+    background: linear-gradient(110deg,var(--court-tint),var(--court-bg)); border: 1px solid var(--court-edge);
+}
+.stock-banner p,.court-dialog p { color: var(--court-muted); margin: 6px 0; line-height: 1.55; font-size: 14px }
+html:root body :is(.court-shortcuts button,.court-action,.compare-pick,.court-dialog button,.stock-controls input,.stock-controls select) {
+    line-height: 1.35;
+    font-family: inherit; font-size: 14px; font-weight: 600;
+    padding: 10px 14px !important; min-height: 42px; border-radius: 12px !important;
+    border: 1px solid var(--court-edge) !important; color: var(--court-fg) !important;
+    background: var(--court-bg) !important; cursor: pointer;
+}
+html:root body .court-shortcuts button { display: inline-flex; align-items: center; gap: 8px; justify-content: center }
+.court-shortcuts .court-icon { color: var(--court-accent) }
+html:root body :is(.court-shortcuts button:hover,.court-dialog button:hover,.compare-pick:hover,.compare-pick[aria-pressed=true]) {
+    background: var(--court-tint) !important; color: var(--court-accent) !important; border-color: currentColor !important;
+}
+html:root body button.court-action,html:root body .court-dialog button.court-action {
+    color: white !important; background: #c73b12 !important; border-color: transparent !important;
+}
+html:root body .court-action:disabled { opacity: .55; cursor: default }
+html:root body .compare-pick { margin: auto 10px 12px !important; width: calc(100% - 20px); font-size: 13px }
+html:root body .court-dialog {
+    box-sizing: border-box; position: fixed; inset: 0; margin: auto !important; padding: clamp(16px,3vw,30px);
+    width: min(820px,94vw); max-height: 88dvh; overflow: auto;
+    color: var(--court-fg) !important; background: var(--court-bg) !important;
+    border: 1px solid var(--court-edge); border-radius: 22px; box-shadow: 0 28px 96px #0006;
+}
+.court-dialog::backdrop { background: #080912a8; backdrop-filter: blur(6px) }
+.court-heading h2 { font-size: clamp(18px,3vw,24px); color: inherit; margin: 0 }
+.court-heading button[aria-label] { font-size: 22px !important; line-height: 1 }
+.stock-controls { margin: 20px 0; align-items: end }
+.stock-controls label { flex: 1 1 120px; font-size: 13px; color: var(--court-muted); min-width: 0 }
+.stock-controls label:first-child { flex: 2 1 210px }
+.stock-controls :is(input,select) { display: block; width: 100%; margin-top: 6px; box-sizing: border-box }
+.stock-list { margin: 16px 0; display: grid; gap: 6px; max-height: 38dvh; overflow: auto }
+.court-dialog .stock-list button { display: flex; justify-content: space-between; align-items: center; text-align: left; gap: 12px }
+.stock-list small { display: block; color: var(--court-muted); margin-top: 4px }
+.stock-list b { color: var(--court-accent); font-size: 18px }
+.compare-scroll { overflow-x: auto; margin-top: 18px }
+.compare-scroll table { width: 100%; border-collapse: collapse; font-size: 14px }
+.compare-scroll :is(th,td) { padding: 12px; text-align: left; border-bottom: 1px solid var(--court-edge); min-width: 130px }
+.compare-scroll th { position: sticky; left: 0; background: var(--court-bg); color: var(--court-muted); min-width: 92px }
+.compare-scroll a img { display: block; object-fit: contain; background: white; border-radius: 12px; margin-bottom: 8px }
+.compare-scroll small { display: block; color: var(--court-accent); font-weight: 700 }
+.compare-scroll a { color: var(--court-accent); font-weight: 700 }
+@media(max-width: 640px) {
+    .court-shortcuts { display: grid; grid-template-columns: repeat(3,1fr); gap: 6px }
+    html:root body .court-shortcuts button { flex-direction: column; font-size: 12px; padding: 9px 3px !important; height: 100% }
+    .compare-scroll :is(th,td) { padding: 9px 6px; min-width: 102px; font-size: 13px }
+    .compare-scroll th { min-width: 76px }
+    .stock-banner button { width: 100% }
+}
+@media(prefers-reduced-motion:no-preference) {
+    @keyframes court-flare { to {background-position: 100% 50%} }
+    @keyframes court-arrive { from {opacity: 0; translate: 0 8px} to {opacity: 1; translate: 0} }
+    @keyframes court-serve { 40% {rotate: 12deg; translate: 2px -4px} 75% {rotate: -6deg} }
+    html:root body .court-hero #heroTitle em { animation: court-flare 5s ease-in-out alternate infinite !important }
+    html:root body .court-dialog[open],.court-shortcuts button,.stock-list button:nth-child(-n+8) {
+        animation: court-arrive .32s ease-out backwards !important;
+    }
+    .court-shortcuts button:nth-child(2),.stock-list button:nth-child(2) { animation-delay: 55ms !important }
+    .court-shortcuts button:nth-child(3),.stock-list button:nth-child(3) { animation-delay: 110ms !important }
+    html:root body :is(.brand,.bs-brand,.admin-sidebar__heading):hover :is(.brand__mark,.bs-brand__mark,.admin-emblem),
+    html:root body button:hover .court-icon { animation: court-serve .48s ease-out !important }
+    html:root body :is(.court-shortcuts button,.compare-pick,.court-action,.court-icon) { transition: translate .2s ease,background-color .2s,color .2s }
+    html:root body :is(.court-action,.compare-pick,.court-shortcuts button):hover { translate: 0 -2px }
+}
+
+/* Shared interior pages */
+html:root body :is(.auth-card,.contact-card,.account-card,.wishlist-panel,.tech-card,.guide-news-card,.checkout-summary) {
+    border-radius: 20px !important;
+    border: 1px solid var(--court-edge) !important;
+    box-shadow: 0 10px 32px #10101c0c !important;
+}
+html:root body :is(.contact-hero,.news-hero,.guide-hero,.wishlist-hero) {
+    border-inline-start: 4px solid #ff632c !important;
+    border-radius: 20px !important;
+    box-shadow: 0 12px 34px #13152212 !important;
+}
+html:root body :is(.contact-hero,.news-hero,.guide-hero,.wishlist-hero,.auth-card,.account-card) :is(h1,h2) {
+    letter-spacing: -.035em !important;
+    line-height: 1.2 !important;
+}
+html:root body :is(.auth-card,.contact-card,.account-card,.admin-dialog,.court-dialog,.checkout-summary) :is(input,textarea,select):focus-visible {
+    outline: 2px solid var(--court-accent) !important; outline-offset: 2px;
+}
+@media(max-width: 600px) {
+    html:root body .court-hero .hero__feature { padding-right: 54px !important }
+    html:root body .court-hero .hero__feature b { display: none !important }
+}
+@media (hover:hover) and (prefers-reduced-motion:no-preference) {
+    html:root body :is(.guide-news-card,.tech-card,.contact-card,.account-card,.pay-method-card,.admin-kpi-card,.stat-card) {
+        transition: translate .26s ease, border-color .26s ease, box-shadow .26s ease;
+    }
+    html:root body :is(.guide-news-card,.tech-card,.contact-card,.account-card,.pay-method-card,.admin-kpi-card,.stat-card):hover {
+        border-color: color-mix(in srgb,var(--court-accent) 54%,var(--court-edge)) !important;
+        box-shadow: 0 14px 34px #11112417 !important;
+    }
+    html:root body :is(.guide-news-card,.tech-card,.pay-method-card):hover { translate: 0 -3px }
+}
+html:root body .skip-link:not(:focus) { clip-path: inset(100%) !important; pointer-events: none !important }
+
+/* Only these pastel tiles use multiply. Their light surface isolates white packshots from the dark page. */
+html:root[data-theme] body #noi-dung-chinh .category-grid .category-card {
+    isolation: isolate;
+    background-color: #edf3f7 !important;
+}
+html:root[data-theme] body #noi-dung-chinh .category-grid .category-card img {
+    mix-blend-mode: multiply !important;
+    filter: none !important;
+}
+html:root body .detail-actions-panel {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+}
+html:root body .detail-actions-panel .btn-wishlist-toggle {
+    background: color-mix(in srgb,var(--court-muted) 9%, transparent) !important;
+    border-color: transparent !important;
+}
+.detail-actions-panel svg { width: 18px; height: 18px; vertical-align: middle; margin-right: 5px }

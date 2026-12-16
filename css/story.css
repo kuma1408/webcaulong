@@ -1,0 +1,150 @@
+html:root body .read-details {
+    display:flex; align-items:center; gap:12px; margin-top:20px; padding:15px 16px;
+    border-radius:14px; background:var(--court-tint); color:var(--court-accent);
+    text-decoration:none; font-weight:650; font-size:15px;
+}
+.read-details span { flex:1 }
+html:root body .tabs-container:has(#tab-description) {
+    background:var(--court-bg) !important; border:1px solid var(--court-edge) !important;
+    padding:clamp(14px,2.5vw,32px) !important; border-radius:22px !important;
+    box-shadow:0 10px 32px #1111110d !important;
+}
+html:root body .tabs-container .tabs-headers {
+    display:grid !important; grid-template-columns:repeat(4,minmax(0,1fr)); gap:6px;
+    background:transparent !important; border-bottom:1px solid var(--court-edge) !important;
+    margin:0 0 24px !important; padding:0 0 14px !important;
+}
+html:root body .tabs-container .tabs-headers .tab-header {
+    width:100%; min-width:0 !important; margin:0 !important; padding:12px 8px !important;
+    white-space:normal !important; text-transform:none !important; letter-spacing:0 !important;
+    font:650 15px/1.4 "Segoe UI",sans-serif !important;
+    border:0 !important; border-radius:12px !important; box-shadow:none !important;
+    color:var(--court-muted) !important; background:transparent !important;
+}
+html:root body .tabs-container .tabs-headers .tab-header:is(:hover,.active-tab) {
+    color:var(--court-accent) !important; background:var(--court-tint) !important;
+}
+html:root body .tabs-container .tab-header::after { content:none !important }
+#productSections { scroll-margin-top:155px }
+#tab-description { padding:0 !important }
+#tab-description .product-story {
+    display:grid; grid-template-columns:minmax(210px,30%) minmax(0,1fr);
+    align-items:start; gap:clamp(22px,4vw,60px); padding:6px 0 14px;
+}
+#tab-description .story-heading {
+    border:1px solid var(--court-edge); border-radius:18px; padding:clamp(18px,2vw,28px);
+    background:linear-gradient(135deg,var(--court-tint),transparent 80%),var(--court-bg);
+    min-width:0; overflow-wrap:anywhere;
+}
+#storyBrand { font-weight:750; font-size:12px; letter-spacing:.14em; text-transform:uppercase; color:var(--court-accent) }
+#tab-description #storyTitle { font-size:clamp(20px,2vw,27px); letter-spacing:-.035em; line-height:1.3; margin:10px 0 20px; color:var(--court-fg) }
+#storyFacts { margin:0 }
+#storyFacts div { display:flex; gap:12px; justify-content:space-between; flex-wrap:wrap; border-top:1px solid var(--court-edge); padding:12px 0; font-size:14px; line-height:1.5 }
+#storyFacts dt { color:var(--court-muted) }
+#storyFacts dd { margin:0; font-weight:650; color:var(--court-fg) }
+#tab-description #productFullDescription {
+    min-width:0; overflow-wrap:anywhere; max-height:none !important; padding:0 !important; margin:0 !important;
+    background:transparent !important; border:0 !important; box-shadow:none !important;
+    font:400 16px/1.8 "Segoe UI",sans-serif !important; color:var(--court-fg) !important;
+}
+#tab-description #productFullDescription :is(h2,h3,h4,h5) {
+    padding:0 0 0 14px !important; margin:28px 0 14px !important; border-left:4px solid #fa5823 !important;
+    font-size:clamp(18px,1.65vw,22px) !important; line-height:1.4 !important; letter-spacing:-.02em;
+    font-weight:700; text-transform:none !important; background:none !important; color:var(--court-fg) !important;
+}
+#tab-description #productFullDescription > :first-child { margin-top:0 !important }
+#productFullDescription :is(p,ul,ol) { margin:0 0 16px; line-height:1.8 }
+#tab-description #productFullDescription ul { list-style:none !important; padding:0 !important }
+#tab-description #productFullDescription ul > li {
+    display:block; position:relative; padding:7px 0 7px 28px !important;
+    margin:0 !important; font-size:15.5px !important; line-height:1.65; color:var(--court-fg) !important;
+}
+#tab-description #productFullDescription ul > li::before {
+    content:"" !important; position:absolute; left:3px; top:13px; width:8px; height:13px;
+    border:solid var(--court-accent); border-width:0 2px 2px 0; background:none !important; transform:rotate(45deg);
+}
+#productFullDescription img { max-width:100% !important; height:auto !important; display:block; margin:18px auto; border-radius:14px }
+#productFullDescription table { display:block; max-width:100%; overflow:auto }
+#productFullDescription a { color:var(--court-accent) }
+@media(max-width:820px) {
+    #tab-description .product-story { grid-template-columns:minmax(0,1fr) }
+    html:root body .tabs-container .tabs-headers { grid-template-columns:repeat(2,minmax(0,1fr)) }
+    html:root body .tabs-container .tabs-headers .tab-header { font-size:13px !important }
+    #storyFacts div { padding:7px 0 }
+    #productSections { scroll-margin-top:180px }
+}
+
+/* Product price and included benefits */
+#offerPanel {
+    --offer-accent: #b7360a;
+    --offer-line: #ebdfd8;
+    --offer-soft: #fff2ea;
+    overflow:hidden; text-align:left; margin:18px 0 22px;
+    background:#fff; color:#211b18; border:1px solid var(--offer-line);
+    border-radius:20px; box-shadow:0 8px 26px #2513090a;
+    font:500 14px/1.5 "Segoe UI",sans-serif;
+    container-type:inline-size;
+}
+html[data-theme="dark"] #offerPanel {
+    --offer-accent:#ff8751;
+    --offer-soft:#38231b;
+    --offer-line:#383331;
+    background:#1b1b1d; color:#f8f5f2;
+}
+#offerPanel [hidden] { display:none !important }
+#offerPanel .offer-top {
+    padding:20px 22px 17px;
+    background:radial-gradient(ellipse at 96% -15%,#ff5b1924,transparent 64%),linear-gradient(115deg,#ff57130a,transparent);
+    border-bottom:1px solid var(--offer-line);
+}
+#offerPanel :is(.offer-label,.offer-amount,.offer-extras,.offer-extras span,.offer-label span,#productVoucherChip) {
+    display:flex; align-items:center; flex-wrap:wrap; gap:8px;
+}
+#offerPanel .offer-label { justify-content:space-between; font-size:13px; font-weight:600 }
+#offerPanel .offer-label span:first-child { font-size:11px; text-transform:uppercase; letter-spacing:.14em; font-weight:750; color:var(--court-muted) }
+#offerPanel .perk-art {
+    display:block; flex:none; width:23px; height:23px;
+    filter:drop-shadow(0 2px 2px #240f051a);
+}
+#offerPanel .offer-label .perk-art { width:26px; height:26px }
+#offerPanel .offer-extras .perk-art { width:21px; height:21px }
+#offerPanel .offer-extras { gap:8px 20px }
+#offerPanel #productVoucherChip .perk-art { width:27px; height:27px }
+@media (hover:hover) and (prefers-reduced-motion:no-preference) {
+    #offerPanel .perk-art { transition:transform .22s ease-out }
+    #offerPanel :is(li,span,#productVoucherChip):hover > .perk-art { transform:translateY(-2px) rotate(-6deg) }
+}
+#offerPanel .offer-amount { gap:8px 12px; margin:6px 0 14px; align-items:baseline }
+html:root body #offerPanel #productPrice {
+    color:var(--offer-accent) !important; -webkit-text-fill-color:currentColor !important;
+    background:none !important; padding:0 !important; margin:0 !important;
+    font:750 clamp(30px,8.4cqw,42px)/1.15 "Segoe UI",sans-serif !important;
+    letter-spacing:-.045em !important; font-variant-numeric:tabular-nums;
+}
+#offerPanel del { color:var(--court-muted); font-size:15px }
+#offerPanel #productDiscount { background:#c8340d; color:white; border-radius:7px; padding:3px 8px; font-weight:700; font-size:12px }
+#offerPanel .offer-extras { column-gap:20px; font-size:13px; color:var(--court-muted) }
+#offerPanel .offer-extras span { gap:6px }
+#offerPanel #productIncentiveBox { padding:16px 22px 20px }
+#offerPanel #productIncentiveBox h3 { margin:0 0 10px; font-size:16px; line-height:1.4; letter-spacing:-.015em; color:inherit; font-weight:700; text-transform:none }
+#offerPanel ul { display:grid; gap:10px; list-style:none; margin:0; padding:0 }
+#offerPanel li { display:flex; align-items:flex-start; gap:12px; margin:0; padding:0; font-size:14px; line-height:1.55; color:inherit }
+#offerPanel li::before { content:none }
+#offerPanel li .perk-art { width:25px; height:25px; margin-top:-1px }
+#offerPanel strong { color:inherit; font-weight:700 }
+#offerPanel #productVoucherChip {
+    margin-top:16px; padding:11px 14px; border-radius:11px; background:var(--offer-soft);
+    border:1px dashed color-mix(in srgb,var(--offer-accent) 44%,transparent);
+    color:var(--offer-accent); gap:10px; flex-wrap:nowrap; font-size:14px;
+}
+@container(max-width:375px) {
+    #offerPanel .offer-top,#offerPanel #productIncentiveBox { padding:15px }
+    #offerPanel .offer-extras { font-size:12px; column-gap:12px }
+    #offerPanel .offer-label { font-size:12px }
+    #offerPanel .offer-label span:first-child { letter-spacing:.08em }
+    #offerPanel li,#offerPanel #productVoucherChip { font-size:13px }
+    #offerPanel li { gap:9px }
+    #offerPanel .offer-extras { column-gap:12px }
+}
+
+

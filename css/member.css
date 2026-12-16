@@ -1,0 +1,172 @@
+/* Profile navigation and panels adapt to the space left beside the sidebar. */
+#accountShell {
+    --line-member:var(--court-edge);
+    --accent-member:var(--court-accent);
+    --tint-member:var(--court-tint);
+    gap:24px;
+}
+#accountShell .account-content { container-type:inline-size; min-width:0 }
+#accountShell .account-sidebar {
+    padding:16px !important; background:var(--court-bg) !important;
+    border:1px solid var(--line-member) !important; border-radius:22px !important;
+    box-shadow:0 10px 32px #1111110c !important;
+}
+#accountShell .profile-identity { display:flex; gap:12px; align-items:center; padding:6px 0 18px; border-bottom:1px solid var(--line-member) }
+#accountShell .profile-identity > div:last-child { min-width:0; overflow-wrap:anywhere }
+#accountShell #profileAvatar { width:52px; height:52px; flex-shrink:0; border-radius:17px !important }
+#accountShell .account-tabs { gap:5px; padding:14px 0 }
+#accountShell .account-tabs button,
+#accountShell :is(.account-secondary-link,.sidebar-logout,.admin-entry) {
+    min-height:46px; display:flex; align-items:center; gap:12px;
+    border:1px solid transparent !important; border-radius:13px !important;
+    padding:10px 12px !important; font-size:14px !important; font-weight:600 !important;
+    box-shadow:none !important;
+}
+#accountShell .account-tabs button { background:transparent !important; color:var(--court-muted) !important; justify-content:flex-start !important }
+#accountShell .account-tabs button span,#accountShell .account-secondary-link span:first-child {
+    display:grid !important; place-items:center; width:22px !important; height:22px !important;
+    padding:0 !important; background:none !important; border:none !important; color:inherit !important;
+    box-shadow:none !important;
+}
+#accountShell .account-tabs button[aria-selected=true],#accountShell .account-tabs button:hover {
+    background:var(--tint-member) !important; color:var(--accent-member) !important;
+}
+#accountShell .account-tabs button[aria-selected=true] { box-shadow:inset 3px 0 #ff5722 !important }
+#accountShell .account-tabs button::after, #accountShell .account-tabs button::before { content:none !important }
+#accountShell .member-icon { flex-shrink:0 }
+#accountShell .sidebar-logout { justify-content:center; margin-top:8px; color:var(--court-muted) !important; position:static; width:100% }
+#accountShell .sidebar-logout:hover { background:var(--tint-member) !important; color:var(--accent-member) !important }
+#accountShell .account-secondary-link { border-color:var(--line-member) !important; color:var(--court-fg) !important }
+#accountShell #adminEntry[hidden] { display:none !important }
+#accountShell .panel-heading { display:flex; align-items:center; flex-wrap:wrap; gap:14px; padding:0 0 20px; margin:0 0 20px; min-height:0; border:none; position:relative }
+#accountShell .panel-heading::after {
+    content:""; position:absolute; inset:auto 0 0; height:1px;
+    background:linear-gradient(90deg,transparent,var(--line-member) 18% 82%,transparent);
+}
+#accountShell .panel-heading h2 { overflow-wrap:anywhere; font-size:clamp(24px,3vw,34px) !important; line-height:1.22; letter-spacing:-.035em }
+#accountShell .panel-heading p:not(.eyebrow) { font-size:14px; line-height:1.6; color:var(--court-muted) !important }
+#accountShell .account-panel, #accountShell .account-content {
+    background:transparent !important; min-width:0; border-radius:24px;
+}
+#accountShell .account-panel {
+    padding:clamp(18px,3cqw,32px);
+    border-radius:clamp(22px,3cqw,30px) !important;
+    background:linear-gradient(135deg,var(--tint-member),transparent 55%),var(--court-bg) !important;
+}
+#accountShell .panel-heading > div:first-child { min-width:0; flex:1 1 340px }
+
+#accountShell .panel-heading :is(.soft-button,.compact-select) {
+    display:inline-flex; align-items:center; gap:7px; border-radius:999px !important;
+    margin:0; padding:0 17px; min-height:40px; background:var(--tint-member) !important;
+}
+#accountShell #customerNotifications .empty-state {
+    margin:0; padding:20px 0 28px; font-size:14px; background:transparent !important;
+}
+@container (max-width: 480px) {
+    #accountShell #customerNotifications .empty-state { padding:4px 0 10px }
+    #accountShell .panel-heading { padding-bottom:14px; margin-bottom:14px }
+    #accountShell #panel-notifications .panel-heading { gap:10px }
+}
+#customerNotifications .empty-state::before {
+    content:""; display:block; width:64px; height:64px; border-radius:50%; margin:0 auto 14px;
+    background:var(--tint-member) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath fill='%23ff8344' d='M17 9V7a3 3 0 0 1 6 0v2M15 30a5 5 0 0 0 10 0'/%3E%3Cpath fill='%23ffc452' d='M7 26c6-7-1-18 13-18s7 11 13 18q2 4-3 4H10q-5 0-3-4'/%3E%3Cpath d='M14 18q0-4 4-5' stroke='%23fff4c6' stroke-width='2.6' stroke-linecap='round' fill='none'/%3E%3Ccircle cx='30' cy='10' r='5' fill='%23ff513a'/%3E%3C/svg%3E") center/38px no-repeat;
+}
+#accountShell :is(.security-grid,.wallet-grid,.overview-grid,.account-insights,.account-metrics) {
+    display:grid; align-items:start; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px;
+}
+#accountShell .account-metrics { grid-template-columns:repeat(4,minmax(0,1fr)); align-items:stretch; gap:12px }
+#accountShell .account-metrics article { min-width:0; padding:16px !important; border-radius:18px !important }
+#accountShell .account-metrics article strong { font-size:clamp(18px,2.5cqw,26px) !important; overflow-wrap:anywhere }
+#accountShell .account-metrics .metric-icon,#accountShell .card-heading > svg {
+    box-sizing:content-box; padding:10px; width:21px; height:21px; border-radius:12px;
+    display:grid; place-items:center; background:var(--tint-member) !important; color:var(--accent-member) !important;
+}
+#accountShell .card-heading { display:flex; align-items:center; gap:12px; flex-wrap:wrap }
+#accountShell .card-heading > div:first-of-type { flex:1 1 165px; min-width:0 }
+#accountShell .card-heading h3 { font-size:19px; line-height:1.35; letter-spacing:-.025em }
+#accountShell .card-heading:has(> svg) .eyebrow { display:none }
+#accountShell :is(.wallet-grid,.security-grid) .card-heading > button { margin-left:auto; min-height:36px; padding:7px 12px; border-radius:999px; background:var(--tint-member); color:var(--accent-member) }
+#accountShell .account-card { min-width:0; max-width:100%; box-sizing:border-box; border-radius:20px !important }
+#accountShell :is(.account-form,.security-grid .account-card,.wallet-grid .account-card) { padding:clamp(16px,3cqw,26px) !important }
+#accountShell :is(.security-grid,.wallet-grid) .card-heading { padding-bottom:16px; border-bottom:1px solid var(--line-member); margin:0 0 16px }
+#accountShell #passwordForm { display:grid; gap:16px }
+#accountShell #passwordForm .card-heading { margin:0 }
+#accountShell #passwordStatus:empty { display:none }
+#accountShell #passwordForm .field { margin:0; min-width:0 }
+#accountShell .field :is(input,textarea) { box-sizing:border-box; min-width:0; border-radius:12px !important; border:1px solid var(--line-member) !important }
+#accountShell .empty-state { text-align:center; line-height:1.65; color:var(--court-muted); padding:24px 14px }
+@container(max-width:820px) {
+    #accountShell .account-metrics { grid-template-columns:repeat(2,minmax(0,1fr)) }
+    #accountShell :is(.security-grid,.wallet-grid,.overview-grid,.account-insights) { grid-template-columns:minmax(0,1fr) !important }
+}
+@container(max-width:520px) {
+    #accountShell .field-grid { grid-template-columns:minmax(0,1fr) }
+    #accountShell .account-metrics article { padding:12px !important }
+}
+@media(min-width:1001px) {
+    #accountShell:not([hidden]) { display:grid !important; grid-template-columns:246px minmax(0,1fr) !important }
+}
+@media(max-width:1000px) {
+    #accountShell:not([hidden]) { display:block !important }
+    #accountShell .account-sidebar { display:flex; flex-wrap:wrap; gap:10px; margin:0 0 20px; position:static !important }
+    #accountShell .profile-identity { flex:1; min-width:0; border:none; padding:0 }
+    #accountShell .account-tabs { width:100%; order:2; display:grid !important; grid-template-columns:repeat(6,minmax(0,1fr)); padding:10px 0 0; border-top:1px solid var(--line-member) }
+    #accountShell .account-tabs button { flex-direction:column; justify-content:center !important; width:100%; gap:6px; text-align:center; padding:9px 2px !important; font-size:13px !important; white-space:normal; position:relative }
+    #accountShell .account-tabs button[aria-selected=true] { box-shadow:inset 0 -3px #ff5722 !important }
+    #accountShell #notificationUnread { position:absolute; top:2px; right:3px }
+    #accountShell .sidebar-logout { width:auto; margin:0; align-self:center; padding:6px !important; font-size:13px !important }
+    #accountShell :is(.account-secondary-link,.admin-entry) { flex:1 1 130px; order:3; margin:0; justify-content:center; padding:8px !important; font-size:13px !important; gap:6px }
+}
+@media(max-width:650px) {
+    #accountShell .account-tabs { grid-template-columns:repeat(3,minmax(0,1fr)) }
+    #accountShell .account-sidebar { padding:12px !important }
+    #accountShell #profileAvatar { width:40px; height:40px }
+    #accountShell #profileName { font-size:15px !important }
+    #accountShell .account-secondary-link { text-align:center }
+}
+@media(prefers-reduced-motion:no-preference) {
+    #accountShell .member-icon { transition:rotate .25s,scale .25s }
+    #accountShell button:hover .member-icon { rotate:-7deg; scale:1.08 }
+}
+#accountShell #storeChatWidget {
+    position:static !important; order:4; width:100%; flex:1 0 100%;
+    transform:none !important; opacity:1 !important; visibility:visible !important;
+}
+#accountShell #storeChatWidget .store-chat-launchers {
+    display:flex !important; width:100%; flex-direction:row !important; gap:10px !important;
+}
+#accountShell #storeChatWidget .store-chat-launcher {
+    flex:1; width:auto !important; padding:6px !important; gap:6px !important;
+    min-height:40px !important; height:auto !important; border-radius:20px !important;
+    background:var(--support-tint) !important; color:var(--court-fg) !important;
+    border:none !important; font-size:13px !important; box-shadow:none !important;
+}
+#accountShell #storeChatWidget .store-chat-launcher > span:not(.store-chat-launcher__icon) {
+    clip-path:none !important; clip:auto !important; position:static !important; width:auto !important; height:auto !important;
+}
+
+#accountShell #storeChatWidget .store-chat-launcher__icon { width:25px; height:25px }
+@media(min-width:1001px) {
+    #accountShell #storeChatWidget .store-chat-launchers {
+        flex-direction:column !important; margin-top:12px; gap:8px !important;
+    }
+    #accountShell #storeChatWidget .store-chat-launcher {
+        width:100% !important; justify-content:flex-start; padding:10px 15px !important;
+        gap:12px !important; border-radius:16px !important; font-size:14px !important;
+    }
+}
+@media(max-width:365px) {
+    #accountShell #storeChatWidget .store-chat-launcher:first-child { flex:.7 }
+}
+@media(max-width:1000px) {
+    body.account-body--dashboard #storeChatWidget #storeChatWindow:not([hidden]):not(.is-expanded) {
+        position:fixed !important; inset:12px !important; margin:auto; max-height:calc(100dvh - 24px);
+        width:min(460px,calc(100vw - 24px)); height:min(630px,calc(100dvh - 24px)); z-index:9900;
+    }
+}
+#accountShell :is(.metric-icon,.card-heading) > svg[style] {
+    color:var(--symbol) !important;
+}
+#accountShell .card-heading > svg[style] {
+    background:color-mix(in srgb,var(--symbol) 13%,transparent) !important;
+}

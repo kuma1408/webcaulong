@@ -31,12 +31,12 @@
         }
         if (!adminPage && !document.querySelector('link[href*="css/motion-plus.css"]')) {
             const link = document.createElement('link');
-            link.rel = 'stylesheet'; link.href = 'css/motion-plus.css?v=20261117-1';
+            link.rel = 'stylesheet'; link.href = 'css/motion-plus.css?v=20261216b';
             document.head.appendChild(link);
         }
         if (!adminPage && !document.querySelector('script[src*="css/motion-plus.js"]')) {
             const script = document.createElement('script');
-            script.src = 'css/motion-plus.js?v=20261117-1';
+            script.src = 'css/motion-plus.js?v=20261216b';
             script.defer = true;
             document.head.appendChild(script);
         }
@@ -95,6 +95,10 @@
     }
 
     ensureSportDesignAssets();
+    const courtStyle = document.createElement('link');
+    courtStyle.rel = 'stylesheet';
+    courtStyle.href = 'css/court.css?v=20261216c';
+    document.head.appendChild(courtStyle);
     const configuredBase = document.querySelector('meta[name="api-base"]')?.content?.trim();
     const isGithubPages = window.location.hostname.endsWith('github.io');
     const isLocal = ['localhost', '127.0.0.1'].includes(window.location.hostname) || window.location.protocol === 'file:';
@@ -1334,13 +1338,13 @@ const API_HEADERS = window.API_HEADERS;
         if (!document.querySelector('link[data-store-chat-styles]')) {
             const styles = document.createElement('link');
             styles.rel = 'stylesheet';
-            styles.href = new URL('css/store-chat.css?v=20261127-chat-expand-2', document.baseURI).href;
+            styles.href = new URL('css/store-chat.css?v=20261216-dialog', document.baseURI).href;
             styles.dataset.storeChatStyles = 'true';
             document.head.appendChild(styles);
         }
         if (document.querySelector('script[data-store-chat-widget]')) return;
         // async=false giữ đúng thứ tự: chat-notify.js phải chạy trước store-chat.js.
-        [['css/chat-notify.js?v=20261127-notify-1', 'chatNotify'], ['css/store-chat.js?v=20261127-chat-expand-2', 'storeChatWidget']].forEach(([src, key]) => {
+        [['css/chat-notify.js?v=20261127-notify-1', 'chatNotify'], ['css/store-chat.js?v=20261216-dialog', 'storeChatWidget']].forEach(([src, key]) => {
             const script = document.createElement('script');
             script.src = new URL(src, document.baseURI).href;
             script.dataset[key] = 'true';

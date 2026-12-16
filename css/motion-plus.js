@@ -76,14 +76,19 @@
     }
 
     /* ---------- 3. Quả cầu lông bay vòng cung ---------- */
-    const SHUTTLE_SVG = `<svg viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="mpCork" x1="0" x2="1"><stop offset="0" stop-color="#ffb347"/><stop offset="1" stop-color="#ff5a1f"/></linearGradient></defs><path d="M20 3 8 24h24z" fill="#fff" opacity=".95"/><path d="M14 13h12M11.5 18.5h17" stroke="#d9dee7" stroke-width="1.2"/><path d="M20 3v21M14 13l-3 11M26 13l3 11" stroke="#c7ced9" stroke-width=".9"/><rect x="11" y="23" width="18" height="4" rx="1.5" fill="#ff7a3d"/><path d="M11 27h18a9 9 0 0 1-18 0z" fill="url(#mpCork)"/></svg>`;
+    const SHUTTLE_SVG = `<svg viewBox="0 0 48 36" aria-hidden="true" fill="#fafcff">
+        <path d="M29 13 5 2Q1 4 3 10l25 6M28 17 3 11q-3 3 0 6zM28 19 3 25q-3-3 0-6zM29 23 5 34q-4-2-2-8l25-6"/>
+        <path d="M10 6q-3 12 0 24M20 10q-2 8 0 16" stroke="#a7b7c9" fill="none"/>
+        <rect x="29" y="11" width="4" height="14" rx="1" fill="#ff6b31"/>
+        <path d="M34 11h3a7 7 0 0 1 0 14h-3z"/>
+    </svg>`;
     function shuttleFlight() {
-        const hero = document.querySelector('.hero');
+        const hero = document.querySelector('.hero__visual') || document.querySelector('.hero');
         if (!hero || reduced() || !('offsetPath' in document.body.style)) return;
         const stage = document.createElement('div');
         stage.className = 'mp-shuttle-stage';
         stage.setAttribute('aria-hidden', 'true');
-        stage.innerHTML = `<svg class="mp-trail" preserveAspectRatio="none"><defs><linearGradient id="mpTrailGradient" x1="0" x2="1"><stop offset="0" stop-color="#ff5a1f" stop-opacity="0"/><stop offset=".6" stop-color="#ffb347" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity=".9"/></linearGradient></defs><path/></svg><div class="mp-shuttle">${SHUTTLE_SVG}</div>`;
+        stage.innerHTML = `<svg class="mp-trail" preserveAspectRatio="none"><defs><linearGradient id="mpTrailGradient" x1="0" x2="1"><stop offset="0" stop-color="#ff5a1f" stop-opacity="0"/><stop offset=".6" stop-color="#ffb347" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity=".9"/></linearGradient></defs><path pathLength="100"/></svg><div class="mp-shuttle">${SHUTTLE_SVG}</div>`;
         hero.appendChild(stage);
         const trail = stage.querySelector('.mp-trail path');
         const shuttle = stage.querySelector('.mp-shuttle');
@@ -91,12 +96,8 @@
         const fly = () => {
             if (!visible || document.hidden || reduced()) return schedule();
             const w = hero.clientWidth; const h = hero.clientHeight;
-            if (w < 360) return;
-            const fromLeft = Math.random() > 0.35;
-            const sx = fromLeft ? -40 : w + 40; const ex = fromLeft ? w + 40 : -40;
-            const sy = h * (0.55 + Math.random() * 0.3); const ey = h * (0.35 + Math.random() * 0.35);
-            const peak = h * (0.02 + Math.random() * 0.12);
-            const d = `M ${sx} ${sy} Q ${w / 2} ${peak - h * 0.25} ${ex} ${ey}`;
+            if (w < 280 || h < 200) return schedule();
+            const d = `M -34 ${h * .72} Q ${w * .7} ${h * .8} ${w + 34} ${h * .12}`;
             trail.setAttribute('d', d);
             stage.querySelector('.mp-trail').setAttribute('viewBox', `0 0 ${w} ${h}`);
             shuttle.style.setProperty('--mp-path', `path("${d}")`);
@@ -110,8 +111,14 @@
             new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; }).observe(hero);
         }
         setTimeout(fly, 1600);
-        shuttle.addEventListener('animationend', () => stage.classList.remove('is-flying'));
-        hero.querySelectorAll('.button--accent').forEach((button) => button.addEventListener('pointerenter', () => {
+        function clearFlight(event) {
+            if (event.target !== shuttle) return;
+            stage.classList.remove('is-flying');
+            trail.removeAttribute('d');
+        }
+        shuttle.addEventListener('animationend', clearFlight);
+        shuttle.addEventListener('animationcancel', clearFlight);
+        hero.closest('.hero').querySelectorAll('.button--accent').forEach((button) => button.addEventListener('pointerenter', () => {
             if (!stage.classList.contains('is-flying')) fly();
         }));
     }

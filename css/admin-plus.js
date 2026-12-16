@@ -36,6 +36,7 @@
             .filter(([view]) => !navButtons.get(view)?.hidden)
             .map(([view, title]) => ({ group: 'Đi tới', view, icon: VIEW_ICONS[view] || '•', label: title, keywords: view, run: () => admin()?.activateView(view) }));
         const actions = [
+            ['◇', 'Lập kế hoạch nhập hàng', 'ton kho nhap hang', clickIfEnabled('[data-stock-open]')],
             ['＋', 'Thêm sản phẩm mới', 'them san pham product', clickIfEnabled('#addProduct', 'products')],
             ['＋', 'Thêm người dùng', 'them nguoi dung user tai khoan', clickIfEnabled('#addUser', 'users')],
             ['＋', 'Viết bài tin tức / hướng dẫn', 'them bai viet noi dung content', clickIfEnabled('#addContent', 'content')],
@@ -138,7 +139,9 @@
             item.style.setProperty('--ap-i', String(Math.min(index, 12)));
             const icon = document.createElement('span');
             icon.className = 'ap-palette__icon';
-            icon.textContent = command.icon;
+            const symbol = command.view && document.querySelector('[data-admin-view="' + command.view + '"] svg');
+            if (symbol) icon.append(symbol.cloneNode(true));
+            else icon.innerHTML = window.studioIcon?.(command.icon) || '•';
             const label = document.createElement('span');
             label.textContent = command.label;
             item.append(icon, label);
@@ -223,7 +226,7 @@
         button.className = 'ap-palette-trigger';
         button.setAttribute('aria-label', 'Mở bảng lệnh nhanh');
         button.title = 'Bảng lệnh nhanh';
-        button.innerHTML = `<span aria-hidden="true">⌕</span><span class="ap-palette-trigger__text">Tìm nhanh</span><kbd>${isMac ? '⌘' : 'Ctrl'} K</kbd>`;
+        button.innerHTML = `<span aria-hidden="true">${window.studioIcon?.("search") || "⌕"}</span><span class="ap-palette-trigger__text">Tìm nhanh</span><kbd>${isMac ? '⌘' : 'Ctrl'} K</kbd>`;
         button.addEventListener('click', openPalette);
         actions.prepend(button);
     }
@@ -280,7 +283,7 @@
     const isPlaceholderRow = (row, index) => index === 0 && isCompanionRow(row) && !row.previousElementSibling;
     function exportableColumns(table) {
         return $$('thead th', table).map((th, index) => ({ index, label: th.textContent.replace(/[↕↑↓]/g, '').trim() }))
-            .filter((column) => column.label && !/thao tác|hành động|chuyển trạng thái/i.test(column.label));
+            .filter((column) => !table.tHead.rows[0].cells[column.index].classList.contains("studio-off") && column.label && !/thao tác|hành động|chuyển trạng thái/i.test(column.label));
     }
     function csvCell(value) {
         const text = String(value ?? '').replace(/\s*\n+\s*/g, ' · ').trim();
@@ -325,9 +328,10 @@
             <label class="ap-table-tools__search"><span class="bs-visually-hidden">Lọc nhanh trong bảng</span><input type="search" placeholder="Lọc nhanh trong trang này…" autocomplete="off"></label>
             <span class="ap-table-tools__count" aria-live="polite"></span>
             <span class="ap-table-tools__spacer"></span>
-            <button type="button" data-ap-density aria-pressed="false" title="Thu gọn khoảng cách dòng">☰ Gọn</button>
-            <button type="button" data-ap-export title="Xuất các dòng đang hiển thị ra tệp CSV">⇩ Xuất CSV</button>`;
+            <button type="button" data-ap-density aria-pressed="false" title="Thu gọn khoảng cách dòng">Gọn</button>
+            <button type="button" data-ap-export title="Xuất các dòng đang hiển thị ra tệp CSV">Xuất CSV</button>`;
         wrap.before(tools);
+        window.installStudioColumns?.(table, tools, view);
         const input = $('input', tools);
         const count = $('.ap-table-tools__count', tools);
         const density = $('[data-ap-density]', tools);
@@ -409,6 +413,7 @@
                 tbody.dataset.apWatch = 'true';
                 // Dữ liệu mới thay thế: bỏ trạng thái sắp xếp cũ và cho hàng mới trượt vào.
                 new MutationObserver(() => {
+                    table.applyStudioColumns?.();
                     if (table.dataset.apSorting) { delete table.dataset.apSorting; return; }
                     $$('th[aria-sort]', table).forEach((th) => th.removeAttribute('aria-sort'));
                     table.apApplyFilter?.();

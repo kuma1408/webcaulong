@@ -2366,12 +2366,37 @@
     async function openApprovalEvidence(changeId){try{const data=await Auth.request(`/api/admin/phe-duyet-thay-doi/${changeId}/tep-minh-chung`);for(const file of data.files||[]){const response=await fetch(`${window.API_BASE}/api/admin/tep-xac-minh/${file.MaChungTu}`,{headers:{Authorization:`Bearer ${Auth.getToken()}`}});if(!response.ok)throw new Error('Không tải được tệp bằng chứng.');const url=URL.createObjectURL(await response.blob());const opened=window.open(url,'_blank','noopener');if(!opened){const link=document.createElement('a');link.href=url;link.download=file.TenTepTin;link.click();}window.setTimeout(()=>URL.revokeObjectURL(url),60000);}}catch(error){showToast(error.message,'error');}}
     async function openPaymentProof(orderId){const dialog=$('#paymentProofDialog');const image=$('#paymentProofPreview');const status=$('#paymentProofDialogStatus');if(paymentProofObjectUrl)URL.revokeObjectURL(paymentProofObjectUrl);image.removeAttribute('src');status.textContent='Đang tải ảnh…';dialog.showModal();try{const response=await fetch(`${window.API_BASE}/api/admin/don-hang/${orderId}/chung-tu-thanh-toan`,{headers:{Authorization:`Bearer ${Auth.getToken()}`}});if(!response.ok){const data=await response.json().catch(()=>({}));throw new Error(data.message||'Không tải được ảnh.');}paymentProofObjectUrl=URL.createObjectURL(await response.blob());image.src=paymentProofObjectUrl;status.textContent=`Ảnh thanh toán đơn #${orderId}`;}catch(error){status.textContent=error.message;}}
 
+    const chatDrafts = new Map();
+    let unreadOnly = false;
+    let threadRequest = 0;
+    function leaveConversation() {
+        if (adminChatRecorder?.state === 'recording') adminChatRecorder.stop();
+        setStatus($('#adminChatStatus'));
+        const input = $('#adminChatMessage');
+        if (state.chatThreadId && input.value) chatDrafts.set(state.chatThreadId, input.value);
+        else chatDrafts.delete(state.chatThreadId);
+        input.value = '';
+        input.disabled = true;
+        ['adminChatSend','replyTemplate','adminChatEmoji','adminChatChooseFile','adminChatRecord'].forEach(id => {
+            document.getElementById(id).disabled = true;
+        });
+        state.chatThreadId = null;
+        state.chatMessages = [];
+        state.chatLastId = 0;
+        chatPendingFiles.splice(0);
+        renderAdminChatPendingFiles();
+        $('.store-admin-chat').classList.remove('is-thread-open');
+        $('#adminChatContact').replaceChildren(element('strong', '', 'Chọn một hội thoại'));
+        renderAdminChatMessages();
+    }
     async function loadAdminChatThreads() {
+        const requestNumber = ++threadRequest;
         const list = $('#adminChatThreads');
         if (!state.chatThreads.length) list.innerHTML = '<p class="admin-empty-cell">Đang tải hội thoại…</p>';
         try {
             const query = $('#adminChatQuery').value.trim();
             const data = await Auth.request(`/api/admin/chat?limit=80&q=${encodeURIComponent(query)}`);
+            if (requestNumber !== threadRequest) return;
             state.chatThreads = data.threads || [];
             renderAdminChatThreads();
             const unreadTotal = Number(data.unread_total ?? state.chatThreads.reduce((sum, thread) => sum + Number(thread.ChuaDoc || 0), 0)) || 0;
@@ -2384,11 +2409,10 @@
             }
             state.chatUnreadBaseline = unreadTotal;
             if (state.chatThreadId && !state.chatThreads.some(thread => Number(thread.MaHoiThoai) === Number(state.chatThreadId))) {
-                state.chatThreadId = null;
-                state.chatMessages = [];
-                renderAdminChatMessages();
+                leaveConversation();
             }
         } catch (error) {
+            if (requestNumber !== threadRequest) return;
             list.innerHTML = '';
             list.append(element('p', 'admin-empty-cell', 'Không tải được hộp thư: ' + error.message));
         }
@@ -2397,12 +2421,13 @@
         const list = $('#adminChatThreads');
         const count = $('#adminChatCount');
         list.innerHTML = '';
-        if (count) count.textContent = `${state.chatThreads.length} cuộc trò chuyện`;
-        if (!state.chatThreads.length) {
-            list.append(element('p', 'admin-empty-cell', 'Chưa có hội thoại nào.'));
+        const threads = unreadOnly ? state.chatThreads.filter(thread => Number(thread.ChuaDoc) > 0) : state.chatThreads;
+        if (count) count.textContent = `${threads.length} hội thoại`;
+        if (!threads.length) {
+            list.append(element('p', 'admin-empty-cell', unreadOnly ? 'Đã đọc hết tin nhắn.' : 'Chưa có hội thoại nào.'));
             return;
         }
-        state.chatThreads.forEach(thread => {
+        threads.forEach(thread => {
             const button = element('button', 'store-admin-chat__thread' + (Number(thread.MaHoiThoai) === Number(state.chatThreadId) ? ' is-active' : ''));
             button.type = 'button';
             const avatar = element('span', 'store-admin-chat__avatar', (thread.HoTen || thread.TenDangNhap || 'K').trim().slice(0, 1).toLocaleUpperCase('vi'));
@@ -2423,9 +2448,10 @@
     }
     async function openAdminChatThread(thread) {
         if (Number(thread.MaHoiThoai) !== Number(state.chatThreadId)) {
-            chatPendingFiles.splice(0);
-            renderAdminChatPendingFiles();
+            leaveConversation();
+            $('#adminChatMessage').value = chatDrafts.get(Number(thread.MaHoiThoai)) || '';
         }
+        $('#replyTemplate').disabled = false;
         state.chatThreadId = Number(thread.MaHoiThoai);
         state.chatMessages = [];
         state.chatLastId = 0;
@@ -2454,10 +2480,7 @@
         loadAdminChatThreads();
     }
     function closeAdminChatThreadOnMobile() {
-        $('.store-admin-chat')?.classList.remove('is-thread-open');
-        state.chatThreadId = null;
-        state.chatMessages = [];
-        state.chatLastId = 0;
+        leaveConversation();
         renderAdminChatThreads();
         loadAdminChatThreads();
     }
@@ -2557,7 +2580,8 @@
         event.preventDefault();
         const id = state.chatThreadId;
         const input = $('#adminChatMessage');
-        const message = input.value.trim();
+        const draft = input.value;
+        const message = draft.trim();
         if (!id || (!message && !chatPendingFiles.length)) return;
         const button = $('#adminChatSend');
         setBusy(button, true, 'Đang gửi…');
@@ -2571,12 +2595,16 @@
                 });
                 const data = await response.json().catch(() => ({}));
                 if (!response.ok || data.success === false) throw new Error(data.message || 'Chưa gửi được phản hồi.');
-                chatPendingFiles.splice(0);
-                renderAdminChatPendingFiles();
+                if (state.chatThreadId === id) {
+                    chatPendingFiles.splice(0);
+                    renderAdminChatPendingFiles();
+                }
             } else {
                 await Auth.request(`/api/admin/chat/${id}/messages`, { method: 'POST', json: { message } });
             }
-            input.value = '';
+            if (chatDrafts.get(id) === draft) chatDrafts.delete(id);
+            if (state.chatThreadId !== id) return;
+            if (input.value === draft) input.value = '';
             await loadAdminChatMessages(false);
             await loadAdminChatThreads();
             input.focus();
@@ -2634,7 +2662,7 @@
         if (adminChatRecordingStream) adminChatRecordingStream.getTracks().forEach(track => track.stop());
         adminChatRecordingStream = null;
         const button = $('#adminChatRecord');
-        button.textContent = '🎙';
+        button.innerHTML = window.studioIcon?.('mic') || '🎙';
         button.classList.remove('is-recording');
         button.setAttribute('aria-label', 'Ghi âm tin nhắn thoại');
     }
@@ -2647,7 +2675,13 @@
             return;
         }
         try {
-            adminChatRecordingStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+            const threadId = state.chatThreadId;
+            const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+            if (threadId !== state.chatThreadId) {
+                stream.getTracks().forEach(track => track.stop());
+                return;
+            }
+            adminChatRecordingStream = stream;
             const preferred = ['audio/webm;codecs=opus','audio/ogg;codecs=opus','audio/mp4'].find(type => MediaRecorder.isTypeSupported?.(type));
             adminChatRecorder = new MediaRecorder(adminChatRecordingStream, preferred ? { mimeType: preferred } : undefined);
             adminChatRecordingChunks = [];
@@ -2656,7 +2690,7 @@
                 const mime = adminChatRecorder?.mimeType || adminChatRecordingChunks[0]?.type || 'audio/webm';
                 const extension = mime.includes('ogg') ? 'ogg' : mime.includes('mp4') ? 'm4a' : 'webm';
                 const blob = new Blob(adminChatRecordingChunks, { type: mime });
-                if (blob.size) stageAdminChatFiles([new File([blob], `ghi-am-${Date.now()}.${extension}`, { type: mime })]);
+                if (blob.size && threadId === state.chatThreadId) stageAdminChatFiles([new File([blob], `ghi-am-${Date.now()}.${extension}`, { type: mime })]);
                 stopAdminChatRecording();
             }, { once: true });
             adminChatRecorder.start();
@@ -2664,7 +2698,8 @@
             button.classList.add('is-recording');
             button.setAttribute('aria-label', 'Dừng ghi âm');
             setStatus($('#adminChatStatus'), 'Đang ghi âm… nhấn nút đỏ để kết thúc.');
-            window.setTimeout(() => { if (adminChatRecorder?.state === 'recording') adminChatRecorder.stop(); }, 60_000);
+            const recorder = adminChatRecorder;
+            window.setTimeout(() => { if (recorder.state === 'recording') recorder.stop(); }, 60_000);
         } catch (_) {
             stopAdminChatRecording();
             setStatus($('#adminChatStatus'), 'Không truy cập được micro. Hãy cấp quyền micro cho trình duyệt.');
@@ -2832,11 +2867,11 @@
                 try { localStorage.setItem('badminton_theme', theme); } catch (e) {}
             }
             if (theme === 'dark') {
-                if (iconSpan) iconSpan.textContent = '☀️';
+                if (iconSpan) iconSpan.innerHTML = window.studioIcon?.('sun') || '☀';
                 if (labelSpan) labelSpan.textContent = 'Chế độ sáng';
                 toggleBtn.setAttribute('title', 'Chuyển sang chế độ sáng');
             } else {
-                if (iconSpan) iconSpan.textContent = '🌙';
+                if (iconSpan) iconSpan.innerHTML = window.studioIcon?.('moon') || '☾';
                 if (labelSpan) labelSpan.textContent = 'Chế độ tối';
                 toggleBtn.setAttribute('title', 'Chuyển sang chế độ tối');
             }
@@ -3025,6 +3060,26 @@
         $('#adminChatSearch').addEventListener('submit',(event)=>{event.preventDefault();window.clearTimeout(adminChatSearchTimer);loadAdminChatThreads();});
         $('#adminChatQuery').addEventListener('input',()=>{window.clearTimeout(adminChatSearchTimer);adminChatSearchTimer=window.setTimeout(loadAdminChatThreads,320);});
         $('#chatRefresh').addEventListener('click',()=>{loadAdminChatThreads();loadAdminChatMessages(false);});
+        for (const id of ['allThreads','unreadThreads']) {
+            document.getElementById(id).onclick = () => {
+                unreadOnly = id === 'unreadThreads';
+                $('#allThreads').setAttribute('aria-pressed', String(!unreadOnly));
+                $('#unreadThreads').setAttribute('aria-pressed', String(unreadOnly));
+                renderAdminChatThreads();
+            };
+        }
+        $('#replyTemplate').onchange = event => {
+            const input = $('#adminChatMessage');
+            const text = event.target.value;
+            event.target.selectedIndex = 0;
+            if (!text || input.disabled) return;
+            if (input.value.length + text.length - (input.selectionEnd - input.selectionStart) > input.maxLength) {
+                setStatus($('#adminChatStatus'), 'Tin nhắn quá dài để chèn câu mẫu.');
+                return;
+            }
+            input.setRangeText(text, input.selectionStart, input.selectionEnd, 'end');
+            input.focus();
+        };
         $('#adminChatReply').addEventListener('submit',sendAdminChatMessage);
         $('#adminChatChooseFile').addEventListener('click',()=>$('#adminChatFileInput').click());
         $('#adminChatFileInput').addEventListener('change',(event)=>{stageAdminChatFiles(event.target.files||[]);event.target.value='';});
@@ -3064,6 +3119,14 @@
             return;
         }
         state.admin = admin;
+        window.bindInventory?.({ request: url => Auth.request(url), edit: openProductDialog });
+        $('[data-jump="orders"]').onclick = () => {
+            $('#adminOrderQuery').value = '';
+            state.loaded.add('orders');
+            activateView('orders');
+            $('#orderFilterPills [data-filter="CHO_XAC_NHAN"]').click();
+        };
+        $('[data-jump="products"]').onclick = () => openProductDialog();
         $('#approvalNav').hidden = admin.role !== 'superadmin';
         const name = admin.fullname || admin.username;
         $('#adminName').textContent = name;

@@ -69,6 +69,7 @@
     <link rel="stylesheet" href="css/sport-system.css?v=20260924-1">
     <link rel="stylesheet" href="css/mega-animations.css?v=20260929-css-parse-fix-2">
     <link rel="stylesheet" href="css/universal-animations.css?v=20260930-touch-a11y-1">
+    <link rel="stylesheet" href="css/story.css?v=20261216-color">
 </head>
 <body>
     <div class="baotrang">
@@ -155,40 +156,88 @@
                         <span class="stock-status-badge" id="productStock">Còn hàng</span>
                     </div>
 
-                    <!-- Hộp giá bán nổi bật -->
-                    <!-- Hộp giá bán nổi bật đẳng cấp thể thao -->
-                    <div class="detail-price-card">
-                        <div class="price-header-strip">
-                            <span class="price-flash-badge">⚡ Giá trực tuyến ưu đãi</span>
-                            <span class="price-delivery-badge">🚚 Giao hỏa tốc 2H</span>
-                        </div>
-                        <div class="price-main-wrap">
-                            <div class="price" id="productPrice">0 ₫</div>
-                            <del class="price-original-del" id="productOriginalPrice" hidden></del>
-                            <span class="price-discount-tag" id="productDiscount" hidden>Tiết kiệm 0%</span>
-                        </div>
-                        <div class="price-perks-row">
-                            <span class="price-perk-chip">💳 Trả góp 0% qua thẻ</span>
-                            <span class="price-perk-chip" id="productRewardsChip">🪙 Tích lũy điểm Hub</span>
-                            <span class="price-perk-chip price-perk-chip--voucher" id="productVoucherChip">🎟️ Voucher giảm 50K</span>
-                        </div>
-                        <div class="price-incentive-line" id="productIncentiveBox">
-                            <span class="incentive-icon">🎁</span>
-                            <span id="incentiveMainHeadline">Ưu đãi đặc quyền khi đặt hàng trực tuyến tại Badminton Store</span>
-                            <div class="incentive-item" id="incentiveItem1">
-                                <span class="incentive-icon">🎁</span>
-                                <span>Tặng <strong>Voucher giảm 50.000 ₫</strong> cho đơn hàng tiếp theo</span>
+                    <section id="offerPanel" aria-label="Giá và ưu đãi">
+                        <div class="offer-top">
+                            <div class="offer-label"><span>Giá trực tuyến</span><span><svg class="perk-art perk-art--delivery" viewBox="0 0 32 32" width="24" height="24" stroke-linecap="round" aria-hidden="true">
+                                    <path fill="#13ac88" d="M7 6h14v18H5z"/>
+                                    <path fill="#55e5b5" d="M7 6h14v4H6z"/>
+                                    <path fill="#68c7ff" d="M21 11h5l5 7v6H21z"/>
+                                    <path fill="#e5faff" d="M23 13h2l3 4h-5z"/>
+                                    <path stroke="#94f8d1" stroke-width="2.4" d="M2 13h9M4 17h5M2 21h4"/>
+                                    <path fill="#fff" d="M16 9l-5 7h3l-1 5 6-8h-4z"/>
+                                    <g fill="#273549" stroke="#cef5f3" stroke-width="2"><circle cx="10" cy="24" r="3.5"/><circle cx="25" cy="24" r="3.5"/></g>
+                                </svg> Giao hỏa tốc 2 giờ</span></div>
+                            <div class="offer-amount">
+                                <div class="price" id="productPrice">—</div>
+                                <del id="productOriginalPrice" hidden></del>
+                                <span id="productDiscount" hidden></span>
                             </div>
-                            <div class="incentive-item" id="incentiveItem2">
-                                <span class="incentive-icon">🚚</span>
-                                <span>Hỗ trợ <strong>Giao hỏa tốc 2H</strong> &amp; Kiểm tra hàng trước khi thanh toán</span>
-                            </div>
-                            <div class="incentive-item" id="incentiveItem3">
-                                <span class="incentive-icon">🛡️</span>
-                                <span>Cam kết <strong>Chính hãng 100%</strong> — Đổi mới trong <strong>7 ngày</strong> nếu lỗi NSX</span>
+                            <div class="offer-extras">
+                                <span><svg class="perk-art perk-art--card" viewBox="0 0 32 32" width="24" height="24" stroke-linecap="round" aria-hidden="true">
+                                    <g transform="rotate(-12 16 16)"><rect x="3" y="5" width="26" height="18" rx="4" fill="#6ee1ff"/></g>
+                                    <rect x="2" y="9" width="28" height="19" rx="4" fill="#4779f6"/>
+                                    <path fill="#284cca" d="M2 13h28v4H2z"/>
+                                    <rect x="6" y="20" width="6" height="4" rx="1" fill="#ffe48b"/>
+                                    <circle cx="21" cy="22" r="3" fill="#fff"/><circle cx="25" cy="22" r="3" fill="#85e6ff"/>
+                                </svg> Trả góp 0% qua thẻ</span>
+                                <span id="productRewardsChip"><svg class="perk-art perk-art--points" viewBox="0 0 32 32" width="24" height="24" stroke-linecap="round" aria-hidden="true">
+                                    <circle cx="16" cy="17.5" r="13" fill="#d68016"/>
+                                    <circle cx="16" cy="15" r="13" fill="#ffe189"/>
+                                    <circle cx="16" cy="15" r="10" fill="#f9aa19"/>
+                                    <path fill="#fff6ba" d="M16 7l2.4 5 5.4.8-4 4 .9 5.3-4.7-2.6-4.8 2.6 1-5.3-4-4 5.4-.8z"/>
+                                    <path fill="#fff" d="M26 1q0 5 5 5-5 0-5 5 0-5-5-5 5 0 5-5"/>
+                                </svg> Tích điểm Hub</span>
                             </div>
                         </div>
-                    </div>
+                        <div id="productIncentiveBox" hidden>
+                            <h3>Ưu đãi đi kèm</h3>
+                            <ul id="racketBenefits" hidden>
+                                <li><svg class="perk-art perk-art--gift" viewBox="0 0 32 32" width="24" height="24" stroke-linecap="round" aria-hidden="true">
+                                    <path fill="none" stroke="#ffc645" stroke-width="3.2" d="M16 11C1 11 8-5 16 11c8-16 15 0 0 0Z"/>
+                                    <rect x="4" y="12" width="24" height="17" rx="3" fill="#fc4c78"/>
+                                    <path fill="#cf2858" d="M4 14h24v4H4z"/>
+                                    <rect x="2" y="9" width="28" height="7" rx="2" fill="#ff8ba7"/>
+                                    <path fill="#ffcf4d" d="M13.5 9h5v20h-5z"/><path fill="#ffefaf" d="M13.5 9h5v7h-5z"/>
+                                </svg> <span>Tặng <strong>2 quấn cán Yonex</strong> cao cấp</span></li>
+                                <li><svg class="perk-art perk-art--strings" viewBox="0 0 32 32" width="24" height="24" stroke-linecap="round" aria-hidden="true">
+                                    <g transform="rotate(39 16 16)">
+                                    <path stroke="#ae9bf6" stroke-width="2.6" d="M16 18v8"/>
+                                    <rect x="13.5" y="23" width="5" height="10" rx="2" fill="#ffc169"/>
+                                    <ellipse cx="16" cy="10" rx="9" ry="11" fill="#6940bb" stroke="#ceb3ff" stroke-width="2.2"/>
+                                    <path stroke="#e3ceff" stroke-width="1.15" d="M12 2v16M16 0v20M20 2v16M10 5h12M8 10h16M10 15h12"/>
+                                    </g><path fill="#ffdd8b" d="M6 2q0 5 5 5-5 0-5 5 0-5-5-5 5 0 5-5"/>
+                                </svg> <span>Miễn phí <strong>công căng cước</strong> bằng máy điện tử 4 nút</span></li>
+                                <li><svg class="perk-art perk-art--shield" viewBox="0 0 32 32" width="24" height="24" stroke-linecap="round" aria-hidden="true">
+                                    <path fill="#19b6ad" d="M16 1q6 4 13 5v8q0 11-13 17Q3 25 3 14V6q7-1 13-5"/>
+                                    <path fill="#53e5ca" d="M16 1v30Q3 25 3 14V6q7-1 13-5"/>
+                                    <path stroke="#fff" stroke-width="3.3" d="M10 15l4 4 8-9" fill="none"/>
+                                </svg> <span>Bảo hành lưới đan trong <strong>72 giờ đầu</strong></span></li>
+                            </ul>
+                            <ul id="otherBenefits" hidden>
+                                <li><svg class="perk-art perk-art--parcel" viewBox="0 0 32 32" width="24" height="24" stroke-linecap="round" aria-hidden="true">
+                                    <path fill="#ffdb93" d="M16 1 2 8l14 8 14-8z"/>
+                                    <path fill="#ffb04c" d="M2 8v16l14 7V16z"/>
+                                    <path fill="#e57a2b" d="M30 8v16l-14 7V16z"/>
+                                    <path fill="#fff1c9" d="M8 5l14 8v7l4-2v-7L12 3z"/>
+                                    <path stroke="white" stroke-width="2" d="M6 21l5 2.5"/>
+                                </svg> <span>Kiểm tra hàng trước khi thanh toán</span></li>
+                                <li><svg class="perk-art perk-art--shield" viewBox="0 0 32 32" width="24" height="24" stroke-linecap="round" aria-hidden="true">
+                                    <path fill="#19b6ad" d="M16 1q6 4 13 5v8q0 11-13 17Q3 25 3 14V6q7-1 13-5"/>
+                                    <path fill="#53e5ca" d="M16 1v30Q3 25 3 14V6q7-1 13-5"/>
+                                    <path stroke="#fff" stroke-width="3.3" d="M10 15l4 4 8-9" fill="none"/>
+                                </svg> <span>Hàng chính hãng, đổi mới trong <strong>7 ngày</strong> nếu có lỗi từ nhà sản xuất</span></li>
+                            </ul>
+                            <div id="productVoucherChip"><svg class="perk-art perk-art--voucher" viewBox="0 0 32 32" width="24" height="24" stroke-linecap="round" aria-hidden="true">
+                                    <g transform="rotate(-10 16 16)">
+                                    <path fill="#fd5171" d="M5 6h22q3 0 3 3v4a3 3 0 0 0 0 6v4q0 3-3 3H5q-3 0-3-3v-4a3 3 0 0 0 0-6V9q0-3 3-3"/>
+                                    <path fill="#ffb647" d="M23 6h4q3 0 3 3v4a3 3 0 0 0 0 6v4q0 3-3 3h-4z"/>
+                                    <path stroke="#fff" stroke-width="2.3" d="M10 21l8-10"/>
+                                    <path stroke="#fff4d9" stroke-width="1.5" stroke-dasharray="2 3" d="M23 6v20"/>
+                                    <circle cx="10" cy="12" r="2" fill="#fff"/><circle cx="18" cy="20" r="2" fill="#fff"/>
+                                    </g>
+                                </svg> <span>Voucher <strong>50.000 ₫</strong> cho đơn tiếp theo</span></div>
+                        </div>
+                    </section>
 
                     <!-- Ma trận thông số kỹ thuật trực quan -->
                     <div class="specs-matrix" id="specsMatrix" aria-label="Thông số kỹ thuật nổi bật">
@@ -291,80 +340,42 @@
                     <div class="detail-actions-panel">
                         <div class="cta-buttons-row">
                             <button class="btn-buy-now" type="button" onclick="triggerBuyNow()">
-                                ⚡ MUA NGAY
+                                <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M14 2 4 14h7l-1 8 10-13h-7z"/></svg> MUA NGAY
                             </button>
                             <button class="btn-add-cart" type="button" onclick="triggerAddToCart()">
-                                🛒 THÊM GIỎ HÀNG
+                                <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M2 3h3l3 13h11l3-10H6M10 20h.1M18 20h.1"/></svg> THÊM GIỎ HÀNG
                             </button>
                         </div>
                         <button class="btn-wishlist-toggle" id="wishlistDetailButton" type="button" onclick="saveToWishlist()">
                             ♡ Lưu vào danh sách yêu thích
                         </button>
                         <p class="payment-safety-note">
-                            🔒 Bảo mật thanh toán: Hỗ trợ Số dư tài khoản, COD khi nhận hàng hoặc VietQR tự động. Website không thu thập số thẻ tín dụng hay mã OTP của bạn.
+                            <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M5 10h14v11H5zM8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></svg> Bảo mật thanh toán: Hỗ trợ Số dư tài khoản, COD khi nhận hàng hoặc VietQR tự động. Website không thu thập số thẻ tín dụng hay mã OTP của bạn.
                         </p>
                     </div>
 
-                    <!-- Box Khuyến Mãi / Ưu đãi -->
-                    <div class="uu-dai" id="promotionContainer" style="margin-top:10px;">
-                        <!-- Ưu đãi tự động chèn ở đây -->
-                    </div>
+                    <a class="read-details" href="#productSections" onclick="document.getElementById('tabBtnDesc').click()"><svg class="member-icon" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h2m4 0h10M4 12h2m4 0h10M4 19h2m4 0h10"/></svg><span>Mô tả và ưu đãi sản phẩm</span><svg class="member-icon" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></a>
                 </div>
             </div>
 
             <!-- Hệ thống 4 Tab chuyên sâu: Mô tả, Thông số, Hướng dẫn, Đánh giá -->
-            <div class="tabs-container">
+            <div class="tabs-container" id="productSections">
                 <div class="tabs-headers" role="tablist">
-                    <button type="button" class="tab-header active-tab" id="tabBtnDesc" onclick="switchTab(event, 'tab-description')">ĐẶC ĐIỂM NỔI BẬT &amp; CÔNG NGHỆ</button>
-                    <button type="button" class="tab-header" id="tabBtnSpecs" onclick="switchTab(event, 'tab-specs')">THÔNG SỐ KỸ THUẬT ĐẦY ĐỦ</button>
-                    <button type="button" class="tab-header" id="tabBtnGuide" onclick="switchTab(event, 'tab-guide')">HƯỚNG DẪN CHỌN &amp; BẢO QUẢN</button>
-                    <button type="button" class="tab-header" id="reviewsTabHeader" onclick="switchTab(event, 'tab-reviews')">ĐÁNH GIÁ TỪ NGƯỜI CHƠI (0)</button>
+                    <button type="button" class="tab-header active-tab" id="tabBtnDesc" onclick="switchTab(event, 'tab-description')">Mô tả sản phẩm</button>
+                    <button type="button" class="tab-header" id="tabBtnSpecs" onclick="switchTab(event, 'tab-specs')">Thông số kỹ thuật</button>
+                    <button type="button" class="tab-header" id="tabBtnGuide" onclick="switchTab(event, 'tab-guide')">Chọn và bảo quản</button>
+                    <button type="button" class="tab-header" id="reviewsTabHeader" onclick="switchTab(event, 'tab-reviews')">Đánh giá (0)</button>
                 </div>
 
                 <!-- Tab 1: Mô tả & Công nghệ -->
                 <div class="tab-content active-tab-content" id="tab-description">
-                    <div class="product-description" id="productFullDescription"><p>Đang tải thông tin sản phẩm…</p></div>
-                    
-                    <!-- Khối công nghệ tiêu chuẩn quốc tế -->
-                    <div class="tech-highlight-box">
-                        <div class="tech-highlight-heading">
-                            <span class="tech-badge-pill">BADMINTON INNOVATION</span>
-                            <h3>Công Nghệ Độc Quyền &amp; Cấu Trúc Khung Vợt</h3>
-                            <p>Được nghiên cứu và chế tác với các tiêu chuẩn thi đấu khắt khe nhất của BWF, tối ưu lực đánh và giảm thiểu phản lực cổ tay.</p>
-                        </div>
-                        <div class="tech-highlight-grid">
-                            <div class="tech-card">
-                                <div class="tech-card__icon">🏸</div>
-                                <h4>ISOMETRIC HEAD FRAME</h4>
-                                <p>Mở rộng vùng điểm ngọt (Sweet Spot) tối đa 7% so với khung oval truyền thống, đảm bảo lực nảy và đường cầu chính xác ngay cả khi điểm tiếp xúc lệch tâm.</p>
-                            </div>
-                            <div class="tech-card">
-                                <div class="tech-card__icon">⚡</div>
-                                <h4>HIGH MODULUS GRAPHITE</h4>
-                                <p>Sợi carbon mô-đun cao siêu cứng cáp tăng tốc độ phục hồi đũa vợt sau từng cú đập cầu, chuyển hóa toàn bộ động năng cổ tay thành lực smash sấm sét.</p>
-                            </div>
-                            <div class="tech-card">
-                                <div class="tech-card__icon">💨</div>
-                                <h4>AERO-SWORD DYNAMICS</h4>
-                                <p>Cấu trúc vát xé gió khí động học giảm lực cản không khí đến 11.5%, giúp người chơi xoay sở vợt nhanh như chớp trong các pha thủ cầu và phản tạt.</p>
-                            </div>
-                            <div class="tech-card">
-                                <div class="tech-card__icon">🛡️</div>
-                                <h4>SHOCK ABSORBING SYSTEM</h4>
-                                <p>Hợp chất giảm chấn cao phân tử tích hợp trong lòng khung hấp thụ triệt để rung chấn dư thừa, bảo vệ tối đa khớp cổ tay và khuỷu tay người chơi.</p>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="uu-dai">
-                        <h4>🎁 Đặc quyền độc quyền tại Badminton Store</h4>
-                        <ul>
-                            <li>Sơn logo mặt vợt miễn phí trọn đời sản phẩm.</li>
-                            <li>Bảo hành lưới đan trong vòng 72 giờ đầu tiên.</li>
-                            <li>Thay thế gen vợt miễn phí trọn đời (đối với vợt cầu lông).</li>
-                            <li>Tích lũy điểm thành viên đổi voucher giảm giá đơn hàng sau.</li>
-                            <li>Tặng kèm bao đựng vợt hoặc bao nhung chống sốc chuyên dụng.</li>
-                        </ul>
+                    <div class="product-story">
+                        <header class="story-heading" id="storyHeading" hidden>
+                            <span id="storyBrand"></span>
+                            <h2 id="storyTitle"></h2>
+                            <dl id="storyFacts"></dl>
+                        </header>
+                        <div class="product-description" id="productFullDescription"><p>Đang tải thông tin sản phẩm…</p></div>
                     </div>
                 </div>
 
@@ -514,7 +525,7 @@
         <div id="cuoitrang"></div>
     </div>
     <!-- Scripts -->
-    <script src="css/auth.js?v=20261211-graphite-1"></script>
+    <script src="css/auth.js?v=20261216-studio"></script>
     <script>
         // API_BASE is provided by auth.js; do not redeclare its global lexical binding.
         let currentProductId = null;
@@ -808,18 +819,41 @@
             const specs = inferProductSpecs(p);
             renderSpecs(specs);
 
-            const promoContainer = document.getElementById('promotionContainer');
-            if (promoContainer) promoContainer.innerHTML = p.MoTa || '';
             const fullDesc = document.getElementById('productFullDescription');
-            if (fullDesc) fullDesc.innerHTML = p.MoTa || '<p>Thông tin sản phẩm đang được cập nhật chi tiết.</p>';
+            if (fullDesc) fullDesc.innerHTML = p.MoTa || '<p>Thông tin sản phẩm đang được cập nhật.</p>';
+            const story = document.getElementById('storyHeading');
+            if (story && story.querySelector?.('#storyTitle')) {
+                story.hidden = false;
+                story.querySelector('#storyBrand').textContent = p.ThuongHieu || 'Badminton Store';
+                story.querySelector('#storyTitle').textContent = p.TenSP;
+                const facts = story.querySelector('#storyFacts');
+                facts.replaceChildren();
+                for (const [label, value] of [['Mã sản phẩm', '#' + p.MaSP], ['Danh mục', p.TenDM], ['Trọng lượng', p.TrongLuongCan], ['Lực căng tối đa', p.LucCangToiDa && p.LucCangToiDa + ' lbs']]) {
+                    if (!value) continue;
+                    const pair = document.createElement('div');
+                    const dt = document.createElement('dt');
+                    const dd = document.createElement('dd');
+                    dt.textContent = label;
+                    dd.textContent = value;
+                    pair.append(dt, dd);
+                    facts.append(pair);
+                }
+                fullDesc.querySelectorAll('h2,h3,h4,h5').forEach(title => {
+                    if (title.firstChild?.nodeType === Node.TEXT_NODE) {
+                        title.firstChild.textContent = title.firstChild.textContent.replace(/^\s*🎁\s*/u, '');
+                    }
+                });
+            }
 
             const isRacket = isStrictlyRacket(p);
             const racketConfig = document.getElementById('racketConfigurator');
             const generalOptions = document.getElementById('generalProductOptions');
-            const incentiveHeadline = document.getElementById('incentiveMainHeadline');
-            const incentive1 = document.getElementById('incentiveItem1');
-            const incentive2 = document.getElementById('incentiveItem2');
-            const incentive3 = document.getElementById('incentiveItem3');
+            const benefits = document.getElementById('productIncentiveBox');
+            if (benefits) {
+                benefits.hidden = false;
+                document.getElementById('racketBenefits').hidden = !isRacket;
+                document.getElementById('otherBenefits').hidden = isRacket;
+            }
 
             if (racketConfig) {
                 racketConfig.hidden = !isRacket;
@@ -831,10 +865,6 @@
             }
 
             if (isRacket) {
-                if (incentiveHeadline) incentiveHeadline.textContent = 'Tặng 02 quấn cán + Miễn phí công đan cước máy điện tử cho mọi dòng vợt';
-                if (incentive1) incentive1.innerHTML = '<span class="incentive-icon">🎁</span><span>Tặng <strong>02 quấn cán Yonex cao cấp</strong></span>';
-                if (incentive2) incentive2.innerHTML = '<span class="incentive-icon">⚡</span><span>Miễn phí <strong>công căng cước máy điện tử</strong> 4 nút chuẩn BWF</span>';
-                if (incentive3) incentive3.innerHTML = '<span class="incentive-icon">🛡️</span><span>Bảo hành lưới đan <strong>72 giờ đầu tiên</strong></span>';
 
                 const weightSel = document.getElementById('racketWeight');
                 if (weightSel && specs.weight && [...weightSel.options].some(opt => opt.value === specs.weight)) {
@@ -854,10 +884,6 @@
                     if (el) el.addEventListener('change', updateRacketConfigSummary);
                 });
             } else {
-                if (incentiveHeadline) incentiveHeadline.textContent = `Ưu đãi chính hãng dành riêng cho ${p.TenDM || 'sản phẩm thể thao'}`;
-                if (incentive1) incentive1.innerHTML = '<span class="incentive-icon">🎁</span><span>Tặng <strong>Voucher giảm 50.000 ₫</strong> cho đơn hàng tiếp theo</span>';
-                if (incentive2) incentive2.innerHTML = '<span class="incentive-icon">🚚</span><span>Hỗ trợ <strong>Giao hỏa tốc 2H</strong> &amp; Kiểm tra hàng trước khi thanh toán</span>';
-                if (incentive3) incentive3.innerHTML = '<span class="incentive-icon">🛡️</span><span>Cam kết <strong>Chính hãng 100%</strong> — Đổi mới <strong>7 ngày</strong> nếu lỗi NSX</span>';
 
                 // Cấu hình tùy chọn Size cho Giày / Quần Áo hoặc chỉ Số lượng cho Phụ kiện / Túi / Balo
                 const catId = Number(p.MaDM || 0);
@@ -1112,7 +1138,7 @@
         function initReviews(reviews) {
             currentReviewsData = reviews || [];
             const header = document.getElementById('reviewsTabHeader');
-            if (header) header.textContent = `ĐÁNH GIÁ (${currentReviewsData.length})`;
+            if (header) header.textContent = `Đánh giá (${currentReviewsData.length})`;
             
             // Tính toán trung bình & phân bổ số sao
             const total = currentReviewsData.length;

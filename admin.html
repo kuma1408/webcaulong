@@ -11,9 +11,10 @@
     <link rel="stylesheet" href="css/account.css?v=20260925-proof-3">
     <link rel="stylesheet" href="css/admin.css?v=20260927-admin-chat-fixed-1">
     <link rel="stylesheet" href="css/dashboard-fx.css?v=20261016-category-bars-1">
-    <script src="css/auth.js?v=20261211-graphite-1" defer></script>
+    <script src="css/auth.js?v=20261216-studio" defer></script>
     <script src="css/chat-notify.js?v=20261127-notify-1" defer></script>
-    <script src="css/admin.js?v=20261211-xss-1" defer></script>
+    <script src="css/inventory.js?v=20261216" defer></script>
+    <script src="css/admin.js?v=20261216-studio" defer></script>
     <script src="css/admin-ai.js?v=20261126-admin-ai-1" defer></script>
     <link rel="stylesheet" href="css/admin-theme.css?v=20260925-3">
     <link rel="stylesheet" href="css/admin-polish.css?v=20260930-icon-system-1">
@@ -22,6 +23,8 @@
     <link rel="stylesheet" href="css/admin-plus.css?v=20261117-4">
     <link rel="stylesheet" href="css/admin-v2.css?v=20261127-chat-mobile-2">
     <link rel="stylesheet" href="css/admin-ai.css?v=20261126-admin-ai-2">
+    <link rel="stylesheet" href="css/studio.css?v=20261216-orange">
+    <script src="css/studio.js?v=1" defer></script>
 </head>
 <body class="account-body admin-body">
     <a class="skip-link" href="#adminMain">Bỏ qua điều hướng</a>
@@ -31,27 +34,28 @@
         <div class="admin-loading" id="adminLoading" role="status"><span class="spinner" aria-hidden="true"></span>Đang kiểm tra quyền quản trị…</div>
         <div class="admin-shell" id="adminShell" hidden>
             <aside class="admin-sidebar">
-                <div class="admin-sidebar__heading"><span class="admin-emblem" aria-hidden="true">A</span><div><p>Badminton Store</p><strong>Admin Center</strong></div></div>
+                <div class="admin-sidebar__heading"><span class="admin-emblem" aria-hidden="true">A</span><div><p>Badminton Store</p><strong>Quản trị</strong></div></div>
                 <button type="button" id="adminNavigationToggle" class="admin-navigation-toggle" aria-controls="adminNavigation" aria-expanded="false">Điều hướng · Tổng quan</button>
                 <nav class="admin-nav is-collapsed" id="adminNavigation" aria-label="Chức năng quản trị">
+                    <div id="studioPins" hidden></div>
                     <span class="admin-nav__label" aria-hidden="true">Kinh doanh</span>
-                    <button class="is-active" type="button" data-admin-view="overview"><span aria-hidden="true">⌂</span>Tổng quan</button>
-                    <button type="button" data-admin-view="products"><span aria-hidden="true">◇</span>Sản phẩm</button>
-                    <button type="button" data-admin-view="orders"><span aria-hidden="true">□</span>Đơn hàng <em id="navPendingOrders" hidden>0</em></button>
-                    <button type="button" data-admin-view="users"><span aria-hidden="true">◎</span>Người dùng</button>
-                    <button type="button" data-admin-view="ai"><span aria-hidden="true">✦</span>Trợ lý AI</button>
+                    <button class="is-active" type="button" data-admin-view="overview"><span aria-hidden="true"><svg class="court-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h7v10H3z M14 3h7v6h-7z M3 17h7v4H3z M14 13h7v8h-7z"/></svg></span>Tổng quan</button>
+                    <button type="button" data-admin-view="products"><span aria-hidden="true"><svg class="court-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 3 7v10l9 5 9-5V7z M3 7l9 5 9-5M12 12v10M8 5l9 5"/></svg></span>Sản phẩm</button>
+                    <button type="button" data-admin-view="orders"><span aria-hidden="true"><svg class="court-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h14v19l-3-2-4 2-4-2-3 2z M9 8h6M9 12h6M9 16h3"/></svg></span>Đơn hàng <em id="navPendingOrders" hidden>0</em></button>
+                    <button type="button" data-admin-view="users"><span aria-hidden="true"><svg class="court-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 21v-2a6 6 0 0 0-12 0v2M13 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0M17 4q6 3 0 7M18 14q4 1 4 7"/></svg></span>Người dùng</button>
+                    <button type="button" data-admin-view="ai"><span aria-hidden="true"><svg class="court-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 4Q10 13 2 13Q10 13 10 22Q10 13 18 13Q10 13 10 4ZM19 2v6M16 5h6"/></svg></span>Trợ lý AI</button>
                     <span class="admin-nav__label" aria-hidden="true">Nội dung &amp; khách hàng</span>
-                    <button type="button" data-admin-view="content"><span aria-hidden="true">✎</span>Nội dung</button>
-                    <button type="button" data-admin-view="support"><span aria-hidden="true">✉</span>Hỗ trợ <em id="navPendingSupport" hidden>0</em></button>
-                    <button type="button" data-admin-view="chat"><span aria-hidden="true">💬</span>Tin nhắn trực tiếp <em id="navUnreadChat" hidden>0</em></button>
-                    <button type="button" data-admin-view="notifications"><span aria-hidden="true">◉</span>Thông báo khách hàng</button>
+                    <button type="button" data-admin-view="content"><span aria-hidden="true"><svg class="court-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16 17 3l4 4L8 20l-5 1z M14 6l4 4M13 21h8"/></svg></span>Nội dung</button>
+                    <button type="button" data-admin-view="support"><span aria-hidden="true"><svg class="court-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13v-2a9 9 0 0 1 18 0v6q0 4-6 4h-3M3 12h4v6H3zM21 12h-4v6h4"/></svg></span>Hỗ trợ <em id="navPendingSupport" hidden>0</em></button>
+                    <button type="button" data-admin-view="chat"><span aria-hidden="true"><svg class="court-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h18v13H9l-6 4z M7 9h10M7 13h6"/></svg></span>Tin nhắn trực tiếp <em id="navUnreadChat" hidden>0</em></button>
+                    <button type="button" data-admin-view="notifications"><span aria-hidden="true"><svg class="court-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17h16l-2-4V9a6 6 0 0 0-12 0v4z M10 20q2 3 4 0M12 2v1"/></svg></span>Thông báo khách hàng</button>
                     <span class="admin-nav__label" aria-hidden="true">Khuyến mãi &amp; tài chính</span>
-                    <button type="button" data-admin-view="vouchers"><span aria-hidden="true">%</span>Voucher</button>
-                    <button type="button" data-admin-view="deposits"><span aria-hidden="true">₫</span>Nạp tiền <em id="navPendingDeposits" hidden>0</em></button>
+                    <button type="button" data-admin-view="vouchers"><span aria-hidden="true"><svg class="court-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18v5a2 2 0 0 0 0 4v5H3v-5a2 2 0 0 0 0-4zM9 15l6-6M9 9h.2M15 15h.2"/></svg></span>Voucher</button>
+                    <button type="button" data-admin-view="deposits"><span aria-hidden="true"><svg class="court-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 7H5a2 2 0 0 1 0-4h13v4M3 5v15h17v-4M20 7v4M21 11h-6v5h6z"/></svg></span>Nạp tiền <em id="navPendingDeposits" hidden>0</em></button>
                     <span class="admin-nav__label" aria-hidden="true">Kiểm soát</span>
-                    <button type="button" data-admin-view="approvals" id="approvalNav" hidden><span aria-hidden="true">✓</span>Phê duyệt <em id="navPendingApprovals" hidden>0</em></button>
-                    <button type="button" data-admin-view="supplemental-evidence"><span aria-hidden="true">📎</span>Bổ sung minh chứng <em id="navPendingEvidence" hidden>0</em></button>
-                    <button type="button" data-admin-view="audit"><span aria-hidden="true">≡</span>Nhật ký</button>
+                    <button type="button" data-admin-view="approvals" id="approvalNav" hidden><span aria-hidden="true"><svg class="court-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5l9-3 9 3v6q0 6-9 11-9-5-9-11zM8 11l3 3 5-5"/></svg></span>Phê duyệt <em id="navPendingApprovals" hidden>0</em></button>
+                    <button type="button" data-admin-view="supplemental-evidence"><span aria-hidden="true"><svg class="court-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 13l9-9a4 4 0 0 1 6 6L10 21a6 6 0 0 1-8-8L13 2M8 11l-3 4a2 2 0 0 0 3 3l10-10"/></svg></span>Bổ sung minh chứng <em id="navPendingEvidence" hidden>0</em></button>
+                    <button type="button" data-admin-view="audit"><span aria-hidden="true"><svg class="court-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10a9 9 0 1 1 1 7M3 4v6h6M12 7v6l4 2"/></svg></span>Nhật ký</button>
                 </nav>
                 <div class="admin-sidebar__account"><div class="admin-mini-avatar" id="adminAvatar">A</div><div><strong id="adminName">Quản trị viên</strong><span id="adminUsername">@admin</span></div></div>
                 <a class="admin-store-link" href="trangchu.html">← Xem cửa hàng</a>
@@ -59,10 +63,15 @@
             </aside>
 
             <div class="admin-workspace">
-                <header class="admin-topbar"><div><p class="eyebrow">Trung tâm điều hành</p><h1 id="adminPageTitle">Tổng quan</h1></div><div class="admin-topbar__actions"><span class="admin-live" id="adminLive" role="status" aria-live="polite"><span id="adminLiveText">Đang kết nối máy chủ…</span></span><button type="button" id="adminThemeToggle" class="admin-theme-toggle" aria-label="Chuyển chế độ sáng tối" title="Chuyển chế độ sáng/tối"><span class="admin-theme-icon" aria-hidden="true">🌙</span> <span class="admin-theme-label">Chế độ tối</span></button><button type="button" id="adminRefresh" aria-label="Làm mới dữ liệu">↻ <span>Làm mới</span></button></div></header>
+                <header class="admin-topbar"><div><p class="eyebrow">Badminton Store</p><div class="studio-title"><h1 id="adminPageTitle">Tổng quan</h1><button id="pinView" type="button" aria-pressed="false" aria-label="Ghim mục vào đầu menu"></button></div></div><div class="admin-topbar__actions"><span class="admin-live" id="adminLive" role="status" aria-live="polite"><span id="adminLiveText">Đang kết nối máy chủ…</span></span><button type="button" id="adminThemeToggle" class="admin-theme-toggle" aria-label="Chuyển chế độ sáng tối" title="Chuyển chế độ sáng/tối"><span class="admin-theme-icon" aria-hidden="true">🌙</span> <span class="admin-theme-label">Chế độ tối</span></button><button type="button" id="adminRefresh" aria-label="Làm mới dữ liệu"><span>Làm mới</span></button></div></header>
 
                 <section class="admin-view" data-admin-panel="overview" aria-labelledby="adminPageTitle">
                     <!-- THANH THÔNG TIN TỔNG QUAN HỆ THỐNG & SỨC KHỎE SERVER REALTIME -->
+                    <div class="court-shortcuts" aria-label="Thao tác nhanh">
+                        <button type="button" data-stock-open><svg class="court-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 3 7v10l9 5 9-5V7z M3 7l9 5 9-5M12 12v10M8 5l9 5"/></svg>Nhập hàng</button>
+                        <button type="button" data-jump="orders"><svg class="court-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h14v19l-3-2-4 2-4-2-3 2z M9 8h6M9 12h6M9 16h3"/></svg>Đơn chờ xác nhận</button>
+                        <button type="button" data-jump="products"><svg class="court-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16 17 3l4 4L8 20l-5 1z M14 6l4 4M13 21h8"/></svg>Thêm sản phẩm</button>
+                    </div>
                     <div class="system-health-bar" aria-label="Tình trạng vận hành hệ thống">
                         <div class="health-item">
                             <span class="live-status-dot" id="adminServerDot" title="Trạng thái phản hồi của máy chủ"></span>
@@ -73,7 +82,7 @@
                         </div>
                         <div class="health-divider"></div>
                         <div class="health-item">
-                            <span class="health-icon">🗄️</span>
+                            <span class="health-icon"><svg class="court-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6a9 3 0 1 1 18 0 9 3 0 1 1-18 0v12a9 3 0 0 0 18 0V6M3 12a9 3 0 0 0 18 0"/></svg></span>
                             <div>
                                 <div class="health-label">Dung lượng cơ sở dữ liệu</div>
                                 <div class="health-val" id="adminDatabaseSize">Chưa tải</div>
@@ -81,7 +90,7 @@
                         </div>
                         <div class="health-divider"></div>
                         <div class="health-item">
-                            <span class="health-icon">🏷️</span>
+                            <span class="health-icon"><svg class="court-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18v5a2 2 0 0 0 0 4v5H3v-5a2 2 0 0 0 0-4zM9 15l6-6M9 9h.2M15 15h.2"/></svg></span>
                             <div>
                                 <div class="health-label">Khuyến Mãi &amp; Voucher</div>
                                 <div class="health-val"><span id="adminActiveVouchers">0</span> mã hoạt động</div>
@@ -89,7 +98,7 @@
                         </div>
                         <div class="health-divider"></div>
                         <div class="health-item">
-                            <span class="health-icon">🛒</span>
+                            <span class="health-icon"><svg class="court-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h3l3 13h11l3-10H6M10 20h.1M18 20h.1"/></svg></span>
                             <div>
                                 <div class="health-label">Hàng Đợi &amp; Yêu Thích</div>
                                 <div class="health-val"><span id="adminStringingQueue">0</span> vợt chờ căng · <span id="adminWishlistItems">0</span> lưu tâm</div>
@@ -97,15 +106,15 @@
                         </div>
                         <div class="health-divider"></div>
                         <div class="health-item">
-                            <span class="health-icon">🛡️</span>
+                            <span class="health-icon"><svg class="court-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5l9-3 9 3v6q0 6-9 11-9-5-9-11zM8 11l3 3 5-5"/></svg></span>
                             <div>
                                 <div class="health-label">Khu vực quản trị</div>
                                 <div class="health-val">Badminton Store</div>
                             </div>
                         </div>
                         <div class="health-actions">
-                            <button type="button" class="btn-health-action" data-jump-view="orders" title="Xem danh sách đơn hàng">📊 Báo Cáo</button>
-                            <button type="button" class="btn-health-action" id="btnAdminClearCache" title="Tải lại số liệu tổng quan">↻ Cập nhật số liệu</button>
+                            <button type="button" class="btn-health-action" data-jump-view="orders" title="Xem danh sách đơn hàng">Đơn hàng</button>
+                            <button type="button" class="btn-health-action" id="btnAdminClearCache" title="Tải lại số liệu tổng quan">Cập nhật số liệu</button>
                         </div>
                     </div>
 
@@ -113,7 +122,7 @@
                     <div class="stat-grid admin-metrics" aria-label="Chỉ số hiệu suất kinh doanh">
                         <div class="stat-card" data-tone="red">
                             <div class="stat-card-head">
-                                <span class="stat-icon red">₫</span>
+                                <span class="stat-icon red"><svg class="court-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 7H5a2 2 0 0 1 0-4h13v4M3 5v15h17v-4M20 7v4M21 11h-6v5h6z"/></svg></span>
                                 <svg class="stat-sparkline" width="60" height="28" viewBox="0 0 60 28" fill="none">
                                     <path d="M2 22 Q 15 6, 30 16 T 58 4" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
                                     <circle cx="58" cy="4" r="3" fill="currentColor"/>
@@ -127,7 +136,7 @@
                         </div>
                         <div class="stat-card" data-tone="orange">
                             <div class="stat-card-head">
-                                <span class="stat-icon orange">📦</span>
+                                <span class="stat-icon orange"><svg class="court-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h14v19l-3-2-4 2-4-2-3 2z M9 8h6M9 12h6M9 16h3"/></svg></span>
                                 <svg class="stat-sparkline" width="60" height="28" viewBox="0 0 60 28" fill="none">
                                     <path d="M2 18 Q 15 22, 30 10 T 58 6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
                                     <circle cx="58" cy="6" r="3" fill="currentColor"/>
@@ -141,7 +150,7 @@
                         </div>
                         <div class="stat-card" data-tone="gold">
                             <div class="stat-card-head">
-                                <span class="stat-icon gold">💎</span>
+                                <span class="stat-icon gold"><svg class="court-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9l5-6h10l5 6-10 12zM2 9h20M12 21 8 9l4-6 4 6z"/></svg></span>
                                 <svg class="stat-sparkline" width="60" height="28" viewBox="0 0 60 28" fill="none">
                                     <path d="M2 20 Q 18 10, 34 16 T 58 6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
                                     <circle cx="58" cy="6" r="3" fill="currentColor"/>
@@ -155,7 +164,7 @@
                         </div>
                         <div class="stat-card" data-tone="violet">
                             <div class="stat-card-head">
-                                <span class="stat-icon purple">👥</span>
+                                <span class="stat-icon purple"><svg class="court-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 21v-2a6 6 0 0 0-12 0v2M13 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0M17 4q6 3 0 7M18 14q4 1 4 7"/></svg></span>
                                 <svg class="stat-sparkline" width="60" height="28" viewBox="0 0 60 28" fill="none">
                                     <path d="M2 14 Q 16 24, 32 8 T 58 4" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
                                     <circle cx="58" cy="4" r="3" fill="currentColor"/>
@@ -169,7 +178,7 @@
                         </div>
                         <div class="stat-card" data-tone="green">
                             <div class="stat-card-head">
-                                <span class="stat-icon green">🏸</span>
+                                <span class="stat-icon green"><svg class="court-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 3 7v10l9 5 9-5V7z M3 7l9 5 9-5M12 12v10M8 5l9 5"/></svg></span>
                                 <svg class="stat-sparkline" width="60" height="28" viewBox="0 0 60 28" fill="none">
                                     <path d="M2 24 Q 18 12, 34 18 T 58 5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
                                     <circle cx="58" cy="5" r="3" fill="currentColor"/>
@@ -183,7 +192,7 @@
                         </div>
                         <div class="stat-card" data-tone="blue">
                             <div class="stat-card-head">
-                                <span class="stat-icon blue">⚡</span>
+                                <span class="stat-icon blue"><svg class="court-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2 4 14h7l-1 8 10-13h-7z"/></svg></span>
                                 <svg class="stat-sparkline" width="60" height="28" viewBox="0 0 60 28" fill="none">
                                     <path d="M2 16 Q 16 4, 32 12 T 58 4" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
                                     <circle cx="58" cy="4" r="3" fill="currentColor"/>
@@ -212,7 +221,7 @@
                         <div class="funnel-steps-grid">
                             <div class="funnel-step">
                                 <div class="step-head">
-                                    <div class="step-icon step-blue">🌐</div>
+                                    <div class="step-icon step-blue"><svg class="court-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 21v-2a6 6 0 0 0-12 0v2M13 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0M17 4q6 3 0 7M18 14q4 1 4 7"/></svg></div>
                                     <div>
                                         <div class="step-name">1. Tài khoản đã đăng ký</div>
                                         <div class="step-count"><span id="funnelUsers">0</span> <span class="step-unit">tài khoản</span></div>
@@ -224,7 +233,7 @@
 
                             <div class="funnel-step">
                                 <div class="step-head">
-                                    <div class="step-icon step-orange">🛒</div>
+                                    <div class="step-icon step-orange"><svg class="court-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h3l3 13h11l3-10H6M10 20h.1M18 20h.1"/></svg></div>
                                     <div>
                                         <div class="step-name">2. Thêm vào giỏ hàng</div>
                                         <div class="step-count"><span id="funnelCarts">0</span> <span class="step-unit">khách</span></div>
@@ -236,7 +245,7 @@
 
                             <div class="funnel-step">
                                 <div class="step-head">
-                                    <div class="step-icon step-purple">💳</div>
+                                    <div class="step-icon step-purple"><svg class="court-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5h20v14H2zM2 10h20M6 15h4"/></svg></div>
                                     <div>
                                         <div class="step-name">3. Khách đã mua (30 ngày)</div>
                                         <div class="step-count"><span id="funnelBuyers">0</span> <span class="step-unit">khách</span></div>
@@ -248,7 +257,7 @@
 
                             <div class="funnel-step">
                                 <div class="step-head">
-                                    <div class="step-icon step-green">✓</div>
+                                    <div class="step-icon step-green"><svg class="court-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg></div>
                                     <div>
                                         <div class="step-name">4. Đơn hoàn tất (30 ngày)</div>
                                         <div class="step-count"><span id="funnelCompleted30">0</span> <span class="step-unit">đơn</span></div>
@@ -380,29 +389,33 @@
                 <section class="admin-view" data-admin-panel="products" hidden>
                     <div class="admin-kpi-grid">
                         <article class="admin-kpi-card" data-tone="orange">
-                            <div class="admin-kpi-card__head"><span>Tổng sản phẩm</span><span class="admin-kpi-icon">◇</span></div>
+                            <div class="admin-kpi-card__head"><span>Tổng sản phẩm</span><span class="admin-kpi-icon"><svg class="court-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 3 7v10l9 5 9-5V7z M3 7l9 5 9-5M12 12v10M8 5l9 5"/></svg></span></div>
                             <strong id="kpiProductTotal">0</strong>
                             <small>Toàn bộ danh mục</small>
                             <i class="metric-spark metric-spark--orange"></i>
                         </article>
                         <article class="admin-kpi-card" data-tone="green">
-                            <div class="admin-kpi-card__head"><span>Đang mở bán</span><span class="admin-kpi-icon">✓</span></div>
+                            <div class="admin-kpi-card__head"><span>Đang mở bán</span><span class="admin-kpi-icon"><svg class="court-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg></span></div>
                             <strong id="kpiProductActive">0</strong>
                             <small id="kpiProductActiveSub">Hiển thị trên gian hàng</small>
                             <i class="metric-spark metric-spark--green"></i>
                         </article>
                         <article class="admin-kpi-card" data-tone="red">
-                            <div class="admin-kpi-card__head"><span>Sắp hết hàng</span><span class="admin-kpi-icon">!</span></div>
+                            <div class="admin-kpi-card__head"><span>Sắp hết hàng</span><span class="admin-kpi-icon"><svg class="court-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2 21h20zM12 10v4m0 3v.2"/></svg></span></div>
                             <strong id="kpiProductLowStock">0</strong>
                             <small>Tồn kho dưới 10 cái</small>
                             <i class="metric-spark metric-spark--red"></i>
                         </article>
                         <article class="admin-kpi-card" data-tone="gold">
-                            <div class="admin-kpi-card__head"><span>Khuyến mãi / Sale</span><span class="admin-kpi-icon">%</span></div>
+                            <div class="admin-kpi-card__head"><span>Khuyến mãi / Sale</span><span class="admin-kpi-icon"><svg class="court-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18v5a2 2 0 0 0 0 4v5H3v-5a2 2 0 0 0 0-4zM9 15l6-6M9 9h.2M15 15h.2"/></svg></span></div>
                             <strong id="kpiProductOnSale">0</strong>
                             <small>Đang giảm giá gốc</small>
                             <i class="metric-spark metric-spark--warm"></i>
                         </article>
+                    </div>
+                    <div class="stock-banner">
+                        <div><strong>Nhập hàng</strong><p>Kiểm tra hàng đang bán còn dưới 10 sản phẩm và xuất danh sách cần nhập.</p></div>
+                        <button type="button" class="court-action" data-stock-open>Lập kế hoạch nhập</button>
                     </div>
                     <div class="admin-toolbar">
                         <form class="admin-search" id="productSearch">
@@ -437,25 +450,25 @@
                 <section class="admin-view" data-admin-panel="orders" hidden>
                     <div class="admin-kpi-grid">
                         <article class="admin-kpi-card" data-tone="blue">
-                            <div class="admin-kpi-card__head"><span>Tổng đơn hàng</span><span class="admin-kpi-icon">□</span></div>
+                            <div class="admin-kpi-card__head"><span>Tổng đơn hàng</span><span class="admin-kpi-icon"><svg class="court-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h14v19l-3-2-4 2-4-2-3 2z M9 8h6M9 12h6M9 16h3"/></svg></span></div>
                             <strong id="kpiOrderTotal">0</strong>
                             <small>Toàn bộ đơn phát sinh</small>
                             <i class="metric-spark metric-spark--blue"></i>
                         </article>
                         <article class="admin-kpi-card" data-tone="orange">
-                            <div class="admin-kpi-card__head"><span>Chờ xác nhận</span><span class="admin-kpi-icon">⏳</span></div>
+                            <div class="admin-kpi-card__head"><span>Chờ xác nhận</span><span class="admin-kpi-icon"><svg class="court-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10a9 9 0 1 1 1 7M3 4v6h6M12 7v6l4 2"/></svg></span></div>
                             <strong id="kpiOrderPending">0</strong>
                             <small>Cần duyệt sớm</small>
                             <i class="metric-spark metric-spark--orange"></i>
                         </article>
                         <article class="admin-kpi-card" data-tone="violet">
-                            <div class="admin-kpi-card__head"><span>Đang giao hàng</span><span class="admin-kpi-icon">🚚</span></div>
+                            <div class="admin-kpi-card__head"><span>Đang giao hàng</span><span class="admin-kpi-icon"><svg class="court-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5h13v12H8M4 17H2V5M15 9h4l3 4v4h-2M8 18a2 2 0 1 1-4 0 2 2 0 1 1 4 0M20 18a2 2 0 1 1-4 0 2 2 0 1 1 4 0"/></svg></span></div>
                             <strong id="kpiOrderShipping">0</strong>
                             <small>Đơn vị vận chuyển</small>
                             <i class="metric-spark metric-spark--deep"></i>
                         </article>
                         <article class="admin-kpi-card" data-tone="green">
-                            <div class="admin-kpi-card__head"><span>Doanh thu đơn chốt</span><span class="admin-kpi-icon">₫</span></div>
+                            <div class="admin-kpi-card__head"><span>Doanh thu đơn chốt</span><span class="admin-kpi-icon"><svg class="court-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 7H5a2 2 0 0 1 0-4h13v4M3 5v15h17v-4M20 7v4M21 11h-6v5h6z"/></svg></span></div>
                             <strong id="kpiOrderCompletedRevenue">0 ₫</strong>
                             <small id="kpiOrderCompletedCount">0 đơn hoàn thành</small>
                             <i class="metric-spark metric-spark--green"></i>
@@ -489,25 +502,25 @@
                 <section class="admin-view" data-admin-panel="users" hidden>
                     <div class="admin-kpi-grid">
                         <article class="admin-kpi-card" data-tone="violet">
-                            <div class="admin-kpi-card__head"><span>Tổng tài khoản</span><span class="admin-kpi-icon">◎</span></div>
+                            <div class="admin-kpi-card__head"><span>Tổng tài khoản</span><span class="admin-kpi-icon"><svg class="court-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 21v-2a6 6 0 0 0-12 0v2M13 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0M17 4q6 3 0 7M18 14q4 1 4 7"/></svg></span></div>
                             <strong id="kpiUserTotal">0</strong>
                             <small>Đăng ký trên hệ thống</small>
                             <i class="metric-spark metric-spark--deep"></i>
                         </article>
                         <article class="admin-kpi-card" data-tone="red">
-                            <div class="admin-kpi-card__head"><span>Quản trị viên</span><span class="admin-kpi-icon">★</span></div>
+                            <div class="admin-kpi-card__head"><span>Quản trị viên</span><span class="admin-kpi-icon"><svg class="court-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z"/></svg></span></div>
                             <strong id="kpiUserAdmins">0</strong>
                             <small>Admin &amp; Super Admin</small>
                             <i class="metric-spark metric-spark--red"></i>
                         </article>
                         <article class="admin-kpi-card" data-tone="blue">
-                            <div class="admin-kpi-card__head"><span>Khách hàng thành viên</span><span class="admin-kpi-icon">👤</span></div>
+                            <div class="admin-kpi-card__head"><span>Khách hàng thành viên</span><span class="admin-kpi-icon"><svg class="court-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 21v-2a6 6 0 0 0-12 0v2M13 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0M17 4q6 3 0 7M18 14q4 1 4 7"/></svg></span></div>
                             <strong id="kpiUserMembers">0</strong>
                             <small>Tài khoản mua sắm</small>
                             <i class="metric-spark metric-spark--blue"></i>
                         </article>
                         <article class="admin-kpi-card" data-tone="gold">
-                            <div class="admin-kpi-card__head"><span>Tổng số dư ví</span><span class="admin-kpi-icon">₫</span></div>
+                            <div class="admin-kpi-card__head"><span>Tổng số dư ví</span><span class="admin-kpi-icon"><svg class="court-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 7H5a2 2 0 0 1 0-4h13v4M3 5v15h17v-4M20 7v4M21 11h-6v5h6z"/></svg></span></div>
                             <strong id="kpiUserTotalBalance">0 ₫</strong>
                             <small>Số dư toàn hệ thống</small>
                             <i class="metric-spark metric-spark--warm"></i>
@@ -537,25 +550,25 @@
                 <section class="admin-view" data-admin-panel="content" hidden>
                     <div class="admin-kpi-grid">
                         <article class="admin-kpi-card" data-tone="orange">
-                            <div class="admin-kpi-card__head"><span>Tổng bài viết</span><span class="admin-kpi-icon">✎</span></div>
+                            <div class="admin-kpi-card__head"><span>Tổng bài viết</span><span class="admin-kpi-icon"><svg class="court-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16 17 3l4 4L8 20l-5 1z M14 6l4 4M13 21h8"/></svg></span></div>
                             <strong id="kpiContentTotal">0</strong>
                             <small>Tin tức &amp; kiến thức</small>
                             <i class="metric-spark metric-spark--orange"></i>
                         </article>
                         <article class="admin-kpi-card" data-tone="blue">
-                            <div class="admin-kpi-card__head"><span>Bản tin thể thao</span><span class="admin-kpi-icon">📰</span></div>
+                            <div class="admin-kpi-card__head"><span>Bản tin thể thao</span><span class="admin-kpi-icon"><svg class="court-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h14v19l-3-2-4 2-4-2-3 2z M9 8h6M9 12h6M9 16h3"/></svg></span></div>
                             <strong id="kpiContentNews">0</strong>
                             <small>Chuyên mục Tin tức</small>
                             <i class="metric-spark metric-spark--blue"></i>
                         </article>
                         <article class="admin-kpi-card" data-tone="green">
-                            <div class="admin-kpi-card__head"><span>Hướng dẫn kỹ thuật</span><span class="admin-kpi-icon">📖</span></div>
+                            <div class="admin-kpi-card__head"><span>Hướng dẫn kỹ thuật</span><span class="admin-kpi-icon"><svg class="court-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h14v19l-3-2-4 2-4-2-3 2z M9 8h6M9 12h6M9 16h3"/></svg></span></div>
                             <strong id="kpiContentGuides">0</strong>
                             <small>Cẩm nang cầu lông</small>
                             <i class="metric-spark metric-spark--green"></i>
                         </article>
                         <article class="admin-kpi-card" data-tone="gold">
-                            <div class="admin-kpi-card__head"><span>Đang công khai</span><span class="admin-kpi-icon">🌐</span></div>
+                            <div class="admin-kpi-card__head"><span>Đang công khai</span><span class="admin-kpi-icon"><svg class="court-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 21v-2a6 6 0 0 0-12 0v2M13 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0M17 4q6 3 0 7M18 14q4 1 4 7"/></svg></span></div>
                             <strong id="kpiContentPublished">0</strong>
                             <small>Đang hiển thị trên web</small>
                             <i class="metric-spark metric-spark--warm"></i>
@@ -586,25 +599,25 @@
                 <section class="admin-view" data-admin-panel="support" hidden>
                     <div class="admin-kpi-grid">
                         <article class="admin-kpi-card" data-tone="orange">
-                            <div class="admin-kpi-card__head"><span>Tổng phiếu hỗ trợ</span><span class="admin-kpi-icon">✉</span></div>
+                            <div class="admin-kpi-card__head"><span>Tổng phiếu hỗ trợ</span><span class="admin-kpi-icon"><svg class="court-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13v-2a9 9 0 0 1 18 0v6q0 4-6 4h-3M3 12h4v6H3zM21 12h-4v6h4"/></svg></span></div>
                             <strong id="kpiSupportTotal">0</strong>
                             <small>Yêu cầu từ khách hàng</small>
                             <i class="metric-spark metric-spark--orange"></i>
                         </article>
                         <article class="admin-kpi-card" data-tone="red">
-                            <div class="admin-kpi-card__head"><span>Mới tiếp nhận</span><span class="admin-kpi-icon">⚡</span></div>
+                            <div class="admin-kpi-card__head"><span>Mới tiếp nhận</span><span class="admin-kpi-icon"><svg class="court-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2 4 14h7l-1 8 10-13h-7z"/></svg></span></div>
                             <strong id="kpiSupportNew">0</strong>
                             <small>Chưa được xử lý</small>
                             <i class="metric-spark metric-spark--red"></i>
                         </article>
                         <article class="admin-kpi-card" data-tone="blue">
-                            <div class="admin-kpi-card__head"><span>Đang trao đổi</span><span class="admin-kpi-icon">💬</span></div>
+                            <div class="admin-kpi-card__head"><span>Đang trao đổi</span><span class="admin-kpi-icon"><svg class="court-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h18v13H9l-6 4z M7 9h10M7 13h6"/></svg></span></div>
                             <strong id="kpiSupportProcessing">0</strong>
                             <small>Đang giải quyết</small>
                             <i class="metric-spark metric-spark--blue"></i>
                         </article>
                         <article class="admin-kpi-card" data-tone="green">
-                            <div class="admin-kpi-card__head"><span>Đã giải quyết</span><span class="admin-kpi-icon">✓</span></div>
+                            <div class="admin-kpi-card__head"><span>Đã giải quyết</span><span class="admin-kpi-icon"><svg class="court-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg></span></div>
                             <strong id="kpiSupportResolved">0</strong>
                             <small>Đã hoàn tất hỗ trợ</small>
                             <i class="metric-spark metric-spark--green"></i>
@@ -636,25 +649,25 @@
                 <section class="admin-view" data-admin-panel="vouchers" hidden>
                     <div class="admin-kpi-grid">
                         <article class="admin-kpi-card" data-tone="gold">
-                            <div class="admin-kpi-card__head"><span>Tổng mã Voucher</span><span class="admin-kpi-icon">%</span></div>
+                            <div class="admin-kpi-card__head"><span>Tổng mã Voucher</span><span class="admin-kpi-icon"><svg class="court-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18v5a2 2 0 0 0 0 4v5H3v-5a2 2 0 0 0 0-4zM9 15l6-6M9 9h.2M15 15h.2"/></svg></span></div>
                             <strong id="kpiVoucherTotal">0</strong>
                             <small>Chương trình khuyến mãi</small>
                             <i class="metric-spark metric-spark--warm"></i>
                         </article>
                         <article class="admin-kpi-card" data-tone="green">
-                            <div class="admin-kpi-card__head"><span>Đang hiệu lực</span><span class="admin-kpi-icon">✓</span></div>
+                            <div class="admin-kpi-card__head"><span>Đang hiệu lực</span><span class="admin-kpi-icon"><svg class="court-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg></span></div>
                             <strong id="kpiVoucherActive">0</strong>
                             <small>Có thể áp dụng ngay</small>
                             <i class="metric-spark metric-spark--green"></i>
                         </article>
                         <article class="admin-kpi-card" data-tone="blue">
-                            <div class="admin-kpi-card__head"><span>Lượt sử dụng</span><span class="admin-kpi-icon">🎟️</span></div>
+                            <div class="admin-kpi-card__head"><span>Lượt sử dụng</span><span class="admin-kpi-icon"><svg class="court-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18v5a2 2 0 0 0 0 4v5H3v-5a2 2 0 0 0 0-4zM9 15l6-6M9 9h.2M15 15h.2"/></svg></span></div>
                             <strong id="kpiVoucherUsed">0</strong>
                             <small>Lượt khách hàng nhập</small>
                             <i class="metric-spark metric-spark--blue"></i>
                         </article>
                         <article class="admin-kpi-card" data-tone="orange">
-                            <div class="admin-kpi-card__head"><span>Mức giảm cao nhất</span><span class="admin-kpi-icon">🔥</span></div>
+                            <div class="admin-kpi-card__head"><span>Mức giảm cao nhất</span><span class="admin-kpi-icon"><svg class="court-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2 4 14h7l-1 8 10-13h-7z"/></svg></span></div>
                             <strong id="kpiVoucherMaxDiscount">0%</strong>
                             <small>Khuyến mãi lớn nhất</small>
                             <i class="metric-spark metric-spark--orange"></i>
@@ -675,25 +688,25 @@
                 <section class="admin-view" data-admin-panel="deposits" hidden>
                     <div class="admin-kpi-grid">
                         <article class="admin-kpi-card" data-tone="orange">
-                            <div class="admin-kpi-card__head"><span>Chờ duyệt nạp</span><span class="admin-kpi-icon">⏳</span></div>
+                            <div class="admin-kpi-card__head"><span>Chờ duyệt nạp</span><span class="admin-kpi-icon"><svg class="court-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10a9 9 0 1 1 1 7M3 4v6h6M12 7v6l4 2"/></svg></span></div>
                             <strong id="kpiDepositPending">0</strong>
                             <small>Cần đối soát ngân hàng</small>
                             <i class="metric-spark metric-spark--orange"></i>
                         </article>
                         <article class="admin-kpi-card" data-tone="green">
-                            <div class="admin-kpi-card__head"><span>Đã duyệt thành công</span><span class="admin-kpi-icon">✓</span></div>
+                            <div class="admin-kpi-card__head"><span>Đã duyệt thành công</span><span class="admin-kpi-icon"><svg class="court-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg></span></div>
                             <strong id="kpiDepositApproved">0</strong>
                             <small>Cộng tiền thành công</small>
                             <i class="metric-spark metric-spark--green"></i>
                         </article>
                         <article class="admin-kpi-card" data-tone="gold">
-                            <div class="admin-kpi-card__head"><span>Tổng tiền nạp duyệt</span><span class="admin-kpi-icon">₫</span></div>
+                            <div class="admin-kpi-card__head"><span>Tổng tiền nạp duyệt</span><span class="admin-kpi-icon"><svg class="court-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 7H5a2 2 0 0 1 0-4h13v4M3 5v15h17v-4M20 7v4M21 11h-6v5h6z"/></svg></span></div>
                             <strong id="kpiDepositTotalMoney">0 ₫</strong>
                             <small>Đã vào ví khách hàng</small>
                             <i class="metric-spark metric-spark--warm"></i>
                         </article>
                         <article class="admin-kpi-card" data-tone="red">
-                            <div class="admin-kpi-card__head"><span>Bị từ chối</span><span class="admin-kpi-icon">✕</span></div>
+                            <div class="admin-kpi-card__head"><span>Bị từ chối</span><span class="admin-kpi-icon"><svg class="court-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M6 18 18 6"/></svg></span></div>
                             <strong id="kpiDepositRejected">0</strong>
                             <small>Sai mã / lỗi giao dịch</small>
                             <i class="metric-spark metric-spark--red"></i>
@@ -720,25 +733,25 @@
                 <section class="admin-view" data-admin-panel="audit" hidden>
                     <div class="admin-kpi-grid">
                         <article class="admin-kpi-card" data-tone="blue">
-                            <div class="admin-kpi-card__head"><span>Tổng sự kiện nhật ký</span><span class="admin-kpi-icon">≡</span></div>
+                            <div class="admin-kpi-card__head"><span>Tổng sự kiện nhật ký</span><span class="admin-kpi-icon"><svg class="court-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10a9 9 0 1 1 1 7M3 4v6h6M12 7v6l4 2"/></svg></span></div>
                             <strong id="kpiAuditTotal">0</strong>
                             <small>Truy vết hệ thống</small>
                             <i class="metric-spark metric-spark--blue"></i>
                         </article>
                         <article class="admin-kpi-card" data-tone="gold">
-                            <div class="admin-kpi-card__head"><span>Thao tác Cập nhật</span><span class="admin-kpi-icon">✏️</span></div>
+                            <div class="admin-kpi-card__head"><span>Thao tác Cập nhật</span><span class="admin-kpi-icon"><svg class="court-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16 17 3l4 4L8 20l-5 1z M14 6l4 4M13 21h8"/></svg></span></div>
                             <strong id="kpiAuditUpdates">0</strong>
                             <small>Sửa đổi thông tin</small>
                             <i class="metric-spark metric-spark--warm"></i>
                         </article>
                         <article class="admin-kpi-card" data-tone="orange">
-                            <div class="admin-kpi-card__head"><span>Đổi trạng thái</span><span class="admin-kpi-icon">🔄</span></div>
+                            <div class="admin-kpi-card__head"><span>Đổi trạng thái</span><span class="admin-kpi-icon"><svg class="court-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10a9 9 0 1 1 1 7M3 4v6h6M12 7v6l4 2"/></svg></span></div>
                             <strong id="kpiAuditStatusChanges">0</strong>
                             <small>Duyệt / khóa / hủy</small>
                             <i class="metric-spark metric-spark--orange"></i>
                         </article>
                         <article class="admin-kpi-card" data-tone="violet">
-                            <div class="admin-kpi-card__head"><span>IP gần nhất</span><span class="admin-kpi-icon">🌐</span></div>
+                            <div class="admin-kpi-card__head"><span>IP gần nhất</span><span class="admin-kpi-icon"><svg class="court-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 21v-2a6 6 0 0 0-12 0v2M13 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0M17 4q6 3 0 7M18 14q4 1 4 7"/></svg></span></div>
                             <strong id="kpiAuditLatestIp" style="font-size:14px;word-break:break-all;">127.0.0.1</strong>
                             <small>Địa chỉ truy cập cuối</small>
                             <i class="metric-spark metric-spark--deep"></i>
@@ -758,25 +771,25 @@
                     </div>
                     <div class="admin-kpi-grid">
                         <article class="admin-kpi-card" data-tone="orange">
-                            <div class="admin-kpi-card__head"><span>Chờ Super Admin</span><span class="admin-kpi-icon">👀</span></div>
+                            <div class="admin-kpi-card__head"><span>Chờ Super Admin</span><span class="admin-kpi-icon"><svg class="court-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12Q12-4 22 12Q12 28 2 12M15 12a3 3 0 1 1-6 0 3 3 0 1 1 6 0"/></svg></span></div>
                             <strong id="kpiApprovalPending">0</strong>
                             <small>Hành động cần giám sát</small>
                             <i class="metric-spark metric-spark--orange"></i>
                         </article>
                         <article class="admin-kpi-card" data-tone="green">
-                            <div class="admin-kpi-card__head"><span>Đã xác nhận</span><span class="admin-kpi-icon">✓</span></div>
+                            <div class="admin-kpi-card__head"><span>Đã xác nhận</span><span class="admin-kpi-icon"><svg class="court-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg></span></div>
                             <strong id="kpiApprovalConfirmed">0</strong>
                             <small>Chấp thuận thay đổi</small>
                             <i class="metric-spark metric-spark--green"></i>
                         </article>
                         <article class="admin-kpi-card" data-tone="red">
-                            <div class="admin-kpi-card__head"><span>Đã từ chối</span><span class="admin-kpi-icon">×</span></div>
+                            <div class="admin-kpi-card__head"><span>Đã từ chối</span><span class="admin-kpi-icon"><svg class="court-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M6 18 18 6"/></svg></span></div>
                             <strong id="kpiApprovalReverted">0</strong>
                             <small>Không áp dụng thay đổi</small>
                             <i class="metric-spark metric-spark--red"></i>
                         </article>
                         <article class="admin-kpi-card" data-tone="violet">
-                            <div class="admin-kpi-card__head"><span>Đã xử lý</span><span class="admin-kpi-icon">📎</span></div>
+                            <div class="admin-kpi-card__head"><span>Đã xử lý</span><span class="admin-kpi-icon"><svg class="court-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 13l9-9a4 4 0 0 1 6 6L10 21a6 6 0 0 1-8-8L13 2M8 11l-3 4a2 2 0 0 0 3 3l10-10"/></svg></span></div>
                             <strong id="kpiApprovalRollbackable">0</strong>
                             <small>Phê duyệt hoặc từ chối</small>
                             <i class="metric-spark metric-spark--deep"></i>
@@ -830,6 +843,7 @@
                         <aside class="store-admin-chat__list" aria-label="Danh sách hội thoại">
                             <div class="store-admin-chat__list-heading"><div><span>HỘP THƯ</span><strong>Khách hàng</strong></div><small id="adminChatCount">Đang tải…</small></div>
                             <form id="adminChatSearch" class="admin-search"><label class="bs-visually-hidden" for="adminChatQuery">Tìm khách hàng</label><input id="adminChatQuery" type="search" placeholder="Tìm tên, email hoặc tài khoản"><button type="submit">Tìm</button></form>
+                            <div class="studio-inbox"><button type="button" aria-pressed="true" id="allThreads">Tất cả</button><button type="button" aria-pressed="false" id="unreadThreads">Chưa đọc</button></div>
                             <div id="adminChatThreads" class="store-admin-chat__threads"><p class="admin-empty-cell">Đang tải hội thoại…</p></div>
                         </aside>
                         <section class="store-admin-chat__conversation" aria-label="Nội dung hội thoại">
@@ -841,6 +855,14 @@
                                     <button type="button" class="store-chat-tool" id="adminChatChooseFile" aria-label="Đính kèm ảnh hoặc tệp" disabled>＋</button>
                                     <input id="adminChatFileInput" type="file" accept="image/jpeg,image/png,image/webp,audio/*,application/pdf,text/plain,text/csv,application/json,.docx,.xlsx,.pptx" multiple hidden>
                                     <button type="button" class="store-chat-tool" id="adminChatRecord" aria-label="Ghi âm tin nhắn thoại" disabled>🎙</button>
+                                    <select id="replyTemplate" aria-label="Chèn câu trả lời mẫu" disabled>
+                                        <option value="">Trả lời nhanh</option>
+                                        <option value="Chào bạn, bạn đang cần tư vấn sản phẩm nào ạ?">Chào khách</option>
+                                        <option value="Bạn cho mình xin mã đơn hàng để kiểm tra tình trạng giao hàng nhé.">Tra cứu đơn</option>
+                                        <option value="Bạn thích lối đánh tấn công, phòng thủ hay cân bằng? Khoảng giá bạn dự tính là bao nhiêu ạ?">Tư vấn vợt</option>
+                                        <option value="Bạn gửi giúp mình tên sản phẩm, màu và kích cỡ muốn mua để mình kiểm tra tồn kho nhé.">Kiểm tra kho</option>
+                                        <option value="Cảm ơn bạn đã liên hệ Badminton Store. Chúc bạn có những trận cầu thật vui!">Cảm ơn</option>
+                                    </select>
                                     <div class="store-chat-emoji-picker" id="adminChatEmojiPicker" hidden></div>
                                     <div class="store-chat-pending" id="adminChatPendingFiles"></div>
                                 </div>
@@ -1198,8 +1220,20 @@
     </dialog>
     <dialog class="admin-dialog" id="voucherDialog" aria-labelledby="voucherDialogTitle"><form class="admin-dialog__form" id="voucherForm" method="dialog"><div class="admin-dialog__heading"><div><p class="eyebrow">Khuyến mãi</p><h2 id="voucherDialogTitle">Thêm voucher</h2></div><button type="button" data-close-dialog="voucherDialog" aria-label="Đóng">×</button></div><div class="field-grid"><div class="field"><label for="voucherCode">Mã voucher</label><input id="voucherCode" required minlength="3" maxlength="20" placeholder="CHAOMUNG20"></div><div class="field"><label for="voucherType">Loại giảm</label><select id="voucherType"><option value="PHAN_TRAM">Phần trăm (%)</option><option value="SO_TIEN">Số tiền (₫)</option></select></div></div><div class="field-grid field-grid--three"><div class="field"><label for="voucherValue">Giá trị giảm</label><input id="voucherValue" type="number" min="1" required></div><div class="field"><label for="voucherMaximum">Giảm tối đa</label><input id="voucherMaximum" type="number" min="0"></div><div class="field"><label for="voucherMinimum">Đơn tối thiểu</label><input id="voucherMinimum" type="number" min="0" value="0"></div></div><div class="field-grid field-grid--three"><div class="field"><label for="voucherQuantity">Số lượt</label><input id="voucherQuantity" type="number" min="1" value="100" required></div><div class="field"><label for="voucherStarts">Bắt đầu</label><input id="voucherStarts" type="datetime-local"></div><div class="field"><label for="voucherExpires">Hết hạn</label><input id="voucherExpires" type="datetime-local"></div></div><label class="admin-switch"><input id="voucherActive" type="checkbox" checked><span></span>Voucher đang hoạt động</label><p class="form-status" id="voucherFormStatus" role="alert"></p><div class="admin-dialog__actions"><button type="button" data-close-dialog="voucherDialog">Hủy</button><button class="admin-primary" id="voucherSave" type="submit">Tạo voucher</button></div></form></dialog>
     <script src="css/admin-perf.js?v=20260910-2" defer></script>
-    <script src="css/admin-plus.js?v=20261126-admin-ai-1" defer></script>
+    <script src="css/admin-plus.js?v=20261216-studio" defer></script>
     <script src="css/mega-animations.js?v=20261117-plus-1" defer></script>
+    <dialog id="stockPlan" class="court-dialog" aria-labelledby="stockTitle">
+        <div class="court-heading"><h2 id="stockTitle">Kế hoạch nhập hàng</h2><button type="button" aria-label="Đóng" data-close>×</button></div>
+        <p>Hàng đang bán còn dưới 10 đơn vị. Số cần nhập bằng mức mong muốn trừ tồn kho. Kế hoạch chỉ dùng để tham khảo.</p>
+        <div class="stock-controls">
+            <label>Danh mục<select id="stockCategory"></select></label>
+            <label>Tồn tối đa<input type="number" min="0" max="9" value="9" id="stockMax"></label>
+            <label>Mức mong muốn<input type="number" min="1" max="1000000" value="15" id="stockGoal"></label>
+        </div>
+        <div class="court-heading"><strong role="status" id="stockSummary"></strong><button type="button" id="stockExport" class="court-action" disabled>Xuất CSV</button></div>
+        <div class="stock-list" id="stockList"></div>
+        <button type="button" id="stockReload">Tải lại dữ liệu</button>
+    </dialog>
 </body>
 </html>
 

@@ -19,7 +19,11 @@
     88% { opacity: 1; }
     100% { offset-distance: 100%; opacity: 0; }
 }
-@keyframes mp-trail { from { stroke-dashoffset: 900; opacity: .7; } 70% { opacity: .5; } to { stroke-dashoffset: 0; opacity: 0; } }
+@keyframes mp-trail {
+    from { stroke-dashoffset: 16; opacity: 0; }
+    15%, 75% { opacity: .75; }
+    to { stroke-dashoffset: -84; opacity: 0; }
+}
 @keyframes mp-spark { from { opacity: 1; translate: 0 0; scale: 1; } to { opacity: 0; translate: var(--mp-dx) var(--mp-dy); scale: .2; } }
 @keyframes mp-shimmer { from { background-position: 150% 0; } to { background-position: -50% 0; } }
 @keyframes mp-pop { 0% { scale: 1; } 35% { scale: 1.35; } 65% { scale: .92; } 100% { scale: 1; } }
@@ -54,14 +58,14 @@
     /* ---------- Quả cầu lông bay ngang hero ---------- */
     .mp-shuttle-stage { position: absolute; inset: 0; z-index: 4; overflow: hidden; pointer-events: none; border-radius: inherit; }
     .mp-shuttle-stage svg.mp-trail { position: absolute; inset: 0; width: 100%; height: 100%; }
-    .mp-shuttle-stage .mp-trail path { fill: none; stroke: url(#mpTrailGradient); stroke-width: 2.5; stroke-linecap: round; stroke-dasharray: 900; stroke-dashoffset: 900; }
-    .mp-shuttle-stage.is-flying .mp-trail path { animation: mp-trail 2.4s cubic-bezier(.45, .05, .35, 1) both; }
+    .mp-shuttle-stage .mp-trail path { fill: none; stroke: url(#mpTrailGradient); stroke-width: 2.5; stroke-linecap: round; opacity: 0; stroke-dasharray: 16 100; stroke-dashoffset: 16; }
+    .mp-shuttle-stage.is-flying .mp-trail path { animation: mp-trail 1.55s cubic-bezier(.37,.1,.47,1) both; }
     .mp-shuttle {
         position: absolute; left: 0; top: 0; width: 38px; height: 38px; opacity: 0;
-        offset-path: var(--mp-path); offset-rotate: auto 45deg; offset-distance: 0%;
+        offset-path: var(--mp-path); offset-rotate: auto; offset-distance: 0%;
         filter: drop-shadow(0 6px 10px rgba(0, 0, 0, .35));
     }
-    .mp-shuttle-stage.is-flying .mp-shuttle { animation: mp-shuttle-flight 2.4s cubic-bezier(.45, .05, .35, 1) both; }
+    .mp-shuttle-stage.is-flying .mp-shuttle { animation: mp-shuttle-flight 1.55s cubic-bezier(.37,.1,.47,1) both; }
 
     /* ---------- Gạch chân tiêu đề vẽ ra khi cuộn tới ---------- */
     :where(.mp-heading) { position: relative; }

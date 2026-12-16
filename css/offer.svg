@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 200">
+ <defs>
+  <linearGradient id="a" x2=".8" y2="1"><stop stop-color="#ff953c"/><stop offset="1" stop-color="#e83b26"/></linearGradient>
+  <linearGradient id="b" x2=".5" y2="1"><stop stop-color="#79416d"/><stop offset="1" stop-color="#361d47"/></linearGradient>
+ </defs>
+ <ellipse cx="122" cy="178" rx="74" ry="6" opacity=".08"/>
+ <g transform="rotate(14 123 106)">
+ <path fill="url(#b)" d="M50 47h139q13 0 13 13v24a13 13 0 0 0 0 26v25q0 13-13 13H50q-13 0-13-13v-25a13 13 0 0 0 0-26V60q0-13 13-13"/>
+ </g>
+ <g transform="rotate(-14 123 106)">
+ <path fill="url(#a)" d="M42 52h143q13 0 13 13v24a13 13 0 0 0 0 26v25q0 13-13 13H42q-13 0-13-13v-25a13 13 0 0 0 0-26V65q0-13 13-13"/>
+ <g fill="none" stroke="white" stroke-width="8" stroke-linecap="round">
+ <path d="M76 125l44-46"/><circle cx="81" cy="85" r="9"/><circle cx="114" cy="119" r="9"/>
+ <path d="M157 57v92" stroke-width="3" stroke-dasharray="5 7" opacity=".7"/>
+ </g></g>
+ <path fill="#ff7826" d="M193 7q1 20 19 20-18 1-19 21 0-20-19-21 19 0 19-20M40 20q0 13 13 14-13 0-13 14 0-14-13-14 13-1 13-14"/>
+</svg>
